@@ -1,0 +1,81 @@
+name: Diario MOM - combates, torneo y recompensa
+
+# Todos los días a las 22:10 de Chile, justo después del reinicio de combates
+# (22:00):
+#   1) juega los 10 combates de cada miembro del clan MOM
+#   2) inscribe a cada miembro en el torneo del día
+#   3) reclama la recompensa diaria (desde nivel 10)
+#
+# El servidor limita a 3 recompensas por IP y día. Por eso el clan se reparte
+# en 17 grupos de como máximo 3 miembros, y cada grupo corre en un runner
+# distinto (IP distinta). 17 grupos cubren hasta 51 miembros con token.
+#
+# Chile usa UTC-3 en verano y UTC-4 en invierno. Programamos las dos horas
+# UTC posibles y un paso deja pasar solo la que cae a las 22h en Chile.
+#
+# Para lanzarlo a mano sin la hora exacta: Actions -> Run workflow.
+
+on:
+  schedule:
+    - cron: '10 1 * * *'   # 22:10 Chile en horario de verano (UTC-3)
+    - cron: '10 2 * * *'   # 22:10 Chile en horario de invierno (UTC-4)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diario:
+    name: "grupo ${{ matrix.group }}/17"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    concurrency:
+      group: diario-mom-${{ matrix.group }}
+      cancel-in-progress: false
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: |
+          H=$(TZ=America/Santiago date +%H)
+          echo "hora=$H" >> "$GITHUB_OUTPUT"
+          echo "Hora en Chile: $H"
+
+      - name: IP del runner
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        run: |
+          echo "IP: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+
+      - name: Descargar rama mom-crear
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta el secreto ESTADO_PASS."
+            exit 1
+          fi
+
+      - name: Entrenar, torneo y recompensa
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "17"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"

@@ -1,0 +1,222 @@
+#!/usr/bin/env node
+'use strict';
+// Entrena (10 combates), inscribe en el torneo y reclama la recompensa diaria
+// (desde nivel 10) a todos los miembros del clan MOM.
+// Uso local:  ESTADO_PASS=ESTADO_PASS node entrenar_todos.js [--check|--rewards-only]
+// En GitHub Actions usa el secreto ESTADO_PASS y el tokens_MOM_actions.json.enc del repo.
+const fs = require('fs');
+const crypto = require('crypto');
+const path = require('path');
+const API = 'https://elbruto.my/api/';
+const FILE = process.env.TOKENS_FILE || path.join(__dirname, 'tokens_MOM_actions.json.enc');
+const PASS = process.env.ESTADO_PASS || '';
+const CLAN_IDS = String(process.env.CLAN_IDS || process.env.CLAN_ID || '765,817')
+  .split(',').map(x => Number(x.trim())).filter(Boolean);
+const MAX_FIGHTS = Number(process.env.MAX_FIGHTS || 10);
+const CHECK_ONLY = process.argv.includes('--check');
+const REWARDS_ONLY = process.argv.includes('--rewards-only');
+function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; }
+const GROUP = Number(argValue('--group') || 0);
+const GROUPS = Number(argValue('--groups') || 0);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+function decryptTokens() {
+  const raw = fs.readFileSync(FILE, 'utf8').replace(/\s+/g, '');
+  const buf = Buffer.from(raw, 'base64');
+  if (buf.slice(0, 8).toString('latin1') !== 'Salted__') throw new Error('Formato de tokens no esperado');
+  const salt = buf.slice(8, 16), ct = buf.slice(16);
+  const keyiv = crypto.pbkdf2Sync(PASS, salt, 200000, 48, 'sha256');
+  const d = crypto.createDecipheriv('aes-256-cbc', keyiv.slice(0, 32), keyiv.slice(32, 48));
+  return JSON.parse(Buffer.concat([d.update(ct), d.final()]).toString('utf8'));
+}
+
+async function req(method, p, body, token) {
+  const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  if (token) headers['X-Token'] = token;
+  for (let intento = 0; intento < 6; intento++) {
+    let r;
+    try {
+      r = await fetch(API + p, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(45000) });
+    } catch (e) {
+      if (intento < 5) { await sleep(4000 + intento * 2000); continue; }
+      throw e;
+    }
+    const text = await r.text();
+    let j = {};
+    try { j = text ? JSON.parse(text) : {}; } catch (e) { j = { error: text }; }
+    if (r.ok) return j;
+    if (r.status === 429 || r.status === 502 || r.status === 503 || r.status === 504) {
+      await sleep(7000 + intento * 3000);
+      continue;
+    }
+    const e = new Error(j.error || ('HTTP ' + r.status));
+    e.status = r.status;
+    throw e;
+  }
+  throw new Error('sin respuesta tras reintentos');
+}
+
+const brute = async (name, token) => (await req('GET', 'brute/' + encodeURIComponent(name), null, token)).brute;
+let fallbackOpp = null;
+async function getFallbackOpp() {
+  if (fallbackOpp) return fallbackOpp;
+  try {
+    const m = await brute('MOM');
+    if (m) fallbackOpp = { name: m.name, level: m.level, look: m.look, real: true };
+  } catch (e) {}
+  return fallbackOpp;
+}
+
+async function clanMembers() {
+  const names = [];
+  const vistos = new Set();
+  for (const clanId of CLAN_IDS) {
+    const first = await req('GET', 'clan/' + clanId + '?page=1');
+    const pages = first.pages || 1;
+    for (let page = 1; page <= pages; page++) {
+      const data = page === 1 ? first : await req('GET', 'clan/' + clanId + '?page=' + page);
+      for (const row of data.rows || []) {
+        if (!row || !row.name) continue;
+        const k = String(row.name).toLowerCase();
+        if (vistos.has(k)) continue;
+        vistos.add(k);
+        names.push(row.name);
+      }
+      if (page < pages) await sleep(600);
+    }
+  }
+  return names;
+}
+
+async function fightAll(name, token) {
+  let b = await brute(name, token);
+  if (!b) return 0;
+  const startFights = Math.min(Number(b.fightsLeft) || 0, MAX_FIGHTS);
+  if (startFights <= 0) return 0;
+  let done = 0;
+  while (done < startFights) {
+    let arena;
+    let row = null;
+    try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.rows || [])[0]; }
+    catch (e) { console.log('  ' + name + ': arena error: ' + e.message); break; }
+    if (!row) {
+      await sleep(2500);
+      try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.rows || [])[0]; } catch (e) {}
+    }
+    if (!row) {
+      row = await getFallbackOpp();
+      if (row) console.log('  ' + name + ': arena vacia; peleo contra ' + row.name + '.');
+    }
+    if (!row) { console.log('  ' + name + ': sin rivales.'); break; }
+    let start;
+    try {
+      start = await req('POST', 'fight/start', { name, opp: { name: row.name, level: row.level, look: row.look, real: true } }, token);
+    } catch (e) { console.log('  ' + name + ': fight/start error: ' + e.message); break; }
+    if (!start.fightId) { console.log('  ' + name + ': sin fightId.'); break; }
+    try { await req('POST', 'fight/abandon', { fightId: start.fightId }, token); } catch (e) {}
+    for (let i = 0; i < 6; i++) {
+      try { const f = await req('GET', 'fight/' + encodeURIComponent(start.fightId), null, token); if (f.ended) break; } catch (e) {}
+      await sleep(300);
+    }
+    done++;
+    try { b = await brute(name, token); } catch (e) {}
+    console.log('  ' + name + ': combate ' + done + '/' + startFights + (b ? ' | nivel ' + b.level + ', quedan ' + b.fightsLeft : ''));
+    await sleep(2400 + Math.random() * 1600);
+  }
+  return done;
+}
+
+async function joinTournament(name, token) {
+  const t = await req('GET', 'tournament/' + encodeURIComponent(name), null, token);
+  if (t.registered) return 'ya';
+  if (t.paused) return 'pausa';
+  const r = await req('POST', 'tournament/join', { name }, token);
+  if (r.ok) return 'inscrito';
+  throw new Error(r.error || 'respuesta inesperada');
+}
+
+async function claimReward(name, token) {
+  const s = await req('POST', 'rewards/state', { name }, token);
+  if (s.ready) {
+    const r = await req('POST', 'rewards/claim', { name }, token);
+    const got = r.got || {};
+    return { estado: 'reclamada', coins: got.coins || 0, fights: got.fights || 0, chest: !!got.chest };
+  }
+  if (s.claimed) return { estado: 'ya' };
+  if (s.needsPassword) return { estado: 'sin-pass' };
+  return { estado: 'no-lista', why: s.why || '' };
+}
+
+(async () => {
+  if (!PASS) throw new Error('Falta ESTADO_PASS');
+  const tokens = decryptTokens();
+  const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
+  let members = await clanMembers();
+  members.sort((a, b) => a.localeCompare(b)); // orden estable para repartir igual entre runners
+  const totalMiembros = members.length;
+  if (GROUPS > 0 && GROUP > 0) {
+    members = members.filter((_, i) => i % GROUPS === GROUP - 1);
+    console.log('Clanes ' + CLAN_IDS.join(', ') + ': ' + totalMiembros + ' miembros | grupo ' + GROUP + '/' + GROUPS + ': ' + members.length + ' miembros.');
+  } else {
+    console.log('Clanes ' + CLAN_IDS.join(', ') + ': ' + totalMiembros + ' miembros.');
+  }
+  const sinToken = members.filter(n => !map.has(n.toLowerCase()));
+  console.log('Sin token (' + sinToken.length + '): ' + (sinToken.join(', ') || 'ninguno'));
+  if (CHECK_ONLY) {
+    for (const n of members) console.log((map.has(n.toLowerCase()) ? 'OK  ' : 'FALTA ') + n);
+    return;
+  }
+  const res = { combates: 0, inscritos: 0, ya: 0, pausa: 0, reclamadas: 0, monedas: 0, yaReclamadas: 0, noListas: 0, errores: 0 };
+  const detalleErrores = [];
+  for (const name of members) {
+    const token = map.get(name.toLowerCase());
+    if (!token) { console.log('SIN TOKEN ' + name + ' -> salto.'); continue; }
+    console.log('== ' + name + ' ==');
+    if (!REWARDS_ONLY) {
+      try {
+        res.combates += await fightAll(name, token);
+      } catch (e) {
+        res.errores++;
+        detalleErrores.push(name + ' combates: ' + e.message);
+        console.log('  ' + name + ': error en combates: ' + e.message);
+      }
+      try {
+        const r = await joinTournament(name, token);
+        if (r === 'inscrito') res.inscritos++;
+        else if (r === 'ya') res.ya++;
+        else if (r === 'pausa') res.pausa++;
+        console.log('  ' + name + ': torneo ' + r);
+      } catch (e) {
+        res.errores++;
+        detalleErrores.push(name + ' torneo: ' + e.message);
+        console.log('  ' + name + ': error en torneo: ' + e.message);
+      }
+    }
+    if (res.reclamadas >= 3) {
+      console.log('  ' + name + ': límite de 3 recompensas por IP alcanzado; salto el reclamo.');
+    } else {
+      try {
+        const r = await claimReward(name, token);
+        if (r.estado === 'reclamada') {
+          res.reclamadas++;
+          res.monedas += r.coins;
+          console.log('  ' + name + ': recompensa reclamada (+' + r.coins + ' monedas' + (r.fights ? ', +' + r.fights + ' combates' : '') + (r.chest ? ', cofre' : '') + ')');
+        } else if (r.estado === 'ya') {
+          res.yaReclamadas++;
+          console.log('  ' + name + ': recompensa ya reclamada hoy');
+        } else {
+          res.noListas++;
+          console.log('  ' + name + ': recompensa no disponible (' + (r.why || r.estado) + ')');
+        }
+      } catch (e) {
+        res.errores++;
+        detalleErrores.push(name + ' recompensa: ' + e.message);
+        console.log('  ' + name + ': error en recompensa: ' + e.message);
+      }
+    }
+    await sleep(900 + Math.random() * 900);
+  }
+  console.log('=== RESUMEN ===');
+  console.log('Miembros: ' + members.length + ' | combates jugados: ' + res.combates + ' | torneo nuevos: ' + res.inscritos + ' | ya inscritos: ' + res.ya + ' | en pausa: ' + res.pausa + ' | recompensas: ' + res.reclamadas + ' nuevas (+' + res.monedas + ' monedas), ' + res.yaReclamadas + ' ya, ' + res.noListas + ' no disponibles | errores: ' + res.errores);
+  for (const e of detalleErrores) console.log('ERROR ' + e);
+})().catch(e => { console.error('ERROR FATAL:', e.message); process.exit(1); });

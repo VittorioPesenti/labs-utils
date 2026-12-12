@@ -1,0 +1,97 @@
+name: Recuperar token de un worker
+
+# Uso: Actions -> Recuperar token de un worker -> Run workflow
+# Baja el artefacto del worker de ese run, descifra sus tokens y los fusiona
+# en tokens_MOM_actions.json.enc (con el cifrado Node compatible).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID del run de creacion"
+        required: true
+      worker:
+        description: "Numero de worker"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message || '', '[recuperar-token') }}
+    steps:
+      - name: Parsear run y worker
+        id: datos
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run_id=${{ github.event.inputs.run_id }}" >> "$GITHUB_OUTPUT"
+            echo "worker=${{ github.event.inputs.worker }}" >> "$GITHUB_OUTPUT"
+          else
+            MSG="${{ github.event.head_commit.message }}"
+            RUN=$(echo "$MSG" | sed -n 's/.*\[recuperar-token \([0-9][0-9]*\) \([0-9][0-9]*\)\].*/\1/p')
+            WRK=$(echo "$MSG" | sed -n 's/.*\[recuperar-token \([0-9][0-9]*\) \([0-9][0-9]*\)\].*/\2/p')
+            echo "run_id=$RUN" >> "$GITHUB_OUTPUT"
+            echo "worker=$WRK" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+
+      - name: Descargar rama mom-crear
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bajar artefacto del worker
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ steps.datos.outputs.run_id }}
+          WORKER: ${{ steps.datos.outputs.worker }}
+        run: |
+          mkdir -p .trabajo/recuperado/art
+          ART=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts?per_page=100" \
+            | WORKER="$WORKER" node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);const a=(j.artifacts||[]).find(x=>x.name==='mom-worker-'+process.env.WORKER);console.log(a?a.id:'')})")
+          echo "artifact_id=$ART"
+          if [ -z "$ART" ]; then echo "::error::No encontre mom-worker-${WORKER} en el run ${RUN_ID}"; exit 1; fi
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ART}/zip" \
+            -o .trabajo/recuperado/art.zip
+          unzip -o .trabajo/recuperado/art.zip -d .trabajo/recuperado/art
+          find .trabajo/recuperado/art -name '*_tokens.json.enc' -print
+
+      - name: Fusionar token
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          mkdir -p .trabajo/tokens_plano
+          node scripts/tokens_crypto.js decrypt tokens_MOM_actions.json.enc .trabajo/tokens_plano/tokens_previos.json
+          F=$(find .trabajo/recuperado/art -name '*_tokens.json.enc' | head -1)
+          if [ -z "$F" ]; then echo "::error::El artefacto no trae tokens"; exit 1; fi
+          openssl enc -d -a -aes-256-cbc -pbkdf2 -iter 200000 -in "$F" -out .trabajo/tokens_plano/worker.json -pass env:ESTADO_PASS
+          node scripts/fusionar_tokens.js
+          node scripts/tokens_crypto.js encrypt tokens_MOM_actions.json tokens_MOM_actions.json.enc
+          node -e "const j=require('./tokens_MOM_actions.json');console.log('tokens total',j.length,'| GUI',j.filter(t=>String(t.name).startsWith('GUI_')).length)"
+          rm -f tokens_MOM_actions.json
+
+      - name: Publicar token
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tokens_MOM_actions.json.enc
+          if git diff --cached --quiet; then echo "Sin cambios."; exit 0; fi
+          git commit -m "Token recuperado worker ${{ steps.datos.outputs.worker }} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:mom-crear; then echo "Publicado en intento $i"; exit 0; fi
+            git fetch origin
+            git rebase origin/mom-crear || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar el token"; exit 1

@@ -1,0 +1,170 @@
+name: Crear brutos sin maestro (test IPs)
+
+# Prueba: 3 workers en paralelo, 15 creaciones cada uno, cada uno con su IP.
+# Los tokens se cifran con ESTADO_PASS; los resultados sin tokens se commitean
+# en la rama para poder revisarlos.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Creaciones por worker"
+        required: false
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crear-mom-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  crear:
+    name: "worker ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message || '', '[skip ci]') }}
+    strategy:
+      fail-fast: false
+      max-parallel: 25
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta el secreto ESTADO_PASS (necesario para cifrar los tokens)."
+            exit 1
+          fi
+
+      - name: Ver IP del runner
+        run: |
+          echo "IP del worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+
+      - name: Crear brutos
+        env:
+          WORKER_ID: ${{ matrix.worker }}
+          COUNT: ${{ github.event.inputs.count || '15' }}
+        run: node crear_mom_actions.js
+
+      - name: Cifrar tokens
+        if: always()
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER_ID: ${{ matrix.worker }}
+        run: |
+          F=".trabajo/mom_worker_${WORKER_ID}_tokens.json"
+          if [ -f "$F" ]; then
+            openssl enc -a -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+              -in "$F" -out "$F.enc" -pass env:ESTADO_PASS
+            rm -f "$F"
+            echo "Tokens cifrados: $F.enc"
+          else
+            echo "No hay tokens que cifrar."
+          fi
+
+      - name: Subir resultados del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mom-worker-${{ matrix.worker }}
+          path: |
+            .trabajo/mom_worker_${{ matrix.worker }}.json
+            .trabajo/mom_worker_${{ matrix.worker }}_tokens.json.enc
+          if-no-files-found: warn
+
+  fusionar:
+    name: "fusionar resultados"
+    needs: crear
+    if: ${{ always() && (github.event_name != 'push' || !contains(github.event.head_commit.message || '', '[skip ci]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Descargar resultados de los workers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mom-worker-*
+          path: .trabajo/artefactos
+
+      - name: Fusionar
+        run: node scripts/fusionar_mom.js
+
+      - name: Reunir tokens cifrados
+        run: |
+          mkdir -p .trabajo/tokens_cifrados
+          find .trabajo/artefactos -name '*_tokens.json.enc' -exec cp {} .trabajo/tokens_cifrados/ \;
+          ls -la .trabajo/tokens_cifrados || true
+
+      - name: Subir tokens cifrados
+        uses: actions/upload-artifact@v4
+        with:
+          name: mom-tokens-cifrados
+          path: .trabajo/tokens_cifrados
+          if-no-files-found: warn
+
+      - name: Fusionar tokens (descifrar y juntar)
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          mkdir -p .trabajo/tokens_plano
+          if [ -f tokens_MOM_actions.json.enc ]; then
+            node scripts/tokens_crypto.js decrypt tokens_MOM_actions.json.enc .trabajo/tokens_plano/tokens_previos.json
+          fi
+          find .trabajo/tokens_cifrados -name '*_tokens.json.enc' | while read f; do
+            out=".trabajo/tokens_plano/$(basename "$f" .enc)"
+            openssl enc -d -a -aes-256-cbc -pbkdf2 -iter 200000 -in "$f" -out "$out" -pass env:ESTADO_PASS
+          done
+          node scripts/fusionar_tokens.js
+          if [ -f tokens_MOM_actions.json ]; then
+            node scripts/tokens_crypto.js encrypt tokens_MOM_actions.json tokens_MOM_actions.json.enc
+            rm -f tokens_MOM_actions.json
+          fi
+
+      - name: Publicar resultados en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brutos_MOM_actions.json resumen_MOM_actions.md
+          if [ -f tokens_MOM_actions.json.enc ]; then git add tokens_MOM_actions.json.enc; fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+          else
+            git commit -m "Resultados MOM Actions [skip ci]"
+            for i in 1 2 3 4 5; do
+              if git push origin HEAD:${GITHUB_REF_NAME}; then
+                echo "Publicado en el intento $i."
+                exit 0
+              fi
+              echo "Push rechazado; sincronizo y reintento $i..."
+              git fetch origin
+              git rebase "origin/${GITHUB_REF_NAME}" || { git rebase --abort; sleep 5; continue; }
+              sleep 5
+            done
+            echo "::error::No pude publicar los resultados tras 5 intentos."
+            exit 1
+          fi
