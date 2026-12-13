@@ -11,6 +11,10 @@ const ROOT = path.join(__dirname, '..');
 const ART = path.join(ROOT, '.trabajo', 'artefactos');
 const OUT_JSON = path.join(ROOT, 'brutos_MOM_actions.json');
 const OUT_MD = path.join(ROOT, 'resumen_MOM_actions.md');
+// GitHub rechaza archivos >100 MB. El archivo acumulativo crece ~1 KB por bruto;
+// guardamos solo los últimos 30.000 (el histórico completo queda en los artefactos
+// de Actions y en el dataset local).
+const MAX_BRUTOS = Number(process.env.MAX_BRUTOS || 30000);
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
@@ -72,7 +76,7 @@ try {
 const byId = new Map();
 for (const b of previos) byId.set(String(b.id), b);
 for (const b of nuevos) byId.set(String(b.id), b);
-const brutos = [...byId.values()].map(recalc);
+const brutos = [...byId.values()].map(recalc).slice(-MAX_BRUTOS);
 
 const intocables = brutos.filter(b => b.intocable).sort((a, b) => (b.excellent - a.excellent) || (b.good - a.good) || (b.agi100 - a.agi100) || (b.mascotas - a.mascotas));
 const buenos = brutos.filter(b => b.good || b.excellent);
@@ -98,6 +102,7 @@ fs.writeFileSync(OUT_JSON, JSON.stringify(data, null, 2));
 let md = '# Brutos — acumulado GitHub Actions\n\n';
 md += 'Generado: ' + new Date().toISOString() + '\n\n';
 md += '**Objetivo:** Intocable + mascotas + AGI alta al nivel 100. Se marca **Oso** y **Pantera (el “lobo”)** con el nivel en que se obtienen; Fuerza de Hércules = bonus.\n\n';
+md += '**Ventana de retención:** últimos ' + MAX_BRUTOS + ' brutos (el histórico completo queda en los artefactos de Actions y en el dataset local).\n\n';
 md += 'Las tandas nuevas se crean **sin maestro** (prefijo `SM_wN_`); las antiguas conservan MOM.\n\n';
 md += '| Tanda | Creados | Intocables | Buenos | Excelentes |\n|---|---:|---:|---:|---:|\n';
 md += '| Última (' + new Date().toISOString().slice(0, 16) + ') | ' + nuevos.length + ' | ' + nuevos.filter(b => b.intocable).length + ' | ' + nuevos.filter(b => b.good || b.excellent).length + ' | ' + nuevos.filter(b => b.excellent).length + ' |\n';
