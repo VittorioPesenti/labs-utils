@@ -26,14 +26,14 @@ permissions:
 
 jobs:
   diario:
-    name: "grupo ${{ matrix.group }}/17"
+    name: "grupo ${{ matrix.group }}/34"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 17
+      max-parallel: 20
       matrix:
-        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
     concurrency:
       group: diario-mom-${{ matrix.group }}
       cancel-in-progress: false
@@ -77,5 +77,5 @@ jobs:
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
-          GROUPS: "17"
+          GROUPS: "34"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
