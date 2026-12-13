@@ -1,0 +1,69 @@
+name: Crear clanes LEGION 500
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  worker:
+    name: "legion ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secretos
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          NEWPASS: ${{ secrets.BRUTE_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ] || [ -z "$NEWPASS" ]; then
+            echo "::error::Faltan ESTADO_PASS o BRUTE_PASS."
+            exit 1
+          fi
+      - name: Crear clan, pass y joins
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          NEWPASS: ${{ secrets.BRUTE_PASS }}
+          WORKER: ${{ matrix.worker }}
+        run: node crear_legion_worker.js
+      - name: Subir resultado del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legion-worker-${{ matrix.worker }}
+          path: legion_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
+
+  fusion:
+    name: "fusionar y disparar diario"
+    needs: worker
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: legion-worker-*
+          path: legion_workers
+          merge-multiple: true
+      - name: Fusionar y disparar
+        run: node fusionar_legiones.js
