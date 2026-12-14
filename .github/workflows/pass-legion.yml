@@ -1,0 +1,41 @@
+name: Pass LEGION 500
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pass:
+    name: "verificar y setear pass"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secretos
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          NEWPASS: ${{ secrets.BRUTE_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ] || [ -z "$NEWPASS" ]; then
+            echo "::error::Faltan ESTADO_PASS o BRUTE_PASS."
+            exit 1
+          fi
+      - name: Recorrer los 500
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          NEWPASS: ${{ secrets.BRUTE_PASS }}
+        run: node set_pass_legion_github.js
+      - name: Subir estado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass-legion-status
+          path: pass_legion_status.json
+          if-no-files-found: warn
