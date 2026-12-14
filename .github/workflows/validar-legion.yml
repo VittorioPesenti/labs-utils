@@ -1,0 +1,40 @@
+name: Validar LEGION 500
+
+on:
+  schedule:
+    - cron: '50 1 * * *'
+    - cron: '50 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: "batallas y recompensas"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        uses: actions/checkout@v4
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validar 500
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node validar_legion_500.js
+      - name: Subir validación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacion-legion-500
+          path: validacion_legion_500.json
+          if-no-files-found: warn
