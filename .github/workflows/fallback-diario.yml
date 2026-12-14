@@ -1,0 +1,40 @@
+name: Fallback diario GitHub
+
+on:
+  schedule:
+    - cron: '25 1 * * *'
+    - cron: '25 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo revisar, no lanzar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  fallback:
+    name: "revisar MOM y LEGION"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        uses: actions/checkout@v4
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Revisar y lanzar si falta
+        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: node fallback_diario_github.js
