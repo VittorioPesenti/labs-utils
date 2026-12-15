@@ -1,15 +1,16 @@
 name: Diario LEGION - 500
 
-# Todos los días a las 22:10 de Chile (igual que MOM/GODS, 10 min después del
-# reinicio de combates de las 22:00): juega los 10 combates de cada uno de los
-# 500 LEGION, inscribe en el torneo y reclama la recompensa diaria.
-# 167 grupos de 3 miembros (máximo 3 recompensas por IP y día).
+# Todos los días a las 22:30 de Chile (MOM/GODS entrena a las 22:10):
+# juega los 10 combates de cada uno de los 500 LEGION, inscribe en el torneo
+# y reclama la recompensa diaria. 167 grupos de 3 miembros (máximo 3
+# recompensas por IP y día). El reclamo general de los 555 corre a las 23:00
+# (reclamar-todos.yml) y la validación a las 23:20 (validar-legion.yml).
 # Chile usa UTC-3 en verano y UTC-4 en invierno: se programan las dos horas UTC.
 
 on:
   schedule:
-    - cron: '10 1 * * *'   # 22:10 Chile en horario de verano (UTC-3)
-    - cron: '10 2 * * *'   # 22:10 Chile en horario de invierno (UTC-4)
+    - cron: '30 1 * * *'   # 22:30 Chile en horario de verano (UTC-3)
+    - cron: '30 2 * * *'   # 22:30 Chile en horario de invierno (UTC-4)
   workflow_dispatch:
 
 permissions:

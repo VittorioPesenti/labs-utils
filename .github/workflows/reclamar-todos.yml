@@ -2,14 +2,15 @@ name: Reclamar recompensas 555 (MOM/GODS + LEGION)
 
 # Reclama las recompensas diarias pendientes de los 555 brutos (55 MOM/GODS +
 # 500 LEGION) desde IPs distintas: 185 workers x 3 recompensas (maximo 3 por IP).
-# Se lanza despues de las batallas de las 22:10 (22:40 Chile) y lo asegura tambien
+# Se lanza despues de las batallas (MOM 22:10, LEGION 22:30): a las 23:00 Chile
+# y una segunda pasada a las 23:10 si hace falta. Lo asegura tambien
 # fallback-diario.yml. Si la recompensa ya se reclamo en el diario, no hace nada.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '40 1 * * *'   # 22:40 Chile verano (UTC-3)
-    - cron: '40 2 * * *'   # 22:40 Chile invierno (UTC-4)
+    - cron: '0 2 * * *'   # 23:00 Chile verano (UTC-3)
+    - cron: '0 3 * * *'   # 23:00 Chile invierno (UTC-4)
 
 permissions:
   contents: read
@@ -29,15 +30,15 @@ jobs:
         id: hora
         run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
       - name: Descargar repo
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         uses: actions/checkout@v4
       - name: Node
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Comprobar secreto
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
         run: |
@@ -46,7 +47,7 @@ jobs:
             exit 1
           fi
       - name: Reclamar 3 recompensas
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           WORKER: ${{ matrix.worker }}

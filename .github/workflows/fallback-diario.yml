@@ -1,15 +1,16 @@
 name: Fallback diario GitHub
 
-# Cada 5 minutos entre las 22:12 y las 22:57 de Chile (01:12-01:57 UTC en verano,
-# 02:12-02:57 UTC en invierno). El script revisa GitHub Actions y:
-#   - lanza diario-mom.yml y diario-legion.yml si a las 22:10 no arrancaron,
-#   - lanza reclamar-todos.yml cuando terminaron las batallas,
-#   - lanza validar-legion.yml si falta.
-# Fuera de la ventana (hora Chile != 22) no hace nada.
+# Cada 2 minutos entre las 22:10 y las 23:58 de Chile (01:10-02:58 UTC en verano,
+# 02:10-03:58 UTC en invierno). El script revisa GitHub Actions y lanza lo que falte:
+#   - diario-mom.yml a las 22:10
+#   - diario-legion.yml a las 22:30
+#   - reclamar-todos.yml a las 23:00 (y 2a pasada a las 23:10 si hace falta)
+#   - validar-legion.yml a las 23:20
+# Fuera de la ventana no hace nada.
 
 on:
   schedule:
-    - cron: '12,17,22,27,32,37,42,47,52,57 1,2 * * *'
+    - cron: '10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58 1,2,3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,7 +24,7 @@ permissions:
 
 jobs:
   fallback:
-    name: "asegurar batallas y reclamos"
+    name: "asegurar batallas, reclamos y validacion"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -1,9 +1,16 @@
-name: Validar LEGION 500
+name: Validar 555 (MOM/GODS + LEGION)
+
+# Validacion diaria desde las 23:20 de Chile (despues de las batallas de las
+# 22:10 / 22:30 y del reclamo de recompensas de las 23:00 y 23:10):
+#   - batallas 10/10 de los 555 (55 MOM/GODS + 500 LEGION)
+#   - recompensas reclamadas (si alguna quedo lista, reclama hasta 3 por IP)
+#   - nivel < 10 (no pueden reclamar)
+# Chile usa UTC-3 en verano y UTC-4 en invierno: se programan las dos horas UTC.
 
 on:
   schedule:
-    - cron: '50 1 * * *'
-    - cron: '50 2 * * *'
+    - cron: '20 2 * * *'   # 23:20 Chile en horario de verano (UTC-3)
+    - cron: '20 3 * * *'   # 23:20 Chile en horario de invierno (UTC-4)
   workflow_dispatch:
 
 permissions:
@@ -11,7 +18,7 @@ permissions:
 
 jobs:
   validar:
-    name: "batallas y recompensas"
+    name: "validar 555 batallas y recompensas"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -19,22 +26,22 @@ jobs:
         id: hora
         run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
       - name: Descargar repo
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         uses: actions/checkout@v4
       - name: Node
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validar 500
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
+      - name: Validar 555
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
-        run: node validar_legion_500.js
+        run: node validar_555.js
       - name: Subir validación
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: validacion-legion-500
-          path: validacion_legion_500.json
+          name: validacion-555
+          path: validacion_555.json
           if-no-files-found: warn
