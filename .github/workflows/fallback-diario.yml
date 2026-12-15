@@ -1,9 +1,15 @@
 name: Fallback diario GitHub
 
+# Cada 5 minutos entre las 22:12 y las 22:57 de Chile (01:12-01:57 UTC en verano,
+# 02:12-02:57 UTC en invierno). El script revisa GitHub Actions y:
+#   - lanza diario-mom.yml y diario-legion.yml si a las 22:10 no arrancaron,
+#   - lanza reclamar-todos.yml cuando terminaron las batallas,
+#   - lanza validar-legion.yml si falta.
+# Fuera de la ventana (hora Chile != 22) no hace nada.
+
 on:
   schedule:
-    - cron: '25 1 * * *'
-    - cron: '25 2 * * *'
+    - cron: '12,17,22,27,32,37,42,47,52,57 1,2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,23 +23,17 @@ permissions:
 
 jobs:
   fallback:
-    name: "revisar MOM y LEGION"
+    name: "asegurar batallas y reclamos"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Hora de Chile
-        id: hora
-        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
       - name: Descargar repo
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
         uses: actions/checkout@v4
       - name: Node
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
         uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Revisar y lanzar si falta
-        if: ${{ github.event_name == 'workflow_dispatch' || steps.hora.outputs.hora == '22' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}

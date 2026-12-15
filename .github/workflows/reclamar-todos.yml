@@ -1,0 +1,89 @@
+name: Reclamar recompensas 555 (MOM/GODS + LEGION)
+
+# Reclama las recompensas diarias pendientes de los 555 brutos (55 MOM/GODS +
+# 500 LEGION) desde IPs distintas: 185 workers x 3 recompensas (maximo 3 por IP).
+# Se lanza despues de las batallas de las 22:10 (22:40 Chile) y lo asegura tambien
+# fallback-diario.yml. Si la recompensa ya se reclamo en el diario, no hace nada.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 1 * * *'   # 22:40 Chile verano (UTC-3)
+    - cron: '40 2 * * *'   # 22:40 Chile invierno (UTC-4)
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    name: "reclamar ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        worker: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184]
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        uses: actions/checkout@v4
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Reclamar 3 recompensas
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && (steps.hora.outputs.hora == '22' || steps.hora.outputs.hora == '23')) }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER: ${{ matrix.worker }}
+          NAMES_FILE: reclamar_todos.json
+          OUT_PREFIX: reclamar_worker_
+        run: node reclamar_legion_worker.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reclamar-worker-${{ matrix.worker }}
+          path: reclamar_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
+  fusion:
+    name: "fusionar reclamos"
+    needs: worker
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: reclamar-worker-*
+          path: reclamar_workers
+          merge-multiple: true
+      - name: Fusionar
+        run: node fusionar_reclamar.js
+      - name: Subir estado final
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reclamar-todos-status
+          path: reclamar_status.json
+          if-no-files-found: warn

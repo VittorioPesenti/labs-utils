@@ -4,7 +4,8 @@ const fs = require('fs');
 const crypto = require('crypto');
 const API = 'https://elbruto.my/api/';
 const TOKENS = 'tokens_MOM_actions.json.enc';
-const NAMESFILE = 'legion_reclamar.json';
+const NAMESFILE = process.env.NAMES_FILE || 'legion_reclamar.json';
+const OUT_PREFIX = process.env.OUT_PREFIX || 'reclamar_worker_';
 const PASS = process.env.ESTADO_PASS || '';
 const WORKER = Number(process.env.WORKER || 0);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -56,6 +57,6 @@ async function req(method, p, body, token) {
     } catch (e) { out.fail.push({ name, why: e.message }); log(name + ': ERROR ' + e.message); }
     await sleep(400);
   }
-  fs.writeFileSync('reclamar_worker_' + WORKER + '.json', JSON.stringify(out, null, 2));
+  fs.writeFileSync(OUT_PREFIX + WORKER + '.json', JSON.stringify(out, null, 2));
   log('FIN claimed ' + out.claimed.length + ' ya ' + out.already.length + ' noLista ' + out.notReady.length + ' fail ' + out.fail.length);
 })().catch(e => { log('ERROR FATAL: ' + e.message); process.exit(1); });
