@@ -4,6 +4,7 @@
 //   22:30  diario-legion.yml   (500 LEGION: 10 combates + torneo + reclamo)
 //   23:00  reclamar-todos.yml  (recompensas pendientes de los 555; 2a pasada a las 23:10)
 //   23:20  validar-legion.yml  (validacion 555: batallas 10/10 y recompensas)
+//   23:35  traspaso-monedas.yml (duelos con apuesta LEGION -> MOM/GODS)
 // Pensado para correr cada 2 min entre 22:10 y 23:58 Chile (fallback-diario.yml y watchdog local).
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const REPO = process.env.REPO || 'VittorioPesenti/labs-utils';
@@ -106,5 +107,15 @@ let elapsed = 0;
     else if (elapsed < 80 * 60) log('validar-legion.yml (23:20): espero hasta 23:20 Chile.');
     else if (recActivo && elapsed < 85 * 60) log('validar-legion.yml (23:20): espero a que termine la pasada de reclamos.');
     else { log('validar-legion.yml (23:20): ' + (val.fail > 0 ? 'fallo -> reintento.' : 'FALTA -> lanzo ahora.')); await lanzar('validar-legion.yml'); }
+  }
+  await sleep(250);
+
+  // 4) Traspaso de monedas LEGION -> MOM/GODS: 23:35
+  const tra = await estadoWf('traspaso-monedas.yml', windowStartMs);
+  if (!tra.error) {
+    if (tra.activo) log('traspaso-monedas.yml (23:35): en curso / en cola.');
+    else if (tra.ok > 0) log('traspaso-monedas.yml (23:35): ya corrio OK hoy.');
+    else if (elapsed < 95 * 60) log('traspaso-monedas.yml (23:35): espero hasta 23:35 Chile.');
+    else { log('traspaso-monedas.yml (23:35): ' + (tra.fail > 0 ? 'fallo -> reintento.' : 'FALTA -> lanzo ahora.')); await lanzar('traspaso-monedas.yml'); }
   }
 })().catch(e => { console.error('ERROR: ' + e.message); process.exit(1); });

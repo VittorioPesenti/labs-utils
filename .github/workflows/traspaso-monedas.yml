@@ -1,0 +1,56 @@
+name: Traspaso de monedas LEGION -> MOM/GODS
+
+# Todos los días a las 23:35 de Chile (después del reclamo de las 23:00/23:10):
+# cada LEGION con monedas reta con apuesta TODO su saldo a un top MOM/GODS (mayor nivel).
+# El MOM/GODS acepta el reto y se resuelve el duelo (el ganador se lleva las dos apuestas).
+# Si gana el LEGION, repite con el doble en la ronda siguiente hasta quedar en 0.
+# Los duelos con apuesta no gastan combates ni dan XP.
+# Chile usa UTC-3 en verano y UTC-4 en invierno: se programan las dos horas UTC.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 2 * * *'   # 23:35 Chile en horario de verano (UTC-3)
+    - cron: '35 3 * * *'   # 23:35 Chile en horario de invierno (UTC-4)
+
+permissions:
+  contents: read
+
+jobs:
+  traspaso:
+    name: "traspaso LEGION -> MOM/GODS"
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        uses: actions/checkout@v4
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Traspasar monedas
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node traspasar_legion_mom.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traspaso-monedas
+          path: traspaso_monedas.json
+          if-no-files-found: warn
