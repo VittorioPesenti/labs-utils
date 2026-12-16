@@ -52,7 +52,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Filtrar (solo_uno)
+        id: filtro
+        env:
+          SOLO_UNO: ${{ inputs.solo_uno }}
+        run: |
+          if [ -n "$SOLO_UNO" ] && [ "$SOLO_UNO" != "${{ matrix.brute }}" ]; then
+            echo "saltar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "saltar=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Jugar serpientes y canjear
+        if: steps.filtro.outputs.saltar != 'true'
         run: node serpientes_worker.js "${{ matrix.brute }}"
       - name: Subir resultado
         if: always()
