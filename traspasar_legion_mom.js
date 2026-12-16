@@ -124,6 +124,15 @@ async function req(method, p, body, token) {
       let j = {}; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { error: txt }; }
       if (r.status === 200) return j;
       if (r.status === 429) { const err = new Error('429 retos: ' + (j.error || '')); err.rate = true; throw err; }
+      if (r.status === 409 && String(j.error || '').includes('reto pendiente')) {
+        // habia un reto pendiente viejo de este LEGION hacia este MOM: lo cancelo y salto a otro LEGION
+        try {
+          const sl = await stateOf(L.name);
+          const x = (sl.outgoing || []).find(o => String(o.rival || '').toLowerCase() === target.name.toLowerCase() && (!o.status || o.status === 'pending'));
+          if (x) await req('POST', 'coins/cancel', { name: L.name, id: x.id }, map.get(L.name.toLowerCase()));
+        } catch (e2) {}
+        const err = new Error('409 reto pendiente viejo -> cancelado, salto LEGION'); err.skip = true; throw err;
+      }
       if (r.status === 502 || r.status === 503) { await sleep(4000 + a * 2000); continue; }
       throw new Error('challenge HTTP ' + r.status + ' ' + JSON.stringify(j).slice(0, 100));
     }
@@ -131,6 +140,7 @@ async function req(method, p, body, token) {
   }
   async function jugar(target, L, stake, extra) {
     const legLow = target.coins < PROT;
+    let incId = null;
     try {
       const ch = await retar(L, target, stake);
       if (!ch) throw new Error('challenge sin respuesta');
@@ -141,6 +151,7 @@ async function req(method, p, body, token) {
         inc = (ms.incoming || []).find(x => String(x.rival || '').toLowerCase() === L.name.toLowerCase() && (!x.status || x.status === 'pending'));
       }
       if (!inc) throw new Error('no llego reto a ' + target.name);
+      incId = inc.id;
       const ans = await req('POST', 'coins/answer', { name: target.name, id: inc.id, accept: true }, map.get(target.name.toLowerCase()));
       if (ans.status !== 200) throw new Error('answer HTTP ' + ans.status + ' ' + JSON.stringify(ans.json).slice(0, 100));
       let winner = null;
@@ -159,7 +170,13 @@ async function req(method, p, body, token) {
         log('#' + nDuelo + ' [' + extra.fase + '] ' + L.name + '(L' + L.level + ') ' + stake + ' vs ' + target.name + '(L' + target.level + ') -> ' + (winner === L.name ? 'LEGION' : 'MOM') + ' | MOM ' + target.coins + 'c | LEG ' + L.coins + 'c | min ' + vals[0] + ' max ' + vals[vals.length - 1] + ' | MOM ' + momWins + ' LEG ' + legWins + ' fail ' + fails);
       }
     } catch (e) {
-      if (e.rate) {
+      if (incId) { try { await req('POST', 'coins/cancel', { name: L.name, id: incId }, map.get(L.name.toLowerCase())); log('reto ' + incId + ' cancelado tras fallo'); } catch (e3) {} }
+      if (e.skip) {
+        L.turnoOk = nDuelo + 6;
+        out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message });
+        log('SALTO ' + L.name + ': ' + e.message);
+        await sleep(600);
+      } else if (e.rate) {
         L.bloqueadoHasta = Date.now() + 30 * 60 * 1000;
         out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message + ' (bloqueado 30 min)' });
         log('429 ' + L.name + ' bloqueado 30 min -> siguiente LEGION');
