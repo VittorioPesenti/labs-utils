@@ -16,6 +16,12 @@ on:
 permissions:
   contents: read
 
+# Una sola ejecucion a la vez: si un cron de GitHub se dispara mientras hay un
+# traspaso en curso, el segundo queda en cola (no corre en paralelo).
+concurrency:
+  group: traspaso-monedas
+  cancel-in-progress: false
+
 jobs:
   traspaso:
     name: "traspaso LEGION -> MOM/GODS"
