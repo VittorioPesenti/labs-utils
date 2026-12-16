@@ -54,3 +54,41 @@ jobs:
           name: traspaso-monedas
           path: traspaso_monedas.json
           if-no-files-found: warn
+  extras-mom:
+    name: "comprar y jugar extras MOM/GODS"
+    needs: traspaso
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: echo "hora=$(TZ=America/Santiago date +%H)" >> "$GITHUB_OUTPUT"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        uses: actions/checkout@v4
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Comprar y jugar batallas extra
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '23') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node comprar_jugar_mom_todo.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extras-mom
+          path: comprar_jugar_mom_todo.json
+          if-no-files-found: warn

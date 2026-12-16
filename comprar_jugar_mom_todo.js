@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+'use strict';
+// Todos los MOM/GODS compran el maximo de combates extra que pueden hoy (hasta 3 = 300 monedas)
+// y juegan TODOS los combates que les queden (extras comprados + sobrantes de recompensas)
+// para subir de nivel. Si no llegan a 100 monedas, no compran.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const API = 'https://elbruto.my/api/';
+const DIR = __dirname;
+const TOKENS = path.join(DIR, 'tokens_MOM_actions.json.enc');
+const TODOS = path.join(DIR, 'reclamar_todos.json');
+const LEGION = path.join(DIR, 'legion_500.json');
+const OUT = path.join(DIR, 'comprar_jugar_mom_todo.json');
+const PASS = process.env.ESTADO_PASS || '';
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
+function decryptTokens() {
+  const raw = fs.readFileSync(TOKENS, 'utf8').replace(/\s+/g, '');
+  const buf = Buffer.from(raw, 'base64');
+  if (buf.slice(0, 8).toString('latin1') !== 'Salted__') throw new Error('Formato de tokens no esperado');
+  const salt = buf.slice(8, 16), ct = buf.slice(16);
+  const keyiv = crypto.pbkdf2Sync(PASS, salt, 200000, 48, 'sha256');
+  const d = crypto.createDecipheriv('aes-256-cbc', keyiv.slice(0, 32), keyiv.slice(32, 48));
+  return JSON.parse(Buffer.concat([d.update(ct), d.final()]).toString('utf8'));
+}
+async function req(method, p, body, token) {
+  const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  if (token) headers['X-Token'] = token;
+  for (let a = 0; a < 4; a++) {
+    let r;
+    try { r = await fetch(API + p, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(25000) }); }
+    catch (e) { await sleep(1500 + a * 1000); continue; }
+    const text = await r.text();
+    let j = {};
+    try { j = text ? JSON.parse(text) : {}; } catch (e) { j = { error: text }; }
+    if (r.ok) return { status: r.status, json: j };
+    if (r.status === 429 || r.status === 502 || r.status === 503) { await sleep(2500 + a * 1800); continue; }
+    return { status: r.status, json: j };
+  }
+  throw new Error('sin respuesta');
+}
+const brute = async (name, token) => (await req('GET', 'brute/' + encodeURIComponent(name), null, token)).json.brute;
+let fallbackOpp = null;
+async function getFallbackOpp() {
+  if (fallbackOpp) return fallbackOpp;
+  try { const m = await brute('MOM'); if (m) fallbackOpp = { name: m.name, level: m.level, look: m.look, real: true }; } catch (e) {}
+  return fallbackOpp;
+}
+async function fightAll(name, token) {
+  let b = await brute(name, token);
+  if (!b) return { name, done: 0, error: 'sin brute' };
+  const startFights = Number(b.fightsLeft) || 0;
+  let done = 0;
+  while (done < startFights) {
+    let row = null;
+    try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.json.rows || [])[0]; } catch (e) {}
+    if (!row) { await sleep(1200); try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.json.rows || [])[0]; } catch (e) {} }
+    if (!row) row = await getFallbackOpp();
+    if (!row) break;
+    let start;
+    try { start = await req('POST', 'fight/start', { name, opp: { name: row.name, level: row.level, look: row.look, real: true } }, token); } catch (e) { log(name + ': fight/start error ' + e.message); break; }
+    if (!start.json.fightId) { log(name + ': sin fightId ' + JSON.stringify(start.json).slice(0, 100)); break; }
+    try { await req('POST', 'fight/abandon', { fightId: start.json.fightId }, token); } catch (e) {}
+    for (let i = 0; i < 5; i++) { try { const f = await req('GET', 'fight/' + encodeURIComponent(start.json.fightId), null, token); if (f.json.ended) break; } catch (e) {} await sleep(250); }
+    done++;
+    try { b = await brute(name, token); } catch (e) {}
+    await sleep(1400 + Math.random() * 800);
+  }
+  try { b = await brute(name, token); } catch (e) {}
+  return { name, done, total: startFights, level: b ? b.level : null, fightsLeft: b ? b.fightsLeft : null };
+}
+(async () => {
+  if (!PASS) throw new Error('Falta ESTADO_PASS');
+  const todos = JSON.parse(fs.readFileSync(TODOS, 'utf8'));
+  const legSet = new Set(JSON.parse(fs.readFileSync(LEGION, 'utf8')).map(x => x.toLowerCase()));
+  const names = todos.filter(x => !legSet.has(x.toLowerCase()));
+  const map = new Map(decryptTokens().map(t => [String(t.name).toLowerCase(), t.token]));
+  const out = { generado: new Date().toISOString(), total: names.length, comprados: [], sinMonedas: [], jugadas: [], fail: [] };
+  const save = () => fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
+  log('=== COMPRAR COMBATES EXTRA MOM/GODS (' + names.length + ') ===');
+  for (const name of names) {
+    const token = map.get(name.toLowerCase());
+    if (!token) { out.fail.push({ name, fase: 'buy', why: 'sin token' }); continue; }
+    try {
+      const st = (await req('POST', 'coins/state', { name }, token)).json;
+      const n = Math.min(3, Number(st.canBuy) || 0, Math.floor((st.coins || 0) / (st.price || 100)));
+      if (n >= 1) {
+        const r = await req('POST', 'coins/buy', { name, n }, token);
+        if (r.status !== 200) throw new Error('buy HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 100));
+        const s = r.json;
+        out.comprados.push({ name, n, costo: n * (st.price || 100), coinsAntes: st.coins, coinsDespues: s.coins, fightsLeft: s.fightsLeft, extra: s.extra, canBuy: s.canBuy, nivelAntes: st.level });
+        log('COMPRA ' + name + ' (L' + st.level + '): +' + n + ' combate(s) por ' + (n * (st.price || 100)) + ' -> coins ' + s.coins + ' | fightsLeft ' + s.fightsLeft);
+      } else {
+        out.sinMonedas.push({ name, coins: st.coins, level: st.level });
+        log('SIN COMPRA ' + name + ': coins ' + st.coins + ' (<100) | L' + st.level);
+      }
+    } catch (e) { out.fail.push({ name, fase: 'buy', why: e.message }); log('FALLO COMPRA ' + name + ': ' + e.message); }
+    await sleep(300);
+  }
+  save();
+  const totalComprados = out.comprados.reduce((a, x) => a + x.n, 0);
+  const totalCosto = out.comprados.reduce((a, x) => a + x.costo, 0);
+  log('=== COMPRAS: ' + out.comprados.length + ' brutos, ' + totalComprados + ' combates, ' + totalCosto + ' monedas | sin monedas ' + out.sinMonedas.length + ' | fail ' + out.fail.length + ' ===');
+  const aJugar = names;
+  let i = 0;
+  async function worker() {
+    while (true) {
+      const idx = i++;
+      if (idx >= aJugar.length) break;
+      const name = aJugar[idx];
+      try {
+        const r = await fightAll(name, map.get(name.toLowerCase()));
+        if (r.total > 0 || r.error) { out.jugadas.push(r); log('JUGADO ' + name + ': ' + r.done + '/' + r.total + ' | nivel ' + r.level + ' | quedan ' + r.fightsLeft); }
+      } catch (e) { out.fail.push({ name, fase: 'play', why: e.message }); log('FALLO JUEGO ' + name + ': ' + e.message); }
+      save();
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, () => worker()));
+  save();
+  let coinsTotal = 0; const detalle = []; const lvSubidos = [];
+  for (const name of names) {
+    try {
+      const st = (await req('POST', 'coins/state', { name }, map.get(name.toLowerCase()))).json;
+      coinsTotal += st.coins || 0;
+      const antes = out.comprados.find(x => x.name === name);
+      detalle.push({ name, coins: st.coins, level: st.level, fightsLeft: st.fightsLeft, canBuy: st.canBuy });
+      if (antes && antes.nivelAntes != null) lvSubidos.push(name + ' L' + antes.nivelAntes + '->' + st.level);
+    } catch (e) {}
+    await sleep(80);
+  }
+  out.estadoFinal = detalle;
+  save();
+  const ok = out.jugadas.filter(x => x.done === x.total).length;
+  const totalJugados = out.jugadas.reduce((a, x) => a + (x.done || 0), 0);
+  log('FIN: comprados ' + out.comprados.length + ' (' + totalComprados + ' combates, ' + totalCosto + ' monedas) | jugados ' + totalJugados + ' combates (' + ok + '/' + out.jugadas.length + ' brutos completos) | fail ' + out.fail.length);
+  log('MONEDAS MOM/GODS restantes: ' + coinsTotal + ' | fightsLeft sum ' + detalle.reduce((a, x) => a + (x.fightsLeft || 0), 0));
+  log('SUBIDAS DE NIVEL (' + lvSubidos.length + '): ' + lvSubidos.join(' | '));
+})().catch(e => { log('ERROR FATAL: ' + e.message); process.exit(1); });
