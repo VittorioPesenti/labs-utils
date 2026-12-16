@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 'use strict';
 // Traspaso de monedas LEGION -> MOM/GODS con duelos con apuesta.
-// Cada LEGION con monedas reta apostando TODO su saldo a un top MOM/GODS (los de mayor nivel).
-// El MOM/GODS acepta el reto inmediatamente y se resuelve el duelo: el ganador se lleva las dos apuestas.
-// Si gana el LEGION, queda con el doble y vuelve a retar en la siguiente ronda hasta quedar en 0.
-// Ritmo lento (1 duelo a la vez, 3.5 s por defecto) para no saturar el servidor.
+// Reparto "al mas pobre primero" con proteccion de los MOM/GODS debiles:
+//   FASE A (fragiles): los MOM/GODS con poco saldo y nivel bajo (GUI_w3_ia7ze4, GUI_w5_f57xel, KIK_w19_dfplg2)
+//      suben apostando 10 (apuesta minima, estilo timido) contra el LEGION mas debil segun un modelo
+//      logistico de probabilidad de victoria (entrenado con los duelos reales de anoche).
+//   FASE B (resto): siempre el MOM/GODS mas pobre; apuesta <= 20% de su saldo; meta 600 por bruto
+//      (asi, tras comprar los 3 combates extra de 300, todos quedan con >= 300 monedas).
+//      Mientras un bruto esta bajo 600 se elige el rival mas debil; cuando ya llego a 600 (sobrante)
+//      se gasta el mas fuerte para reservar los debiles.
+// Reglas: apuesta minima 10; el MOM/GODS debe tener >= apuesta para aceptar; si gana MOM suma la
+// apuesta, si pierde la resta; el LEGION puede quedar en 0 (si gana, suma la apuesta a su saldo).
+// Un duelo a la vez, pausa de 3.5 s. Guarda progreso tras cada duelo.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -13,11 +20,18 @@ const DIR = __dirname;
 const TOKENS = path.join(DIR, 'tokens_MOM_actions.json.enc');
 const LEGIONFILE = path.join(DIR, 'legion_500.json');
 const TODOSFILE = path.join(DIR, 'reclamar_todos.json');
+const STATSFILE = path.join(DIR, 'stats_555.json');
 const OUT = path.join(DIR, 'traspaso_monedas.json');
 const PASS = process.env.ESTADO_PASS || '';
 const DELAY = Number(process.env.TRASPASO_DELAY || 3500);
-const MAX_ROUNDS = Number(process.env.TRASPASO_MAX_ROUNDS || 30);
+const MAX_DUELOS = Number(process.env.TRASPASO_MAX_DUELOS || 2600);
 const MIN_STAKE = 10;
+const META = 600;
+const PROT = 150; // bajo este saldo: apuesta fija de 10 y rival mas debil
+const FRAGILES = ['GUI_w3_ia7ze4', 'GUI_w5_f57xel', 'KIK_w19_dfplg2'];
+// Modelo logistico P(gana LEGION) segun [dNivel, dHp/100, dStr/10, dAgi/20, dSpd/15, dEnd/15, dPerks/5] = MOM - LEGION
+const MODEL = { intercept: 1.9484424992048528, coefs: [-0.3652486707133318, 0.001301645093970982, -0.08635330178880614, -0.35437813419771075, -0.2426255754328875, 0.0011714805845743767, -0.4362587567669221] };
+const DEF_STATS = [340, 40, 55, 28, 25, 12];
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {
@@ -47,120 +61,164 @@ async function req(method, p, body, token) {
 }
 (async () => {
   if (!PASS) throw new Error('Falta ESTADO_PASS');
-  const legión = JSON.parse(fs.readFileSync(LEGIONFILE, 'utf8'));
-  const legSet = new Set(legión.map(x => String(x).toLowerCase()));
+  const legNames = JSON.parse(fs.readFileSync(LEGIONFILE, 'utf8'));
+  const legSet = new Set(legNames.map(x => String(x).toLowerCase()));
   const todos = JSON.parse(fs.readFileSync(TODOSFILE, 'utf8'));
   const momNames = todos.filter(x => !legSet.has(String(x).toLowerCase()));
+  const STATS = JSON.parse(fs.readFileSync(STATSFILE, 'utf8'));
   const map = new Map(decryptTokens().map(t => [String(t.name).toLowerCase(), t.token]));
-  const stateOf = async (n) => {
+  const statsOf = (n) => { const a = STATS[n] || DEF_STATS; return { h: a[0], s: a[1], a: a[2], p: a[3], e: a[4], k: a[5] }; };
+  const pLeg = (mn, ml, ln, ll) => {
+    const m = statsOf(mn), l = statsOf(ln);
+    const f = [ml - ll, (m.h - l.h) / 100, (m.s - l.s) / 10, (m.a - l.a) / 20, (m.p - l.p) / 15, (m.e - l.e) / 15, (m.k - l.k) / 5];
+    let z = MODEL.intercept; for (let j = 0; j < 7; j++) z += f[j] * MODEL.coefs[j];
+    return 1 / (1 + Math.exp(-z));
+  };
+  async function stateOf(n) {
     const t = map.get(n.toLowerCase());
     if (!t) throw new Error('sin token ' + n);
     return (await req('POST', 'coins/state', { name: n }, t)).json;
-  };
-  log('=== TRASPASO LEGION -> MOM/GODS | ' + legión.length + ' LEGION | ' + momNames.length + ' MOM/GODS | delay ' + DELAY + 'ms ===');
-  // 1) Saldos iniciales LEGION y niveles de MOM/GODS
-  const balance = new Map();
-  {
-    let i = 0;
+  }
+  async function scan(names) {
+    const res = new Map(); let i = 0;
     async function w() {
       while (true) {
-        const idx = i++;
-        if (idx >= legión.length) break;
-        const n = legión[idx];
-        try { const s = await stateOf(n); balance.set(n, s.coins || 0); } catch (e) { balance.set(n, -1); }
-        await sleep(60);
+        const k = i++; if (k >= names.length) break;
+        const n = names[k];
+        for (let a = 0; a < 4; a++) {
+          try { const s = await stateOf(n); res.set(n, { name: n, coins: s.coins || 0, level: s.level || 0 }); break; }
+          catch (e) { await sleep(1200 + a * 900); if (a === 3) res.set(n, { name: n, error: e.message }); }
+        }
+        await sleep(20);
       }
     }
-    await Promise.all([w(), w(), w()]);
+    await Promise.all([w(), w(), w(), w()]);
+    return res;
   }
-  const conSaldo = [...balance.entries()].filter(([, c]) => c >= MIN_STAKE);
-  const errIni = [...balance.entries()].filter(([, c]) => c < 0).map(([n]) => n);
-  if (errIni.length) for (const n of errIni) { try { const s = await stateOf(n); balance.set(n, s.coins || 0); } catch (e) {} }
-  log('LEGION con monedas >= ' + MIN_STAKE + ': ' + conSaldo.length + ' | total LEGION ' + [...balance.values()].filter(c => c > 0).reduce((a, b) => a + b, 0) + ' | errores saldo ' + errIni.length);
-  const momInfo = [];
-  for (const n of momNames) {
-    try { const s = await stateOf(n); momInfo.push({ name: n, level: s.level || 0, coins: s.coins || 0, token: map.get(n.toLowerCase()) }); }
-    catch (e) { log('MOM sin estado ' + n + ': ' + e.message); }
-  }
-  momInfo.sort((a, b) => b.level - a.level || b.coins - a.coins);
-  log('MOM/GODS ordenados por nivel: ' + momInfo.slice(0, 8).map(x => x.name + ' L' + x.level).join(' | '));
-  const out = { generado: new Date().toISOString(), legionConSaldoInicial: conSaldo.length, rondas: [], duelos: [], fail: [], resumen: {} };
+  log('=== TRASPASO LEGION -> MOM/GODS (al mas pobre primero + proteccion fragiles; meta ' + META + ') ===');
+  const momScan = await scan(momNames);
+  const legScan = await scan(legNames);
+  const mom = new Map(), leg = new Map();
+  for (const n of momNames) { const x = momScan.get(n) || {}; mom.set(n, { name: n, coins: x.coins || 0, level: x.level || 0 }); }
+  for (const n of legNames) { const x = legScan.get(n) || {}; leg.set(n, { name: n, coins: x.coins || 0, level: x.level || 0 }); }
+  const momTotal0 = [...mom.values()].reduce((a, x) => a + x.coins, 0);
+  const legTotal0 = [...leg.values()].reduce((a, x) => a + x.coins, 0);
+  log('Inicial: MOM ' + momTotal0 + ' monedas (' + mom.size + ') | LEGION ' + legTotal0 + ' en ' + [...leg.values()].filter(x => x.coins >= MIN_STAKE).length + ' brutos');
+  const out = { generado: new Date().toISOString(), meta: META, inicial: { momTotal: momTotal0, legTotal: legTotal0 }, duelos: [], fail: [], fases: {}, final: {} };
   const save = () => fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
   save();
-  let rr = 0, totalDuelos = 0, momWins = 0, legWins = 0;
-  for (let round = 1; round <= MAX_ROUNDS; round++) {
-    const activos = [...balance.entries()].filter(([, c]) => c >= MIN_STAKE).map(([n]) => n);
-    const totalLeg = [...balance.values()].filter(c => c > 0).reduce((a, b) => a + b, 0);
-    log('=== RONDA ' + round + ' | activos ' + activos.length + ' | monedas LEGION ' + totalLeg + ' ===');
-    if (!activos.length) break;
-    let rMom = 0, rLeg = 0, rFail = 0;
-    for (const leg of activos) {
-      let stake = balance.get(leg) || 0;
-      // saldo real por si acaso
-      try { const sl = await stateOf(leg); stake = sl.coins || 0; balance.set(leg, stake); } catch (e) { out.fail.push({ ronda: round, leg, why: 'state: ' + e.message }); rFail++; await sleep(DELAY); continue; }
-      if (stake < MIN_STAKE) continue;
-      const legT = map.get(leg.toLowerCase());
-      // elegir MOM/GODS con monedas suficientes, priorizando mayor nivel (rueda)
-      let mom = null, sm = null;
-      for (let k = 0; k < momInfo.length; k++) {
-        const cand = momInfo[(rr + k) % momInfo.length];
-        try {
-          const s = await stateOf(cand.name);
-          if ((s.coins || 0) >= stake) { mom = cand.name; sm = s; rr = (rr + k + 1) % momInfo.length; break; }
-        } catch (e) {}
-        await sleep(150);
+
+  let momWins = 0, legWins = 0, fails = 0, nDuelo = 0;
+  const sleepD = () => sleep(DELAY + Math.floor(Math.random() * 400));
+  async function jugar(target, L, stake, extra) {
+    const legLow = target.coins < PROT;
+    try {
+      const ch = await req('POST', 'coins/challenge', { name: L.name, to: target.name, stake }, map.get(L.name.toLowerCase()));
+      if (ch.status !== 200) throw new Error('challenge HTTP ' + ch.status + ' ' + JSON.stringify(ch.json).slice(0, 100));
+      let inc = null;
+      for (let k = 0; k < 6 && !inc; k++) {
+        await sleep(k === 0 ? 450 : 700);
+        const ms = await stateOf(target.name);
+        inc = (ms.incoming || []).find(x => String(x.rival || '').toLowerCase() === L.name.toLowerCase() && (!x.status || x.status === 'pending'));
       }
-      if (!mom) { out.fail.push({ ronda: round, leg, stake, why: 'sin MOM con monedas suficientes' }); rFail++; await sleep(DELAY); continue; }
-      const momT = map.get(mom.toLowerCase());
-      try {
-        const ch = await req('POST', 'coins/challenge', { name: leg, to: mom, stake }, legT);
-        if (ch.status !== 200) throw new Error('challenge HTTP ' + ch.status + ' ' + JSON.stringify(ch.json).slice(0, 100));
-        let inc = null;
-        for (let k = 0; k < 6 && !inc; k++) {
-          await sleep(k === 0 ? 500 : 800);
-          const ms = await stateOf(mom);
-          inc = (ms.incoming || []).find(x => String(x.rival || '').toLowerCase() === leg.toLowerCase() && (!x.status || x.status === 'pending'));
-        }
-        if (!inc) throw new Error('no llegó reto a ' + mom);
-        const ans = await req('POST', 'coins/answer', { name: mom, id: inc.id, accept: true }, momT);
-        if (ans.status !== 200) throw new Error('answer HTTP ' + ans.status + ' ' + JSON.stringify(ans.json).slice(0, 100));
-        let winner = null;
-        try { const d = await req('GET', 'coins/duel?id=' + encodeURIComponent(inc.id), null, momT); winner = d.json.winner || null; } catch (e) {}
-        await sleep(250);
-        const sl2 = await stateOf(leg);
-        const sm2 = await stateOf(mom);
-        const coinsAfter = sl2.coins || 0;
-        balance.set(leg, coinsAfter);
-        if (winner === mom) rMom++; else if (winner === leg) rLeg++;
-        totalDuelos++; if (winner === mom) momWins++; else if (winner === leg) legWins++;
-        out.duelos.push({ ronda: round, leg, mom, stake, winner, duel: inc.id, legCoins: coinsAfter, momCoins: sm2.coins });
-        if (totalDuelos % 25 === 0) log('progreso: ' + totalDuelos + ' duelos | MOM ' + momWins + ' | LEGION ' + legWins + ' | fail ' + out.fail.length + ' | ronda ' + round + ' ' + leg + ' ' + stake + ' vs ' + mom + ' -> ' + winner + ' | LEGION ' + coinsAfter);
-      } catch (e) {
-        rFail++;
-        out.fail.push({ ronda: round, leg, mom, stake, why: e.message });
-        log('R' + round + ' FALLO ' + leg + ' (' + stake + ') vs ' + mom + ': ' + e.message);
-        try { const sl2 = await stateOf(leg); balance.set(leg, sl2.coins || 0); } catch (e2) {}
+      if (!inc) throw new Error('no llego reto a ' + target.name);
+      const ans = await req('POST', 'coins/answer', { name: target.name, id: inc.id, accept: true }, map.get(target.name.toLowerCase()));
+      if (ans.status !== 200) throw new Error('answer HTTP ' + ans.status + ' ' + JSON.stringify(ans.json).slice(0, 100));
+      let winner = null;
+      try { const d = await req('GET', 'coins/duel?id=' + encodeURIComponent(inc.id), null, map.get(target.name.toLowerCase())); winner = d.json.winner || null; } catch (e) {}
+      await sleep(200);
+      const sl = await stateOf(L.name);
+      const sm = await stateOf(target.name);
+      L.coins = sl.coins || 0; L.level = sl.level || L.level;
+      target.coins = sm.coins || 0; target.level = sm.level || target.level;
+      nDuelo++;
+      if (winner === target.name) momWins++; else if (winner === L.name) legWins++;
+      out.duelos.push({ n: nDuelo, fase: extra.fase, leg: L.name, mom: target.name, stake, winner, legCoins: L.coins, momCoins: target.coins });
+      if (winner === L.name || nDuelo % 20 === 0 || target.coins >= META || target.coins < MIN_STAKE || extra.forzar) {
+        const vals = [...mom.values()].map(x => x.coins).sort((a, b) => a - b);
+        log('#' + nDuelo + ' [' + extra.fase + '] ' + L.name + '(L' + L.level + ') ' + stake + ' vs ' + target.name + '(L' + target.level + ') -> ' + (winner === L.name ? 'LEGION' : 'MOM') + ' | MOM ' + target.coins + 'c | LEG ' + L.coins + 'c | min ' + vals[0] + ' max ' + vals[vals.length - 1] + ' | MOM ' + momWins + ' LEG ' + legWins + ' fail ' + fails);
       }
-      save();
-      await sleep(DELAY);
+    } catch (e) {
+      fails++;
+      out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message });
+      log('FALLO ' + L.name + ' vs ' + target.name + ' (' + stake + '): ' + e.message);
+      try { const sl = await stateOf(L.name); L.coins = sl.coins || 0; L.level = sl.level || L.level; } catch (e2) {}
+      try { const sm = await stateOf(target.name); target.coins = sm.coins || 0; target.level = sm.level || target.level; } catch (e2) {}
+      await sleep(2500);
     }
-    out.rondas.push({ ronda: round, activos: activos.length, momWins: rMom, legionWins: rLeg, fail: rFail, restanteLegion: [...balance.values()].filter(c => c > 0).reduce((a, b) => a + b, 0) });
     save();
-    log('--- fin ronda ' + round + ': MOM ' + rMom + ' | LEGION ' + rLeg + ' | fail ' + rFail + ' | monedas LEGION restantes ' + [...balance.values()].filter(c => c > 0).reduce((a, b) => a + b, 0) + ' ---');
+    await sleepD();
   }
-  // Resumen final con consulta en vivo
-  let legTotal = 0, momTotal = 0; const legRest = [];
-  for (const n of legión) {
-    try { const s = await stateOf(n); legTotal += s.coins || 0; if ((s.coins || 0) > 0) legRest.push({ name: n, coins: s.coins }); } catch (e) {}
-    await sleep(50);
+  const legDisp = () => [...leg.values()].filter(x => x.coins >= MIN_STAKE);
+
+  // FASE A: fragiles (en orden: primero el de peores probabilidades para que use los LEGION mas debiles)
+  for (const fn of FRAGILES) {
+    const t = mom.get(fn);
+    if (!t) continue;
+    const antes = t.coins;
+    let dA = 0;
+    while (t.coins >= MIN_STAKE && t.coins < META && nDuelo < MAX_DUELOS) {
+      const opts = legDisp().filter(l => l.coins >= 10 && ((l.coins - 10) === 0 || (l.coins - 10) >= MIN_STAKE));
+      if (!opts.length) break;
+      let best = null, bp = 2;
+      for (const l of opts) { const p = pLeg(t.name, t.level, l.name, l.level); if (p < bp) { bp = p; best = l; } }
+      await jugar(t, best, 10, { fase: 'A', forzar: (dA % 10 === 0) });
+      dA++;
+    }
+    log('FASE A ' + fn + ': ' + antes + ' -> ' + t.coins + ' en ' + dA + ' duelos');
+    out.fases['fragil_' + fn] = { antes, despues: t.coins, duelos: dA };
+    save();
   }
-  for (const n of momNames) {
-    try { const s = await stateOf(n); momTotal += s.coins || 0; } catch (e) {}
-    await sleep(50);
+
+  // FASE B: resto (al mas pobre primero, meta 600, apuesta <= 20% del saldo)
+  while (nDuelo < MAX_DUELOS) {
+    const legsD = legDisp();
+    if (!legsD.length) break;
+    const moms = [...mom.values()].filter(x => x.coins >= MIN_STAKE);
+    if (!moms.length) break;
+    moms.sort((a, b) => a.coins - b.coins);
+    let target = null, elegido = null;
+    for (const cand of moms) {
+      const B = cand.coins;
+      const cap = Math.max(10, Math.floor((B * 0.2) / 10) * 10);
+      const d = B < META ? META - B : Infinity;
+      const want = B < PROT ? 10 : Math.max(10, Math.min(cap, d === Infinity ? cap : Math.max(10, Math.floor(Math.min(d, cap) / 10) * 10)));
+      const opts = [];
+      for (const l of legsD) {
+        const stake = l.coins >= want ? want : l.coins;
+        if (!(stake >= MIN_STAKE && stake <= l.coins && stake <= B && ((l.coins - stake) === 0 || (l.coins - stake) >= MIN_STAKE))) continue;
+        opts.push({ l, stake, p: pLeg(cand.name, cand.level, l.name, l.level) });
+      }
+      if (!opts.length) continue;
+      // bajo 600: rival mas debil; ya en 600 (sobrante): gastar el mas fuerte
+      const useWeak = B < META;
+      const pick = useWeak ? opts.reduce((a, b) => (b.p < a.p ? b : a)) : opts.reduce((a, b) => (b.p > a.p ? b : a));
+      target = cand; elegido = pick; break;
+    }
+    if (!target || !elegido) { log('Sin combinacion valida de apuesta; quedan ' + legsD.length + ' LEGION con monedas.'); break; }
+    await jugar(target, elegido.l, elegido.stake, { fase: 'B', forzar: false });
   }
-  out.resumen = { totalDuelos, momWins, legWins, fail: out.fail.length, legionRestante: legTotal, legionConMonedas: legRest, momTotal };
+
+  // Verificacion final
+  log('=== VERIFICACION FINAL ===');
+  const momFin = await scan(momNames);
+  const legFin = await scan(legNames);
+  const momVals = momNames.map(n => ({ name: n, coins: (momFin.get(n) || {}).coins || 0, level: (momFin.get(n) || {}).level || 0 }));
+  const momTot = momVals.reduce((a, x) => a + x.coins, 0);
+  const legTot = legNames.reduce((a, n) => a + ((legFin.get(n) || {}).coins || 0), 0);
+  const legCon = legNames.filter(n => ((legFin.get(n) || {}).coins || 0) > 0).length;
+  const vals = momVals.map(x => x.coins).sort((a, b) => a - b);
+  out.final = {
+    duelos: nDuelo, momWins, legWins, fail: fails,
+    momTotal: momTot, legTotal: legTot, legionConMonedas: legCon,
+    momMin: vals[0], momMax: vals[vals.length - 1],
+    momMenosMeta: momVals.filter(x => x.coins < META).map(x => ({ name: x.name, coins: x.coins })),
+    momMenos300: momVals.filter(x => x.coins < 300).map(x => ({ name: x.name, coins: x.coins })),
+    mom: momVals,
+  };
   save();
-  log('FIN: duelos ' + totalDuelos + ' | MOM gana ' + momWins + ' | LEGION gana ' + legWins + ' | fail ' + out.fail.length);
-  log('MONEDAS FINALES: LEGION ' + legTotal + ' (en ' + legRest.length + ' brutos) | MOM/GODS ' + momTotal + ' | total ' + (legTotal + momTotal));
-  if (legRest.length) log('LEGION con monedas restantes: ' + legRest.slice(0, 20).map(x => x.name + ':' + x.coins).join(', '));
+  log('FIN: duelos ' + nDuelo + ' | MOM gana ' + momWins + ' | LEGION gana ' + legWins + ' | fail ' + fails);
+  log('LEGION: ' + legTot + ' monedas en ' + legCon + ' brutos');
+  log('MOM/GODS: ' + momTot + ' monedas | min ' + vals[0] + ' | max ' + vals[vals.length - 1] + ' | <600: ' + out.final.momMenosMeta.length + ' | <300: ' + out.final.momMenos300.length + ' | total ' + (momTot + legTot));
+  if (out.final.momMenosMeta.length) log('MOM/GODS <600: ' + out.final.momMenosMeta.slice(0, 20).map(x => x.name + ':' + x.coins).join(', '));
 })().catch(e => { log('ERROR FATAL: ' + e.message); process.exit(1); });
