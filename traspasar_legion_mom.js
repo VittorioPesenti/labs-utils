@@ -96,6 +96,8 @@ async function req(method, p, body, token) {
     return res;
   }
   log('=== TRASPASO LEGION -> MOM/GODS (al mas pobre primero + proteccion fragiles; meta ' + META + ') ===');
+  const START_WAIT_S = Number(process.env.START_WAIT_S || 0);
+  if (START_WAIT_S > 0) { log('Esperando ' + START_WAIT_S + 's para enfriar el limite de retos...'); await sleep(START_WAIT_S * 1000); }
   const momScan = await scan(momNames);
   const legScan = await scan(legNames);
   const mom = new Map(), leg = new Map();
@@ -110,11 +112,38 @@ async function req(method, p, body, token) {
 
   let momWins = 0, legWins = 0, fails = 0, nDuelo = 0;
   const sleepD = () => sleep(DELAY + Math.floor(Math.random() * 400));
+  // El servidor limita los retos seguidos: HTTP 429 "Demasiados retos seguidos; espera un poco."
+  // Ante 429 esperamos cada vez mas (1, 2, 4, 5, 5... min) sin volver a golpear el endpoint.
+  async function retar(L, target, stake) {
+    const waits = [60000, 120000, 240000, 300000, 300000, 300000, 300000, 300000, 300000, 300000];
+    for (let a = 0; a < 30; a++) {
+      let r;
+      try {
+        r = await fetch(API + 'coins/challenge', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': map.get(L.name.toLowerCase()) }, body: JSON.stringify({ name: L.name, to: target.name, stake }), signal: AbortSignal.timeout(25000) });
+      } catch (e) {
+        log('challenge error de red (' + e.message + ') -> espero 10s');
+        await sleep(10000);
+        continue;
+      }
+      const txt = await r.text();
+      let j = {}; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { error: txt }; }
+      if (r.status === 200) return j;
+      if (r.status === 429) {
+        const w = waits[Math.min(a, waits.length - 1)];
+        log('429 retos: ' + (j.error || '') + ' -> espero ' + Math.round(w / 1000) + 's');
+        await sleep(w);
+        continue;
+      }
+      if (r.status === 502 || r.status === 503) { await sleep(5000); continue; }
+      throw new Error('challenge HTTP ' + r.status + ' ' + JSON.stringify(j).slice(0, 100));
+    }
+    throw new Error('challenge 429 persistente tras varias esperas');
+  }
   async function jugar(target, L, stake, extra) {
     const legLow = target.coins < PROT;
     try {
-      const ch = await req('POST', 'coins/challenge', { name: L.name, to: target.name, stake }, map.get(L.name.toLowerCase()));
-      if (ch.status !== 200) throw new Error('challenge HTTP ' + ch.status + ' ' + JSON.stringify(ch.json).slice(0, 100));
+      const ch = await retar(L, target, stake);
+      if (!ch) throw new Error('challenge sin respuesta');
       let inc = null;
       for (let k = 0; k < 6 && !inc; k++) {
         await sleep(k === 0 ? 450 : 700);
