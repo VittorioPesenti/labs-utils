@@ -13,6 +13,9 @@ const PASS = process.env.ESTADO_PASS || '';
 const CLAN_IDS = String(process.env.CLAN_IDS || process.env.CLAN_ID || '765,817')
   .split(',').map(x => Number(x.trim())).filter(Boolean);
 const MAX_FIGHTS = Number(process.env.MAX_FIGHTS || 10);
+// Lista fija de miembros (JSON) para repartir los grupos siempre igual entre runners.
+// Si no se define, se leen los clanes desde la API.
+const NAMES_FILE = process.env.NAMES_FILE || '';
 const CHECK_ONLY = process.argv.includes('--check');
 const REWARDS_ONLY = process.argv.includes('--rewards-only');
 function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; }
@@ -151,8 +154,9 @@ async function claimReward(name, token) {
   if (!PASS) throw new Error('Falta ESTADO_PASS');
   const tokens = decryptTokens();
   const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
-  let members = await clanMembers();
+  let members = NAMES_FILE ? JSON.parse(fs.readFileSync(NAMES_FILE, 'utf8')) : await clanMembers();
   members.sort((a, b) => a.localeCompare(b)); // orden estable para repartir igual entre runners
+  if (NAMES_FILE) console.log('Lista fija ' + NAMES_FILE + ': ' + members.length + ' miembros.');
   const totalMiembros = members.length;
   if (GROUPS > 0 && GROUP > 0) {
     members = members.filter((_, i) => i % GROUPS === GROUP - 1);

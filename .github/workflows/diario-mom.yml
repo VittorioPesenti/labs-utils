@@ -78,4 +78,5 @@ jobs:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
           GROUPS: "34"
+          NAMES_FILE: "mom_55.json"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"

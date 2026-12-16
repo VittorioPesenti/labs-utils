@@ -62,4 +62,5 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "167"
           CLAN_IDS: "858,859,860,861,862,863,864,865,866,867"
+          NAMES_FILE: "legion_500.json"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
