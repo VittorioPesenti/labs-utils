@@ -102,7 +102,7 @@ async function req(method, p, body, token) {
   const legScan = await scan(legNames);
   const mom = new Map(), leg = new Map();
   for (const n of momNames) { const x = momScan.get(n) || {}; mom.set(n, { name: n, coins: x.coins || 0, level: x.level || 0 }); }
-  for (const n of legNames) { const x = legScan.get(n) || {}; leg.set(n, { name: n, coins: x.coins || 0, level: x.level || 0 }); }
+  for (const n of legNames) { const x = legScan.get(n) || {}; leg.set(n, { name: n, coins: x.coins || 0, level: x.level || 0, bloqueadoHasta: 0, turnoOk: 0 }); }
   const momTotal0 = [...mom.values()].reduce((a, x) => a + x.coins, 0);
   const legTotal0 = [...leg.values()].reduce((a, x) => a + x.coins, 0);
   log('Inicial: MOM ' + momTotal0 + ' monedas (' + mom.size + ') | LEGION ' + legTotal0 + ' en ' + [...leg.values()].filter(x => x.coins >= MIN_STAKE).length + ' brutos');
@@ -112,32 +112,22 @@ async function req(method, p, body, token) {
 
   let momWins = 0, legWins = 0, fails = 0, nDuelo = 0;
   const sleepD = () => sleep(DELAY + Math.floor(Math.random() * 400));
-  // El servidor limita los retos seguidos: HTTP 429 "Demasiados retos seguidos; espera un poco."
-  // Ante 429 esperamos cada vez mas (1, 2, 4, 5, 5... min) sin volver a golpear el endpoint.
+  // El servidor limita los retos seguidos POR BRUTO: HTTP 429 "Demasiados retos seguidos; espera un poco."
+  // Ante 429 se marca ESE LEGION como bloqueado un rato y se elige otro (no se insiste con el mismo).
   async function retar(L, target, stake) {
-    const waits = [60000, 120000, 240000, 300000, 300000, 300000, 300000, 300000, 300000, 300000];
-    for (let a = 0; a < 30; a++) {
+    for (let a = 0; a < 4; a++) {
       let r;
       try {
         r = await fetch(API + 'coins/challenge', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Token': map.get(L.name.toLowerCase()) }, body: JSON.stringify({ name: L.name, to: target.name, stake }), signal: AbortSignal.timeout(25000) });
-      } catch (e) {
-        log('challenge error de red (' + e.message + ') -> espero 10s');
-        await sleep(10000);
-        continue;
-      }
+      } catch (e) { await sleep(2500 + a * 1500); continue; }
       const txt = await r.text();
       let j = {}; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { error: txt }; }
       if (r.status === 200) return j;
-      if (r.status === 429) {
-        const w = waits[Math.min(a, waits.length - 1)];
-        log('429 retos: ' + (j.error || '') + ' -> espero ' + Math.round(w / 1000) + 's');
-        await sleep(w);
-        continue;
-      }
-      if (r.status === 502 || r.status === 503) { await sleep(5000); continue; }
+      if (r.status === 429) { const err = new Error('429 retos: ' + (j.error || '')); err.rate = true; throw err; }
+      if (r.status === 502 || r.status === 503) { await sleep(4000 + a * 2000); continue; }
       throw new Error('challenge HTTP ' + r.status + ' ' + JSON.stringify(j).slice(0, 100));
     }
-    throw new Error('challenge 429 persistente tras varias esperas');
+    throw new Error('challenge sin respuesta tras reintentos de red');
   }
   async function jugar(target, L, stake, extra) {
     const legLow = target.coins < PROT;
@@ -161,6 +151,7 @@ async function req(method, p, body, token) {
       L.coins = sl.coins || 0; L.level = sl.level || L.level;
       target.coins = sm.coins || 0; target.level = sm.level || target.level;
       nDuelo++;
+      L.turnoOk = nDuelo + 6; // no reutilizar el mismo LEGION en los proximos 6 retos
       if (winner === target.name) momWins++; else if (winner === L.name) legWins++;
       out.duelos.push({ n: nDuelo, fase: extra.fase, leg: L.name, mom: target.name, stake, winner, legCoins: L.coins, momCoins: target.coins });
       if (winner === L.name || nDuelo % 20 === 0 || target.coins >= META || target.coins < MIN_STAKE || extra.forzar) {
@@ -168,12 +159,19 @@ async function req(method, p, body, token) {
         log('#' + nDuelo + ' [' + extra.fase + '] ' + L.name + '(L' + L.level + ') ' + stake + ' vs ' + target.name + '(L' + target.level + ') -> ' + (winner === L.name ? 'LEGION' : 'MOM') + ' | MOM ' + target.coins + 'c | LEG ' + L.coins + 'c | min ' + vals[0] + ' max ' + vals[vals.length - 1] + ' | MOM ' + momWins + ' LEG ' + legWins + ' fail ' + fails);
       }
     } catch (e) {
-      fails++;
-      out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message });
-      log('FALLO ' + L.name + ' vs ' + target.name + ' (' + stake + '): ' + e.message);
-      try { const sl = await stateOf(L.name); L.coins = sl.coins || 0; L.level = sl.level || L.level; } catch (e2) {}
-      try { const sm = await stateOf(target.name); target.coins = sm.coins || 0; target.level = sm.level || target.level; } catch (e2) {}
-      await sleep(2500);
+      if (e.rate) {
+        L.bloqueadoHasta = Date.now() + 30 * 60 * 1000;
+        out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message + ' (bloqueado 30 min)' });
+        log('429 ' + L.name + ' bloqueado 30 min -> siguiente LEGION');
+        await sleep(600);
+      } else {
+        fails++;
+        out.fail.push({ n: nDuelo + 1, fase: extra.fase, leg: L.name, mom: target.name, stake, why: e.message });
+        log('FALLO ' + L.name + ' vs ' + target.name + ' (' + stake + '): ' + e.message);
+        try { const sl = await stateOf(L.name); L.coins = sl.coins || 0; L.level = sl.level || L.level; } catch (e2) {}
+        try { const sm = await stateOf(target.name); target.coins = sm.coins || 0; target.level = sm.level || target.level; } catch (e2) {}
+        await sleep(2000);
+      }
     }
     save();
     await sleepD();
@@ -185,14 +183,22 @@ async function req(method, p, body, token) {
     const t = mom.get(fn);
     if (!t) continue;
     const antes = t.coins;
-    let dA = 0;
+    let dA = 0, esperas = 0;
     while (t.coins >= MIN_STAKE && t.coins < META && nDuelo < MAX_DUELOS) {
-      const opts = legDisp().filter(l => l.coins >= 10 && ((l.coins - 10) === 0 || (l.coins - 10) >= MIN_STAKE));
-      if (!opts.length) break;
+      const ahora = Date.now();
+      const validos = legDisp().filter(l => l.coins >= 10 && ((l.coins - 10) === 0 || (l.coins - 10) >= MIN_STAKE));
+      const noBloq = validos.filter(l => l.bloqueadoHasta <= ahora);
+      if (!noBloq.length) {
+        if (validos.length && esperas < 6) { esperas++; log('FASE A ' + fn + ': LEGION disponibles bloqueados por 429; espero 60s (' + esperas + '/6)'); await sleep(60000); continue; }
+        log('FASE A ' + fn + ': sin LEGION disponibles; corto'); break;
+      }
+      const frescos = noBloq.filter(l => l.turnoOk <= nDuelo);
+      const pool = frescos.length ? frescos : noBloq;
       let best = null, bp = 2;
-      for (const l of opts) { const p = pLeg(t.name, t.level, l.name, l.level); if (p < bp) { bp = p; best = l; } }
+      for (const l of pool) { const p = pLeg(t.name, t.level, l.name, l.level); if (p < bp) { bp = p; best = l; } }
+      const antesD = nDuelo;
       await jugar(t, best, 10, { fase: 'A', forzar: (dA % 10 === 0) });
-      dA++;
+      if (nDuelo > antesD) dA++;
     }
     log('FASE A ' + fn + ': ' + antes + ' -> ' + t.coins + ' en ' + dA + ' duelos');
     out.fases['fragil_' + fn] = { antes, despues: t.coins, duelos: dA };
@@ -200,9 +206,16 @@ async function req(method, p, body, token) {
   }
 
   // FASE B: resto (al mas pobre primero, meta 600, apuesta <= 20% del saldo)
+  let esperasB = 0;
   while (nDuelo < MAX_DUELOS) {
-    const legsD = legDisp();
-    if (!legsD.length) break;
+    const ahora = Date.now();
+    const legsTodos = legDisp();
+    if (!legsTodos.length) break;
+    const legsD = legsTodos.filter(l => l.bloqueadoHasta <= ahora);
+    if (!legsD.length) {
+      if (esperasB < 6) { esperasB++; log('FASE B: todos los LEGION con monedas bloqueados por 429; espero 60s (' + esperasB + '/6)'); await sleep(60000); continue; }
+      log('FASE B: LEGION bloqueados; corto'); break;
+    }
     const moms = [...mom.values()].filter(x => x.coins >= MIN_STAKE);
     if (!moms.length) break;
     moms.sort((a, b) => a.coins - b.coins);
@@ -219,13 +232,17 @@ async function req(method, p, body, token) {
         opts.push({ l, stake, p: pLeg(cand.name, cand.level, l.name, l.level) });
       }
       if (!opts.length) continue;
+      const frescos = opts.filter(o => o.l.turnoOk <= nDuelo);
+      const pool = frescos.length ? frescos : opts;
       // bajo 600: rival mas debil; ya en 600 (sobrante): gastar el mas fuerte
       const useWeak = B < META;
-      const pick = useWeak ? opts.reduce((a, b) => (b.p < a.p ? b : a)) : opts.reduce((a, b) => (b.p > a.p ? b : a));
+      const pick = useWeak ? pool.reduce((a, b) => (b.p < a.p ? b : a)) : pool.reduce((a, b) => (b.p > a.p ? b : a));
       target = cand; elegido = pick; break;
     }
     if (!target || !elegido) { log('Sin combinacion valida de apuesta; quedan ' + legsD.length + ' LEGION con monedas.'); break; }
+    const antesD = nDuelo;
     await jugar(target, elegido.l, elegido.stake, { fase: 'B', forzar: false });
+    if (nDuelo > antesD) esperasB = 0;
   }
 
   // Verificacion final
