@@ -1,0 +1,90 @@
+name: Serpientes MOM/GODS (workers)
+
+# Juega "Isla de las Serpientes" en linea (10 min + Adulto) desde workers de GitHub (cada
+# runner con su IP) para conseguir un codigo SERP por bruto y canjearlo (+10 combates extra).
+# Ritmo lento: max-parallel 4 y un job por bruto. Solo los MOM/GODS pendientes de la lista.
+
+on:
+  workflow_dispatch:
+    inputs:
+      solo_uno:
+        description: "Probar solo con un bruto (opcional)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: serpientes-workers
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    name: "serpiente ${{ matrix.brute }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        brute:
+          - SM_w13_z1bxsc
+          - KIK_w1_kybrlo
+          - KIK_w20_wc1p0t
+          - KIK_w11_2bi6by
+          - KIK_w3_khp6xc
+          - KIK_w2_8u58is
+          - MOM_w5_wgla35
+          - KIK_w22_hhkwoe
+          - KIK_w5_ru7brv
+          - KIK_w19_dfplg2
+          - KIK_w13_mno9nj
+          - SM_w15_c4ckzl
+          - GUI_w25_97x6ok
+          - GUI_w11_65f0wx
+          - GUI_w3_ia7ze4
+          - GUI_w5_f57xel
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Jugar serpientes y canjear
+        run: node serpientes_worker.js "${{ matrix.brute }}"
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: serpiente-resultado-${{ matrix.brute }}
+          path: serpientes_resultado_*.json
+          if-no-files-found: warn
+  fusion:
+    name: "fusionar resultados serpientes"
+    needs: worker
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: serpiente-resultado-*
+          path: serpientes_resultados
+          merge-multiple: true
+      - name: Fusionar
+        run: node serpientes_fusion.js
+      - name: Subir resumen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: serpientes-resumen
+          path: serpientes_resumen.json
+          if-no-files-found: warn
