@@ -233,7 +233,9 @@ async function req(method, p, body, token) {
       if (esperasB < 6) { esperasB++; log('FASE B: todos los LEGION con monedas bloqueados por 429; espero 60s (' + esperasB + '/6)'); await sleep(60000); continue; }
       log('FASE B: LEGION bloqueados; corto'); break;
     }
-    const moms = [...mom.values()].filter(x => x.coins >= MIN_STAKE);
+    // No tocar MOM/GODS con menos de 100 monedas: ya compraron lo que podian y arriesgarlos en
+    // duelos con apuestas de 10 puede dejarlos bajo 10 (sin poder recibir mas hasta la recompensa).
+    const moms = [...mom.values()].filter(x => x.coins >= 100);
     if (!moms.length) break;
     moms.sort((a, b) => a.coins - b.coins);
     let target = null, elegido = null;
