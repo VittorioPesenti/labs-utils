@@ -1,0 +1,127 @@
+{
+  "generado": "2026-12-19T23:54:52.151Z",
+  "total": 10,
+  "ok": true,
+  "lideres": [
+    {
+      "worker": 1,
+      "newName": "LoboGris12",
+      "id": 2022186759,
+      "level": 1,
+      "clanId": 1157,
+      "clanName": "Los Hijos del Eclipse",
+      "oldLeader": "MatiasRojas",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 2,
+      "newName": "UltimoX",
+      "id": 2039308720,
+      "level": 1,
+      "clanId": 1153,
+      "clanName": "Furia Carmesí",
+      "oldLeader": "SofiaMendez",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 3,
+      "newName": "SombraX7",
+      "id": 2014619097,
+      "level": 1,
+      "clanId": 1154,
+      "clanName": "Cuervos de Medianoche",
+      "oldLeader": "LucasFernandez",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 4,
+      "newName": "RayoVivo23",
+      "id": 2010476091,
+      "level": 1,
+      "clanId": 1158,
+      "clanName": "Titanes del Vacío",
+      "oldLeader": "ValentinaSoto",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 5,
+      "newName": "CuervoNocturno7",
+      "id": 2095257579,
+      "level": 1,
+      "clanId": 1151,
+      "clanName": "Legado de Cenizas",
+      "oldLeader": "DiegoCastro",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 6,
+      "newName": "FenixRex99",
+      "id": 2068860049,
+      "level": 1,
+      "clanId": 1155,
+      "clanName": "Tempestad Nocturna",
+      "oldLeader": "CamilaRios",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 7,
+      "newName": "NocheBravaX",
+      "id": 2006151559,
+      "level": 1,
+      "clanId": 1156,
+      "clanName": "Jinetes del Caos",
+      "oldLeader": "MartinaPaz",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 8,
+      "newName": "FuegoLoco13",
+      "id": 2031876835,
+      "level": 1,
+      "clanId": 1152,
+      "clanName": "Lobos de Hierro",
+      "oldLeader": "JoaquinLara",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 9,
+      "newName": "CalaveraX",
+      "id": 2094588621,
+      "level": 1,
+      "clanId": 1159,
+      "clanName": "Calaveras de Oro",
+      "oldLeader": "LuciaMorales",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    },
+    {
+      "worker": 10,
+      "newName": "TormentaZz",
+      "id": 2103794908,
+      "level": 1,
+      "clanId": 1160,
+      "clanName": "Espectros del Alba",
+      "oldLeader": "TomasHerrera",
+      "protected": true,
+      "creado": true,
+      "estado": "creado"
+    }
+  ]
+}
