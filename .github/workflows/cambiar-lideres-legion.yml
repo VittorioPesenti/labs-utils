@@ -1,0 +1,73 @@
+name: Cambiar lideres LEGION a nombres normales
+
+# Pone a los 10 brutos con nombres normales como lideres de los 10 clanes LEGION
+# (sale el lider bot, entra el normal y se le pasa la jefatura) y crea el clan
+# "La Vieja Guardia" con los 10 ex-jefes.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cambiar-lideres-legion
+  cancel-in-progress: false
+
+jobs:
+  cambiar:
+    name: "cambiar lideres y crear clan ex-jefes"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Ver IP del runner
+        run: echo "IP: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+      - name: Cambiar lideres y crear ex-jefes
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node cambiar_lideres_legion.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cambiar-lideres-resultado
+          path: cambiar_lideres_resultado.json
+          if-no-files-found: warn
+      - name: Publicar resultado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cambiar_lideres_resultado.json lideres_normales.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "Cambiar lideres LEGION a nombres normales + La Vieja Guardia [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar cambio de lideres."
+          exit 1
