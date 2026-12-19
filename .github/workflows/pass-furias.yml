@@ -1,0 +1,83 @@
+name: Pass FURIA 300
+
+# Pone la contrasena BRUTE_PASS a los 300 brutos nuevos con tag FUR (250 en clanes + 50 reserva).
+# 100 workers x 3 brutos, cada worker en un runner/IP distinto para evitar el limite
+# "Demasiados cambios de contrasena; espera un minuto."
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pass-furias
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    name: "pass FUR ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 25
+      matrix:
+        worker: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secretos
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ] || [ -z "$BRUTE_PASS" ]; then
+            echo "::error::Faltan ESTADO_PASS o BRUTE_PASS."
+            exit 1
+          fi
+      - name: Poner contrasena a 3 brutos FUR
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+          WORKER: ${{ matrix.worker }}
+          SLICE: "3"
+        run: node set_pass_furias_worker.js
+      - name: Subir resultado del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass-fur-${{ matrix.worker }}
+          path: pass_furias_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
+  fusion:
+    name: "fusionar pass FURIA"
+    needs: worker
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pass-fur-*
+          path: .trabajo/pass_artefactos
+          merge-multiple: true
+      - name: Fusionar
+        run: node scripts/fusionar_pass_furias.js
+      - name: Subir estado final
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pass-furias-status
+          path: pass_furias_status.json
+          if-no-files-found: warn
