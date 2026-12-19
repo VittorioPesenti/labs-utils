@@ -59,8 +59,14 @@
         "GUI_w7_m9wodm",
         "GUI_w25_snp441"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1157,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 859,
@@ -119,8 +125,14 @@
         "GUI_w23_xr9au8",
         "KIK_w7_znug0c"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1153,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 860,
@@ -179,8 +191,14 @@
         "SM_w10_owudy3",
         "SM_w2_y32dor"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1154,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 861,
@@ -239,8 +257,14 @@
         "GUI_w7_4th20l",
         "GUI_w25_sijw0u"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1158,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 862,
@@ -299,8 +323,14 @@
         "GUI_w14_2ajnv4",
         "GUI_w16_ha3ki2"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1151,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 863,
@@ -359,8 +389,14 @@
         "SM_w23_nse6kh",
         "GUI_w9_t3cog3"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1155,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 864,
@@ -419,8 +455,14 @@
         "GUI_w13_3zf77n",
         "GUI_w22_m67vxq"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1156,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 865,
@@ -479,8 +521,14 @@
         "KIK_w14_30lf6d",
         "SM_w8_ksdq0d"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1152,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 866,
@@ -539,8 +587,14 @@
         "GUI_w15_b22a01",
         "GUI_w5_pfl0eh"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1159,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     },
     {
       "oldClanId": 867,
@@ -599,8 +653,15 @@
         "GUI_w21_vfj0b5",
         "GUI_w3_7gbzzm"
       ],
-      "newClanId": null,
-      "estado": "pendiente"
+      "newClanId": 1160,
+      "estado": "migrado",
+      "movedNow": 49,
+      "alreadyInNew": 0,
+      "newMembersCount": 50,
+      "fails": [],
+      "oldClanMembersLeft": 0,
+      "actualizado": "2026-12-19T23:39:32.550Z"
     }
-  ]
+  ],
+  "actualizado": "2026-12-19T23:39:32.550Z"
 }
