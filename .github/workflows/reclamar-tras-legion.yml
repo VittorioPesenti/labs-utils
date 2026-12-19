@@ -1,0 +1,33 @@
+name: Reclamar recompensas tras Diario LEGION
+
+# Cuando termina "Diario LEGION - 500" (los 500 LEGION de los 10 clanes),
+# dispara automaticamente "Reclamar recompensas 555" para cubrir las
+# recompensas que no se hayan reclamado en el diario (limite 3 por IP).
+# Asi la cadena corre en GitHub sin depender del PC local.
+
+on:
+  workflow_run:
+    workflows: ["Diario LEGION - 500"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  reclamar:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar reclamar-todos.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ACTIVE=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow reclamar-todos.yml --status in_progress --json databaseId --jq 'length')
+          QUEUED=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow reclamar-todos.yml --status queued --json databaseId --jq 'length')
+          if [ "$ACTIVE" -gt 0 ] || [ "$QUEUED" -gt 0 ]; then
+            echo "Ya hay un reclamar-todos activo/en cola; no lanzo otro."
+          else
+            gh workflow run reclamar-todos.yml --repo "$GITHUB_REPOSITORY" --ref main
+            echo "reclamar-todos.yml lanzado tras Diario LEGION."
+          fi
