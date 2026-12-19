@@ -1,6 +1,6 @@
-name: Entrenar FURIA 250 y fundar clanes
+name: Entrenar FURIA 300 y fundar clanes
 
-# Entrena a los 250 brutos nuevos (tag FUR): 10 combates diarios + torneo + reclamo
+# Entrena a los 300 brutos nuevos (tag FUR): 10 combates diarios + torneo + reclamo
 # (recompensa solo desde nivel 10). Corre todos los dias despues del reinicio de Chile.
 # Al terminar, fundar_furias.js revisa si los 5 lideres ya llegaron a nivel 10:
 #   - funda FURIA-01 .. FURIA-05 con cada lider
@@ -21,14 +21,14 @@ concurrency:
 
 jobs:
   entrenar:
-    name: "grupo ${{ matrix.group }}/50"
+    name: "grupo ${{ matrix.group }}/60"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
-        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
     steps:
       - name: Descargar repo
         uses: actions/checkout@v4
@@ -48,8 +48,8 @@ jobs:
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
-          GROUPS: "50"
-          NAMES_FILE: "furias_250.json"
+          GROUPS: "60"
+          NAMES_FILE: "furias_300.json"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
 
   fundar:

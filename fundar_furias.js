@@ -56,12 +56,25 @@ async function req(method, p, body, token) {
     // el nivel 10 solo hace falta para reclamar recompensas. Igual reintentamos si falla.
     if (!c.clanId) {
       log(c.name + ': fundando clan con ' + c.leader + '...');
-      let r = await req('POST', 'clan/create', { name: c.leader, clanName: c.name }, lt);
-      if (r.status === 200 && r.json.clan && r.json.clan.id) {
+      let r = null;
+      for (let a = 0; a < 5; a++) {
+        try {
+          const res = await fetch(API + 'clan/create', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Token': lt }, body: JSON.stringify({ name: c.leader, clanName: c.name }), signal: AbortSignal.timeout(30000) });
+          const txt = await res.text(); let j = {}; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { error: txt }; }
+          r = { status: res.status, json: j };
+        } catch (e) { r = { status: 0, json: { error: e.message } }; }
+        if (r.status === 200 && r.json.clan && r.json.clan.id) break;
+        log(c.name + ': create intento ' + (a + 1) + ' HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 120));
+        if (r.status === 429 || r.status === 0) { await sleep(65000); continue; }
+        break;
+      }
+      if (r && r.status === 200 && r.json.clan && r.json.clan.id) {
         c.clanId = r.json.clan.id;
+        c.estado = 'creado';
+        c.creadoEn = new Date().toISOString();
         log(c.name + ': creado clan id ' + c.clanId);
       } else {
-        log(c.name + ': create HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 160) + ' -> busco clan existente');
+        log(c.name + ': create fallo final HTTP ' + (r ? r.status : '?') + ' -> busco clan existente');
         for (let id = 858; id < 1600 && !c.clanId; id++) {
           try {
             const d = await req('GET', 'clan/' + id);
@@ -70,9 +83,7 @@ async function req(method, p, body, token) {
           if (id % 40 === 0) await sleep(80);
         }
       }
-      if (!c.clanId) { c.estado = 'error_crear'; log(c.name + ': no pude crear/encontrar el clan'); estado.clanes.push({ name: c.name, estado: c.estado }); continue; }
-      c.creadoEn = new Date().toISOString();
-      c.estado = 'creado';
+      if (!c.clanId) { c.estado = 'error_crear'; log(c.name + ': no pude crear/encontrar el clan'); estado.clanes.push({ name: c.name, estado: c.estado }); fs.writeFileSync(CLANES_FILE, JSON.stringify(data, null, 2)); continue; }
       fs.writeFileSync(CLANES_FILE, JSON.stringify(data, null, 2));
       await sleep(800);
     }
