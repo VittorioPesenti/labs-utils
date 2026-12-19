@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-19T23:14:41.119Z",
+  "generado": "2026-12-19T23:22:26.902Z",
   "clanes": [
     {
       "name": "FURIA-01",
@@ -33,7 +33,13 @@
     },
     {
       "name": "FURIA-06",
-      "estado": "error_crear"
+      "clanId": 1149,
+      "leader": "FUR_w26_l81utn",
+      "level": 8,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
     }
   ]
 }

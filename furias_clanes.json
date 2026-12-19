@@ -682,9 +682,11 @@
         "FUR_w30_cpx1id",
         "FUR_w30_93p9qb"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1149,
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T23:22:27.216Z",
+      "ultimoIntento": "2026-12-19T23:22:47.478Z"
     }
   ],
   "extras": [],
