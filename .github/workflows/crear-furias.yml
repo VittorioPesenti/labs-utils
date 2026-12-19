@@ -47,7 +47,8 @@ jobs:
           fi
 
       - name: Ver IP del runner
-        run: echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+        run: |
+          echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
 
       - name: Crear brutos FUR
         env:
