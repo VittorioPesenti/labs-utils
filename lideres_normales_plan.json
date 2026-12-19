@@ -1,0 +1,76 @@
+{
+  "generado": "2026-12-19T23:44:01.736Z",
+  "exClanName": "La Vieja Guardia",
+  "lideres": [
+    {
+      "worker": 1,
+      "newName": "MatiasRojas",
+      "clanId": 1157,
+      "clanName": "Los Hijos del Eclipse",
+      "oldLeader": "GUI_w6_tnze6h"
+    },
+    {
+      "worker": 2,
+      "newName": "SofiaMendez",
+      "clanId": 1153,
+      "clanName": "Furia Carmesí",
+      "oldLeader": "SM_w20_8t30px"
+    },
+    {
+      "worker": 3,
+      "newName": "LucasFernandez",
+      "clanId": 1154,
+      "clanName": "Cuervos de Medianoche",
+      "oldLeader": "GUI_w14_yjfkxq"
+    },
+    {
+      "worker": 4,
+      "newName": "ValentinaSoto",
+      "clanId": 1158,
+      "clanName": "Titanes del Vacío",
+      "oldLeader": "SM_w7_es0k37"
+    },
+    {
+      "worker": 5,
+      "newName": "DiegoCastro",
+      "clanId": 1151,
+      "clanName": "Legado de Cenizas",
+      "oldLeader": "GUI_w3_8xl73y"
+    },
+    {
+      "worker": 6,
+      "newName": "CamilaRios",
+      "clanId": 1155,
+      "clanName": "Tempestad Nocturna",
+      "oldLeader": "GUI_w24_il96bw"
+    },
+    {
+      "worker": 7,
+      "newName": "MartinaPaz",
+      "clanId": 1156,
+      "clanName": "Jinetes del Caos",
+      "oldLeader": "GUI_w22_6di28v"
+    },
+    {
+      "worker": 8,
+      "newName": "JoaquinLara",
+      "clanId": 1152,
+      "clanName": "Lobos de Hierro",
+      "oldLeader": "GUI_w6_6ivazh"
+    },
+    {
+      "worker": 9,
+      "newName": "LuciaMorales",
+      "clanId": 1159,
+      "clanName": "Calaveras de Oro",
+      "oldLeader": "GUI_w24_0d8mlf"
+    },
+    {
+      "worker": 10,
+      "newName": "TomasHerrera",
+      "clanId": 1160,
+      "clanName": "Espectros del Alba",
+      "oldLeader": "GUI_w19_snsgcm"
+    }
+  ]
+}
