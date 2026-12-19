@@ -1,0 +1,102 @@
+name: Entrenar FURIA 250 y fundar clanes
+
+# Entrena a los 250 brutos nuevos (tag FUR): 10 combates diarios + torneo + reclamo
+# (recompensa solo desde nivel 10). Corre todos los dias despues del reinicio de Chile.
+# Al terminar, fundar_furias.js revisa si los 5 lideres ya llegaron a nivel 10:
+#   - funda FURIA-01 .. FURIA-05 con cada lider
+#   - une a los 49 miembros restantes de cada clan
+# Guarda clanId/estado en furias_clanes.json (commit [skip ci]).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'   # 00:00 Chile verano / 23:00 Chile invierno, ya tras el reinicio de las 22:00
+
+permissions:
+  contents: write
+
+concurrency:
+  group: entrenar-furias
+  cancel-in-progress: false
+
+jobs:
+  entrenar:
+    name: "grupo ${{ matrix.group }}/50"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Entrenar, torneo y recompensa
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "50"
+          NAMES_FILE: "furias_250.json"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
+
+  fundar:
+    name: "fundar clanes FURIA (nivel 10)"
+    needs: entrenar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fundar clanes y unir miembros
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node fundar_furias.js
+      - name: Subir estado de clanes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: furias-clanes-estado
+          path: furias_clan_estado.json
+          if-no-files-found: warn
+      - name: Publicar estado de clanes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add furias_clanes.json furias_clan_estado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en clanes."
+            exit 0
+          fi
+          git commit -m "FURIA: estado de clanes [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            echo "Push rechazado; sincronizo y reintento $i..."
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar estado de clanes FURIA."
+          exit 1
