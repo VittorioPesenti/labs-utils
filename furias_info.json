@@ -1,0 +1,2797 @@
+{
+  "generado": "2026-12-19T22:51:40.723Z",
+  "tag": "FUR",
+  "ok": true,
+  "totalCreados": 300,
+  "seleccionados": 250,
+  "faltan": 0,
+  "extras": 50,
+  "workers": [
+    {
+      "worker": "1",
+      "ip": "20.59.239.20",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "2",
+      "ip": "130.131.223.229",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "3",
+      "ip": "68.154.39.91",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "4",
+      "ip": "172.174.191.92",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "5",
+      "ip": "20.184.135.193",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "6",
+      "ip": "20.94.54.81",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "7",
+      "ip": "172.214.46.97",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "8",
+      "ip": "128.85.55.93",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "9",
+      "ip": "40.65.61.34",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "10",
+      "ip": "20.15.103.116",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "11",
+      "ip": "172.191.174.228",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "12",
+      "ip": "3.42.157.124",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "13",
+      "ip": "52.224.244.98",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "14",
+      "ip": "20.246.54.187",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "15",
+      "ip": "134.138.61.169",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "16",
+      "ip": "20.221.79.36",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "17",
+      "ip": "20.15.103.24",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "18",
+      "ip": "20.171.33.177",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "19",
+      "ip": "52.7.11.124",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "20",
+      "ip": "52.165.95.80",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "21",
+      "ip": "20.119.41.195",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "22",
+      "ip": "3.41.210.75",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "23",
+      "ip": "3.42.157.114",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "24",
+      "ip": "135.119.111.125",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "25",
+      "ip": "4.242.53.65",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "26",
+      "ip": "68.154.7.116",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "27",
+      "ip": "9.234.15.212",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "28",
+      "ip": "64.236.153.98",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "29",
+      "ip": "3.41.210.70",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    },
+    {
+      "worker": "30",
+      "ip": "57.151.138.0",
+      "created": 10,
+      "cupo": false,
+      "errores": []
+    }
+  ],
+  "clanes": [
+    {
+      "index": 1,
+      "name": "FURIA-01",
+      "leader": "FUR_w1_gqwd1u",
+      "size": 50
+    },
+    {
+      "index": 2,
+      "name": "FURIA-02",
+      "leader": "FUR_w2_br9td3",
+      "size": 50
+    },
+    {
+      "index": 3,
+      "name": "FURIA-03",
+      "leader": "FUR_w3_gicarh",
+      "size": 50
+    },
+    {
+      "index": 4,
+      "name": "FURIA-04",
+      "leader": "FUR_w4_svoopv",
+      "size": 50
+    },
+    {
+      "index": 5,
+      "name": "FURIA-05",
+      "leader": "FUR_w5_gs2ehu",
+      "size": 50
+    }
+  ],
+  "extrasNombres": [
+    "FUR_w26_l81utn",
+    "FUR_w26_n2jp16",
+    "FUR_w26_dnxxwk",
+    "FUR_w26_ygtg82",
+    "FUR_w26_nsj6tv",
+    "FUR_w26_x34en2",
+    "FUR_w26_3kr5yq",
+    "FUR_w26_w43g0p",
+    "FUR_w26_fn0r9n",
+    "FUR_w26_zzanf7",
+    "FUR_w27_480e8f",
+    "FUR_w27_940ecb",
+    "FUR_w27_rj89ia",
+    "FUR_w27_aer9gs",
+    "FUR_w27_dy5dao",
+    "FUR_w27_gvk0fm",
+    "FUR_w27_oxcrg1",
+    "FUR_w27_t6cvk2",
+    "FUR_w27_lrjsrl",
+    "FUR_w27_fe965b",
+    "FUR_w28_55quyo",
+    "FUR_w28_93r3mf",
+    "FUR_w28_aryfmv",
+    "FUR_w28_5e2bxk",
+    "FUR_w28_453hus",
+    "FUR_w28_ybtkkr",
+    "FUR_w28_3dulhy",
+    "FUR_w28_ga5s5t",
+    "FUR_w28_gesc9i",
+    "FUR_w28_qoab7u",
+    "FUR_w29_ofl1kc",
+    "FUR_w29_hhootf",
+    "FUR_w29_yei6yq",
+    "FUR_w29_eg3g57",
+    "FUR_w29_gczue8",
+    "FUR_w29_jtsbo9",
+    "FUR_w29_j138oj",
+    "FUR_w29_ioya52",
+    "FUR_w29_gwsqnv",
+    "FUR_w29_bwy90y"
+  ],
+  "brutos": [
+    {
+      "name": "FUR_w1_gqwd1u",
+      "id": 2132615884,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 39,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_z2mswt",
+      "id": 2099603863,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_4f4nhj",
+      "id": 2048026863,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 26,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w1_b01hpj",
+      "id": 2010607171,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_9fbgqg",
+      "id": 2098623371,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 43,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_xrckuz",
+      "id": 2146141684,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w1_l265gr",
+      "id": 2130635048,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 54,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_m3n542",
+      "id": 2012294332,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 42,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_4fid8n",
+      "id": 2064112381,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w1_kakke1",
+      "id": 2002720412,
+      "worker": 1,
+      "ip": "20.59.239.20",
+      "agi100": 70,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_z5j1uh",
+      "id": 2005941133,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 30,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_br9td3",
+      "id": 2065950301,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 35,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_vfqwel",
+      "id": 2013583252,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 17,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_qqly5n",
+      "id": 2064274696,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 24,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_pv1knq",
+      "id": 2134511588,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 37,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_pgqp2h",
+      "id": 2077025078,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 21,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_eed1c9",
+      "id": 2096749092,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 45,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_irg0ff",
+      "id": 2086691151,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 40,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_7qa95x",
+      "id": 2058557677,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 31,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w2_u0x6hj",
+      "id": 2121963225,
+      "worker": 2,
+      "ip": "130.131.223.229",
+      "agi100": 34,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_za64bh",
+      "id": 2038070834,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 29,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_3pi4ck",
+      "id": 2120525611,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 25,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_gicarh",
+      "id": 2145900007,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 42,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_jt8fyo",
+      "id": 2119088029,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 36,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_76dbup",
+      "id": 2140904159,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 35,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_jlg6ft",
+      "id": 2114558432,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 48,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_dgkb0j",
+      "id": 2135949065,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 25,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w3_ncqgpm",
+      "id": 2040347066,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 52,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_6xlstu",
+      "id": 2010860303,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 20,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w3_k1876j",
+      "id": 2064347941,
+      "worker": 3,
+      "ip": "68.154.39.91",
+      "agi100": 21,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_xs58t3",
+      "id": 2086206675,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 27,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_siknse",
+      "id": 2022476969,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 21,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_uksgt4",
+      "id": 2106708232,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 35,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_svoopv",
+      "id": 2039783335,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 31,
+      "mascotas": 4,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_yiqh5d",
+      "id": 2129946142,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 57,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_op4wy6",
+      "id": 2009164361,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 35,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_blgwt9",
+      "id": 2074610188,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 31,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_59iqw8",
+      "id": 2142609391,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 17,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_t3kwtn",
+      "id": 2130289538,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 37,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w4_ac33iu",
+      "id": 2076384165,
+      "worker": 4,
+      "ip": "172.174.191.92",
+      "agi100": 26,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_6f4poi",
+      "id": 2045617352,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_igjqyf",
+      "id": 2080626742,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 35,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_pihpn9",
+      "id": 2048444771,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 39,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_ktw30z",
+      "id": 2080383266,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 32,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_gs2ehu",
+      "id": 2123319855,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w5_exjnvn",
+      "id": 2102233950,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 37,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_0xl9m1",
+      "id": 2075427426,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_26tsze",
+      "id": 2037767883,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 17,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w5_004iff",
+      "id": 2010527174,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 46,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w5_soc4fc",
+      "id": 2030176198,
+      "worker": 5,
+      "ip": "20.184.135.193",
+      "agi100": 18,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w6_5sf3qx",
+      "id": 2079176076,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 24,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_3q0ayn",
+      "id": 2132521075,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 45,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_4127ds",
+      "id": 2122476074,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 73,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w6_rsh3u6",
+      "id": 2067366540,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 23,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_ht78eo",
+      "id": 2052796963,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 43,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_zxm1lo",
+      "id": 2066939844,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 28,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_0fyu7f",
+      "id": 2124799502,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 26,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_bgujux",
+      "id": 2066825775,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 22,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w6_0kx8im",
+      "id": 2129808494,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w6_mego3x",
+      "id": 2025991856,
+      "worker": 6,
+      "ip": "20.94.54.81",
+      "agi100": 25,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_nkeeub",
+      "id": 2140399266,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 42,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_xorchd",
+      "id": 2001804334,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 16,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_5ajn7l",
+      "id": 2092706709,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w7_428eds",
+      "id": 2019706699,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 37,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_jl57cr",
+      "id": 2039440789,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 32,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_92ed00",
+      "id": 2051722678,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_yoyzgf",
+      "id": 2133065991,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w7_67ta0g",
+      "id": 2003672856,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 51,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w7_7wbfxs",
+      "id": 2080116786,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 23,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w7_qh4cl3",
+      "id": 2107423535,
+      "worker": 7,
+      "ip": "172.214.46.97",
+      "agi100": 61,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_1b0vv2",
+      "id": 2092178495,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 12,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_ecqzje",
+      "id": 2119956004,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 54,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_61cwa8",
+      "id": 2071073860,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 51,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_19whon",
+      "id": 2099598578,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 18,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_b9gwm2",
+      "id": 2125295697,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 43,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_abwt9z",
+      "id": 2039966960,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 27,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_jgw8d7",
+      "id": 2105611009,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 26,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_5zass5",
+      "id": 2140064427,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w8_mfk3n9",
+      "id": 2098735914,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 28,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w8_fzi07o",
+      "id": 2129136888,
+      "worker": 8,
+      "ip": "128.85.55.93",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_uhwnc4",
+      "id": 2143477772,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 28,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_rmusbz",
+      "id": 2136880971,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 24,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_b6x5fm",
+      "id": 2090431154,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 49,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w9_j3p6b4",
+      "id": 2077255880,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 37,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_o2vtsl",
+      "id": 2130295442,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 33,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_pvhlc7",
+      "id": 2056062194,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 43,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_tdjeq6",
+      "id": 2085750047,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 27,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_rrxeho",
+      "id": 2056574211,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 37,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_vyhlim",
+      "id": 2064119024,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 31,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w9_5c9i2s",
+      "id": 2120345830,
+      "worker": 9,
+      "ip": "40.65.61.34",
+      "agi100": 40,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_a8pvdt",
+      "id": 2027876605,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 22,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_mp84nf",
+      "id": 2014691192,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 26,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_5x7rul",
+      "id": 2073483003,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_1mwrb1",
+      "id": 2045204485,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 12,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_15ejjo",
+      "id": 2127098137,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 41,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_tupug7",
+      "id": 2120162518,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 22,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_ssyb2i",
+      "id": 2107344699,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w10_lhuheq",
+      "id": 2094811337,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 42,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_uk3xr2",
+      "id": 2069895933,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 29,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w10_pihwyg",
+      "id": 2141298914,
+      "worker": 10,
+      "ip": "20.15.103.116",
+      "agi100": 34,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_5tjs0c",
+      "id": 2084164757,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_6a94to",
+      "id": 2078331606,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 36,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_e7ohck",
+      "id": 2025044743,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 66,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_rli162",
+      "id": 2097446859,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 37,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_czxo7g",
+      "id": 2142668117,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 29,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_2e39eq",
+      "id": 2118720874,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 24,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_sg0lf3",
+      "id": 2131299950,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 37,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_u5mhkc",
+      "id": 2048938955,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 33,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_t2kbyp",
+      "id": 2015207256,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 72,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w11_anzsgn",
+      "id": 2123163996,
+      "worker": 11,
+      "ip": "172.191.174.228",
+      "agi100": 58,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_saube0",
+      "id": 2116090366,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 17,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_2lv4m1",
+      "id": 2051515555,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 49,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w12_98xgaa",
+      "id": 2048997430,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_xzo9l9",
+      "id": 2025362296,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 40,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_s9s6s1",
+      "id": 2011442056,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 19,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w12_vny8tz",
+      "id": 2043044442,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 63,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_4tbl9v",
+      "id": 2135196795,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 40,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_k9v5rs",
+      "id": 2083281564,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 54,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_kold4d",
+      "id": 2133188391,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 43,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w12_n86hzs",
+      "id": 2046834593,
+      "worker": 12,
+      "ip": "3.42.157.124",
+      "agi100": 17,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_p2eohj",
+      "id": 2005236321,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 30,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_841psj",
+      "id": 2140729641,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 36,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_wgx3fv",
+      "id": 2063970825,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 45,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_vl5u7r",
+      "id": 2020369200,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 23,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_06c221",
+      "id": 2026741429,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 72,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_4djitv",
+      "id": 2049678858,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 44,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_5ulmno",
+      "id": 2038758592,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_tnx8du",
+      "id": 2026298659,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 49,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_g9g1w7",
+      "id": 2034558742,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 58,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w13_iu5tzx",
+      "id": 2127814808,
+      "worker": 13,
+      "ip": "52.224.244.98",
+      "agi100": 46,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_oef3b2",
+      "id": 2104914330,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 31,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w14_qezjvu",
+      "id": 2081044562,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_n0vo6z",
+      "id": 2146631256,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 29,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w14_k2e3i3",
+      "id": 2138321431,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 22,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_1qoy2x",
+      "id": 2116079057,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 36,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_sfwdt1",
+      "id": 2050262214,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 48,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w14_0garm6",
+      "id": 2022903947,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 57,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_25mjjf",
+      "id": 2002964706,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 61,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_xivp3y",
+      "id": 2027110930,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 60,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w14_9ereph",
+      "id": 2019604341,
+      "worker": 14,
+      "ip": "20.246.54.187",
+      "agi100": 34,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_qwwrfl",
+      "id": 2128163685,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 44,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_1y4mrs",
+      "id": 2067404932,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w15_cxdisp",
+      "id": 2021134090,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 58,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_krd43f",
+      "id": 2061625056,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 25,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_cq67hu",
+      "id": 2060830020,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 24,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_r3907b",
+      "id": 2003745234,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 28,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w15_22ess7",
+      "id": 2057754040,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 19,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_b115qa",
+      "id": 2063342855,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w15_z1f2kc",
+      "id": 2115635342,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 30,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w15_y42viq",
+      "id": 2136146448,
+      "worker": 15,
+      "ip": "134.138.61.169",
+      "agi100": 34,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_5z08fq",
+      "id": 2087342062,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 21,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_0h6cf2",
+      "id": 2089874872,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 43,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w16_mjkord",
+      "id": 2014991804,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 43,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_hd4v9u",
+      "id": 2058242316,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 54,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w16_h9vhlp",
+      "id": 2134089754,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 32,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_i6j4qw",
+      "id": 2140355060,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 17,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_g2uy6j",
+      "id": 2137691323,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 34,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_kp9ngj",
+      "id": 2051745551,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_qwrf11",
+      "id": 2019423842,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 48,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w16_pidcxi",
+      "id": 2140886528,
+      "worker": 16,
+      "ip": "20.221.79.36",
+      "agi100": 36,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_tkrqjh",
+      "id": 2113885701,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 33,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_cweisk",
+      "id": 2073482688,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 14,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_b0ht1l",
+      "id": 2041686641,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 21,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w17_gwmsyj",
+      "id": 2136504312,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 30,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_wvyqhr",
+      "id": 2005201005,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 28,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_i5pfwy",
+      "id": 2014482658,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 46,
+      "mascotas": 0,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_3sewls",
+      "id": 2139555734,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 51,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_6pd5cg",
+      "id": 2098386236,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 33,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_eg8z4t",
+      "id": 2094976369,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 48,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w17_wlu1uk",
+      "id": 2136147979,
+      "worker": 17,
+      "ip": "20.15.103.24",
+      "agi100": 42,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_b0ph0n",
+      "id": 2105809829,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 28,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_m67i97",
+      "id": 2140823758,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 67,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_dun0uu",
+      "id": 2025873612,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 33,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_vkhc0z",
+      "id": 2021357246,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 42,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_2ljpwr",
+      "id": 2048036536,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 54,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_vys3yq",
+      "id": 2068106425,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_0owb58",
+      "id": 2015751097,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 31,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_es5j39",
+      "id": 2074415126,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 39,
+      "mascotas": 4,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_9dm6xw",
+      "id": 2144365459,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 24,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w18_kgx2ai",
+      "id": 2038075271,
+      "worker": 18,
+      "ip": "20.171.33.177",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_4dn7v8",
+      "id": 2129437213,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 27,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_s84zcb",
+      "id": 2046423906,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 16,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_xu8tnu",
+      "id": 2129990570,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 48,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_w5gp6c",
+      "id": 2014353588,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 33,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_220unh",
+      "id": 2040254827,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 45,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_kjutfn",
+      "id": 2022268674,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 29,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w19_1v57t9",
+      "id": 2063639773,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 42,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w19_quql3w",
+      "id": 2140511169,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 23,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_jrayp5",
+      "id": 2030034166,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 36,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w19_w3onzp",
+      "id": 2035840276,
+      "worker": 19,
+      "ip": "52.7.11.124",
+      "agi100": 36,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w20_rgh7mt",
+      "id": 2102037158,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_f2ts3j",
+      "id": 2066899838,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_1g3m9t",
+      "id": 2111919391,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 25,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_toalkd",
+      "id": 2050636355,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 27,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_0xdgfc",
+      "id": 2110573573,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 25,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_2dm3in",
+      "id": 2005867942,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 21,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_og3ohj",
+      "id": 2101086871,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 39,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_dop7sq",
+      "id": 2004250752,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 35,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w20_c7sieh",
+      "id": 2002184502,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 40,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w20_m4s5pk",
+      "id": 2039395471,
+      "worker": 20,
+      "ip": "52.165.95.80",
+      "agi100": 43,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_bnv07n",
+      "id": 2053720330,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 22,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_eadufi",
+      "id": 2022498661,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 46,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_z020ez",
+      "id": 2006636875,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 27,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_3q1aji",
+      "id": 2119092079,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 29,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_z2tc2n",
+      "id": 2028855763,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 57,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_9gga4x",
+      "id": 2075408702,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 30,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_65ucyz",
+      "id": 2005889160,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 48,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_st7idh",
+      "id": 2060043738,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 25,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w21_ang66y",
+      "id": 2071339819,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 45,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w21_j8b0ya",
+      "id": 2087190060,
+      "worker": 21,
+      "ip": "20.119.41.195",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_uekdcw",
+      "id": 2064307133,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 24,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w22_z2e4ct",
+      "id": 2066573270,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_p7celq",
+      "id": 2006908911,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_25hfo8",
+      "id": 2104836193,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 55,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w22_55x16f",
+      "id": 2031676431,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 28,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_3o68cu",
+      "id": 2066687933,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 29,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_oogt1i",
+      "id": 2052871731,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 18,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w22_fhouej",
+      "id": 2012144256,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 33,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_1yc8ku",
+      "id": 2045991344,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 31,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w22_4lgq0q",
+      "id": 2119744899,
+      "worker": 22,
+      "ip": "3.41.210.75",
+      "agi100": 35,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_a7f2hh",
+      "id": 2067828357,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 35,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_es09jv",
+      "id": 2146223920,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 22,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_saxa00",
+      "id": 2116215857,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 27,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w23_umuo9c",
+      "id": 2107144287,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 33,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w23_wo8nh1",
+      "id": 2052106376,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 73,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_kgyiwk",
+      "id": 2056144133,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 37,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_qfl6hr",
+      "id": 2062725813,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 52,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_xzpjhj",
+      "id": 2005941393,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 43,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_5dcuoq",
+      "id": 2085221980,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 18,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w23_yrjhrp",
+      "id": 2064134976,
+      "worker": 23,
+      "ip": "3.42.157.114",
+      "agi100": 63,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_pbet7t",
+      "id": 2011703492,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 17,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_pmp5ls",
+      "id": 2007006899,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_b821aj",
+      "id": 2137918634,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 27,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_bwja4s",
+      "id": 2098727638,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 70,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_ppps28",
+      "id": 2094223062,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 49,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_kgkova",
+      "id": 2111929779,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 33,
+      "mascotas": 1,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_yb7ztu",
+      "id": 2075808880,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 36,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w24_21ltxs",
+      "id": 2038217245,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 72,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": true
+    },
+    {
+      "name": "FUR_w24_azps4h",
+      "id": 2093795227,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 28,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w24_88frvf",
+      "id": 2008148442,
+      "worker": 24,
+      "ip": "135.119.111.125",
+      "agi100": 32,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_flddo8",
+      "id": 2051983371,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 60,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_z2b4p8",
+      "id": 2125756294,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 43,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_n5tqjg",
+      "id": 2032647311,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 27,
+      "mascotas": 2,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_rx4jol",
+      "id": 2001096545,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 19,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_5wdrnu",
+      "id": 2127439195,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 39,
+      "mascotas": 2,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_j9rfmi",
+      "id": 2060506110,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 22,
+      "mascotas": 4,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_xm9ide",
+      "id": 2066975131,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 27,
+      "mascotas": 3,
+      "intocable": true,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_jmk04l",
+      "id": 2016776836,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 14,
+      "mascotas": 1,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_lajozo",
+      "id": 2004810742,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 30,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    },
+    {
+      "name": "FUR_w25_oalk5p",
+      "id": 2078540850,
+      "worker": 25,
+      "ip": "4.242.53.65",
+      "agi100": 23,
+      "mascotas": 3,
+      "intocable": false,
+      "implacable": false
+    }
+  ]
+}
