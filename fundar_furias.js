@@ -52,11 +52,8 @@ async function req(method, p, body, token) {
     const lv = lb.json.brute && lb.json.brute.level;
     if (!lv) { log(c.name + ': no pude leer nivel del lider ' + c.leader + ' HTTP ' + lb.status); estado.clanes.push({ name: c.name, estado: 'error_lider' }); continue; }
     log(c.name + ': lider ' + c.leader + ' nivel ' + lv);
-    if (lv < 10) {
-      c.estado = 'pendiente_nivel10';
-      estado.clanes.push({ name: c.name, leader: c.leader, level: lv, estado: c.estado });
-      continue;
-    }
+    // El servidor permite fundar el clan antes del nivel 10 (probado con lider nivel 5);
+    // el nivel 10 solo hace falta para reclamar recompensas. Igual reintentamos si falla.
     if (!c.clanId) {
       log(c.name + ': fundando clan con ' + c.leader + '...');
       let r = await req('POST', 'clan/create', { name: c.leader, clanName: c.name }, lt);
@@ -65,12 +62,12 @@ async function req(method, p, body, token) {
         log(c.name + ': creado clan id ' + c.clanId);
       } else {
         log(c.name + ': create HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 160) + ' -> busco clan existente');
-        for (let id = 858; id < 1000 && !c.clanId; id++) {
+        for (let id = 858; id < 1600 && !c.clanId; id++) {
           try {
             const d = await req('GET', 'clan/' + id);
             if (d.json && d.json.clan && d.json.clan.name === c.name && d.json.clan.leader === c.leader) { c.clanId = d.json.clan.id; break; }
           } catch (e) {}
-          await sleep(90);
+          if (id % 40 === 0) await sleep(80);
         }
       }
       if (!c.clanId) { c.estado = 'error_crear'; log(c.name + ': no pude crear/encontrar el clan'); estado.clanes.push({ name: c.name, estado: c.estado }); continue; }

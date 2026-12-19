@@ -112,9 +112,10 @@
         "FUR_w25_flddo8",
         "FUR_w25_j9rfmi"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1143,
+      "estado": "creado",
+      "joined": 0,
+      "creadoEn": "2026-12-19T22:53:26.998Z"
     },
     {
       "index": 2,
