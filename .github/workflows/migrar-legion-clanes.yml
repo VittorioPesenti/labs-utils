@@ -1,0 +1,111 @@
+name: Migrar clanes LEGION a nombres random
+
+# Crea 10 clanes nuevos con nombres random/aura y migra los 500 LEGION:
+# 10 workers en paralelo (cada uno con su IP de runner) atienden un clan viejo:
+# el lider viejo abandona, funda el clan nuevo, y los 49 miembros se pasan.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: migrar-legion
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    name: "migrar clan ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Ver IP del runner
+        run: |
+          echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+      - name: Migrar clan LEGION
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER: ${{ matrix.worker }}
+        run: node migrar_legion_worker.js
+      - name: Subir resultado del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migrar-legion-${{ matrix.worker }}
+          path: migracion_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
+
+  fusionar:
+    name: "fusionar migracion LEGION"
+    needs: migrar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: migrar-legion-*
+          path: .trabajo/migracion_artefactos
+          merge-multiple: true
+      - name: Fusionar
+        run: node scripts/fusionar_migracion_legion.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migracion-legion-resultado
+          path: |
+            migracion_legion.json
+            migracion_legion_resultado.json
+          if-no-files-found: warn
+      - name: Publicar en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add migracion_legion.json migracion_legion_resultado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git commit -m "Migracion clanes LEGION a nombres random [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            echo "Push rechazado; sincronizo y reintento $i..."
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar migracion LEGION."
+          exit 1
