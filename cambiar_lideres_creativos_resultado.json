@@ -1,0 +1,225 @@
+{
+  "generado": "2026-12-19T23:56:17.194Z",
+  "clanes": [
+    {
+      "worker": 1,
+      "clanId": 1157,
+      "clanName": "Los Hijos del Eclipse",
+      "oldLeader": "MatiasRojas",
+      "newName": "LoboGris12",
+      "newId": 2022186759,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "LoboGris12",
+      "miembros": 50
+    },
+    {
+      "worker": 2,
+      "clanId": 1153,
+      "clanName": "Furia Carmesí",
+      "oldLeader": "SofiaMendez",
+      "newName": "UltimoX",
+      "newId": 2039308720,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "UltimoX",
+      "miembros": 50
+    },
+    {
+      "worker": 3,
+      "clanId": 1154,
+      "clanName": "Cuervos de Medianoche",
+      "oldLeader": "LucasFernandez",
+      "newName": "SombraX7",
+      "newId": 2014619097,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "SombraX7",
+      "miembros": 50
+    },
+    {
+      "worker": 4,
+      "clanId": 1158,
+      "clanName": "Titanes del Vacío",
+      "oldLeader": "ValentinaSoto",
+      "newName": "RayoVivo23",
+      "newId": 2010476091,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "RayoVivo23",
+      "miembros": 50
+    },
+    {
+      "worker": 5,
+      "clanId": 1151,
+      "clanName": "Legado de Cenizas",
+      "oldLeader": "DiegoCastro",
+      "newName": "CuervoNocturno7",
+      "newId": 2095257579,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "CuervoNocturno7",
+      "miembros": 50
+    },
+    {
+      "worker": 6,
+      "clanId": 1155,
+      "clanName": "Tempestad Nocturna",
+      "oldLeader": "CamilaRios",
+      "newName": "FenixRex99",
+      "newId": 2068860049,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "FenixRex99",
+      "miembros": 50
+    },
+    {
+      "worker": 7,
+      "clanId": 1156,
+      "clanName": "Jinetes del Caos",
+      "oldLeader": "MartinaPaz",
+      "newName": "NocheBravaX",
+      "newId": 2006151559,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "NocheBravaX",
+      "miembros": 50
+    },
+    {
+      "worker": 8,
+      "clanId": 1152,
+      "clanName": "Lobos de Hierro",
+      "oldLeader": "JoaquinLara",
+      "newName": "FuegoLoco13",
+      "newId": 2031876835,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "FuegoLoco13",
+      "miembros": 50
+    },
+    {
+      "worker": 9,
+      "clanId": 1159,
+      "clanName": "Calaveras de Oro",
+      "oldLeader": "LuciaMorales",
+      "newName": "CalaveraX",
+      "newId": 2094588621,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "CalaveraX",
+      "miembros": 50
+    },
+    {
+      "worker": 10,
+      "clanId": 1160,
+      "clanName": "Espectros del Alba",
+      "oldLeader": "TomasHerrera",
+      "newName": "TormentaZz",
+      "newId": 2103794908,
+      "ok": true,
+      "pasos": [
+        "leave:200",
+        "join:200",
+        "answer:200",
+        "lead:200"
+      ],
+      "liderFinal": "TormentaZz",
+      "miembros": 50
+    }
+  ],
+  "exClan": {
+    "id": 1161,
+    "name": "La Vieja Guardia",
+    "leader": "GUI_w6_tnze6h",
+    "addedNow": 10,
+    "already": 0,
+    "fails": [],
+    "members": 20,
+    "memberNames": [
+      "GUI_w6_tnze6h",
+      "GUI_w24_il96bw",
+      "GUI_w6_6ivazh",
+      "GUI_w3_8xl73y",
+      "GUI_w14_yjfkxq",
+      "SM_w20_8t30px",
+      "SM_w7_es0k37",
+      "GUI_w19_snsgcm",
+      "GUI_w24_0d8mlf",
+      "GUI_w22_6di28v",
+      "CamilaRios",
+      "DiegoCastro",
+      "JoaquinLara",
+      "LucasFernandez",
+      "LuciaMorales",
+      "MartinaPaz",
+      "MatiasRojas",
+      "SofiaMendez",
+      "TomasHerrera",
+      "ValentinaSoto"
+    ],
+    "missing": [],
+    "nuevosDentro": [
+      "MatiasRojas",
+      "SofiaMendez",
+      "LucasFernandez",
+      "ValentinaSoto",
+      "DiegoCastro",
+      "CamilaRios",
+      "MartinaPaz",
+      "JoaquinLara",
+      "LuciaMorales",
+      "TomasHerrera"
+    ]
+  },
+  "ok": true,
+  "resumen": {
+    "clanesOk": "10/10",
+    "exClanMiembros": 20,
+    "exClanOk": true
+  }
+}
