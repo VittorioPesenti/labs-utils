@@ -113,9 +113,10 @@
         "FUR_w25_j9rfmi"
       ],
       "clanId": 1143,
-      "estado": "creado",
-      "joined": 0,
-      "creadoEn": "2026-12-19T22:53:26.998Z"
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T22:53:26.998Z",
+      "ultimoIntento": "2026-12-19T22:54:28.713Z"
     },
     {
       "index": 2,
@@ -225,9 +226,11 @@
         "FUR_w25_z2b4p8",
         "FUR_w25_xm9ide"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1144,
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T22:54:29.065Z",
+      "ultimoIntento": "2026-12-19T22:55:01.920Z"
     },
     {
       "index": 3,
@@ -337,9 +340,11 @@
         "FUR_w25_n5tqjg",
         "FUR_w25_jmk04l"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1145,
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T22:55:02.280Z",
+      "ultimoIntento": "2026-12-19T22:55:34.834Z"
     },
     {
       "index": 4,
@@ -449,9 +454,11 @@
         "FUR_w25_rx4jol",
         "FUR_w25_lajozo"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1146,
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T22:55:35.172Z",
+      "ultimoIntento": "2026-12-19T22:56:06.961Z"
     },
     {
       "index": 5,
@@ -561,9 +568,11 @@
         "FUR_w25_5wdrnu",
         "FUR_w25_oalk5p"
       ],
-      "clanId": null,
-      "estado": "pendiente_nivel10",
-      "joined": 0
+      "clanId": 1147,
+      "estado": "completo",
+      "joined": 49,
+      "creadoEn": "2026-12-19T22:56:07.304Z",
+      "ultimoIntento": "2026-12-19T22:56:39.887Z"
     }
   ],
   "extras": [

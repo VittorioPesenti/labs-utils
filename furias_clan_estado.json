@@ -1,0 +1,55 @@
+{
+  "generado": "2026-12-19T22:53:56.108Z",
+  "clanes": [
+    {
+      "name": "FURIA-01",
+      "clanId": 1143,
+      "leader": "FUR_w1_gqwd1u",
+      "level": 7,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
+    },
+    {
+      "name": "FURIA-02",
+      "clanId": 1144,
+      "leader": "FUR_w2_br9td3",
+      "level": 5,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
+    },
+    {
+      "name": "FURIA-03",
+      "clanId": 1145,
+      "leader": "FUR_w3_gicarh",
+      "level": 1,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
+    },
+    {
+      "name": "FURIA-04",
+      "clanId": 1146,
+      "leader": "FUR_w4_svoopv",
+      "level": 1,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
+    },
+    {
+      "name": "FURIA-05",
+      "clanId": 1147,
+      "leader": "FUR_w5_gs2ehu",
+      "level": 8,
+      "unidosAhora": 49,
+      "yaEstaban": 0,
+      "fallos": 0,
+      "estado": "completo"
+    }
+  ]
+}
