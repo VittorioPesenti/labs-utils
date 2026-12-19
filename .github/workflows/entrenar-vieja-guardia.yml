@@ -1,0 +1,50 @@
+name: Entrenar La Vieja Guardia (20)
+
+# Entrena a los 20 miembros de La Vieja Guardia (#1161): 10 ex-jefes bots + 10
+# ex-lideres de nombres de persona. Los bots ya corren en diario-legion; esto
+# entrena a los nuevos cada dia despues del reinicio de Chile.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'   # 00:00 Chile verano / 23:00 invierno, tras el reinicio de las 22:00
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entrenar-vieja-guardia
+  cancel-in-progress: false
+
+jobs:
+  entrenar:
+    name: "grupo ${{ matrix.group }}/4"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [1, 2, 3, 4]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Entrenar, torneo y recompensa
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "4"
+          NAMES_FILE: "vieja_guardia.json"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
