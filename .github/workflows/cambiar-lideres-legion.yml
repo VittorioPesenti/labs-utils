@@ -37,7 +37,8 @@ jobs:
             exit 1
           fi
       - name: Ver IP del runner
-        run: echo "IP: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+        run: |
+          echo "IP: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
       - name: Cambiar lideres y crear ex-jefes
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
