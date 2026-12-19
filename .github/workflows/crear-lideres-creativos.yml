@@ -1,0 +1,143 @@
+name: Crear 10 lideres creativos
+
+# Crea los 10 brutos con nombres creativos (LoboGris12, UltimoX, ...) desde 10 IPs,
+# les pone BRUTE_PASS y fusiona sus tokens cifrados en tokens_MOM_actions.json.enc.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crear-lideres-creativos
+  cancel-in-progress: false
+
+jobs:
+  crear:
+    name: "creativo ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secretos
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ] || [ -z "$BRUTE_PASS" ]; then
+            echo "::error::Faltan ESTADO_PASS o BRUTE_PASS."
+            exit 1
+          fi
+      - name: Ver IP del runner
+        run: |
+          echo "IP creativo worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+      - name: Crear lider creativo
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+          WORKER: ${{ matrix.worker }}
+          PLAN_FILE: "lideres_creativos_plan.json"
+          OUT_PREFIX: "lider_creativo_worker_"
+        run: node crear_lider_normal_worker.js
+      - name: Cifrar token del lider
+        if: always()
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER: ${{ matrix.worker }}
+        run: |
+          F=".trabajo/lider_creativo_worker_${WORKER}_tokens.json"
+          if [ -f "$F" ]; then
+            openssl enc -a -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+              -in "$F" -out "$F.enc" -pass env:ESTADO_PASS
+            rm -f "$F"
+          fi
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lider-creativo-${{ matrix.worker }}
+          path: |
+            .trabajo/lider_creativo_worker_${{ matrix.worker }}.json
+            .trabajo/lider_creativo_worker_${{ matrix.worker }}_tokens.json.enc
+          if-no-files-found: warn
+
+  fusionar:
+    name: "fusionar creativos y tokens"
+    needs: crear
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: lider-creativo-*
+          path: .trabajo/artefactos
+      - name: Fusionar lideres creativos
+        run: node scripts/fusionar_lideres_creativos.js
+      - name: Fusionar tokens cifrados
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          mkdir -p .trabajo/tokens_plano
+          if [ -f tokens_MOM_actions.json.enc ]; then
+            node scripts/tokens_crypto.js decrypt tokens_MOM_actions.json.enc .trabajo/tokens_plano/tokens_previos.json
+          fi
+          find .trabajo/artefactos -name '*_tokens.json.enc' | while read f; do
+            b="$(basename "$f" .enc)"
+            openssl enc -d -a -aes-256-cbc -pbkdf2 -iter 200000 -in "$f" -out ".trabajo/tokens_plano/creativo_${b}" -pass env:ESTADO_PASS
+          done
+          node scripts/fusionar_tokens.js
+          if [ -f tokens_MOM_actions.json ]; then
+            node scripts/tokens_crypto.js encrypt tokens_MOM_actions.json tokens_MOM_actions.json.enc
+            rm -f tokens_MOM_actions.json
+          fi
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lideres-creativos-resultado
+          path: lideres_creativos.json
+          if-no-files-found: warn
+      - name: Publicar en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lideres_creativos.json tokens_MOM_actions.json.enc
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "Crear 10 lideres creativos (tokens + lista) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar lideres creativos."
+          exit 1

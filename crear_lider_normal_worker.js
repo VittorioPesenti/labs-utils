@@ -9,9 +9,10 @@ const API = 'https://elbruto.my/api/';
 const WORKER = Number(process.env.WORKER || 0);
 const NEWPASS = process.env.BRUTE_PASS || '';
 const DIR = path.join(__dirname, '.trabajo');
-const OUT_PLAIN = path.join(DIR, 'lider_normal_worker_' + WORKER + '.json');
-const OUT_TOKENS = path.join(DIR, 'lider_normal_worker_' + WORKER + '_tokens.json');
-const PLAN = JSON.parse(fs.readFileSync(path.join(__dirname, 'lideres_normales_plan.json'), 'utf8'));
+const PLAIN_PREFIX = process.env.OUT_PREFIX || 'lider_normal_worker_';
+const OUT_PLAIN = path.join(DIR, PLAIN_PREFIX + WORKER + '.json');
+const OUT_TOKENS = path.join(DIR, PLAIN_PREFIX + WORKER + '_tokens.json');
+const PLAN = JSON.parse(fs.readFileSync(process.env.PLAN_FILE || 'lideres_normales_plan.json', 'utf8'));
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' [L' + WORKER + '] ' + s); }
 function rand(seed) { let s = Math.abs(seed) + 131; return function (n) { s = s * 16807 % 2147483647; return (s & 0x3FFFFFFF) % n; }; }

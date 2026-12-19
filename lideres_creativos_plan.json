@@ -1,0 +1,87 @@
+{
+  "generado": "2026-12-19T23:51:48.662Z",
+  "exClanName": "La Vieja Guardia",
+  "exClanId": 1161,
+  "lideres": [
+    {
+      "worker": 1,
+      "newName": "LoboGris12",
+      "clanId": 1157,
+      "clanName": "Los Hijos del Eclipse",
+      "oldLeader": "MatiasRojas",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 2,
+      "newName": "UltimoX",
+      "clanId": 1153,
+      "clanName": "Furia Carmesí",
+      "oldLeader": "SofiaMendez",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 3,
+      "newName": "SombraX7",
+      "clanId": 1154,
+      "clanName": "Cuervos de Medianoche",
+      "oldLeader": "LucasFernandez",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 4,
+      "newName": "RayoVivo23",
+      "clanId": 1158,
+      "clanName": "Titanes del Vacío",
+      "oldLeader": "ValentinaSoto",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 5,
+      "newName": "CuervoNocturno7",
+      "clanId": 1151,
+      "clanName": "Legado de Cenizas",
+      "oldLeader": "DiegoCastro",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 6,
+      "newName": "FenixRex99",
+      "clanId": 1155,
+      "clanName": "Tempestad Nocturna",
+      "oldLeader": "CamilaRios",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 7,
+      "newName": "NocheBravaX",
+      "clanId": 1156,
+      "clanName": "Jinetes del Caos",
+      "oldLeader": "MartinaPaz",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 8,
+      "newName": "FuegoLoco13",
+      "clanId": 1152,
+      "clanName": "Lobos de Hierro",
+      "oldLeader": "JoaquinLara",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 9,
+      "newName": "CalaveraX",
+      "clanId": 1159,
+      "clanName": "Calaveras de Oro",
+      "oldLeader": "LuciaMorales",
+      "oldLeaderId": null
+    },
+    {
+      "worker": 10,
+      "newName": "TormentaZz",
+      "clanId": 1160,
+      "clanName": "Espectros del Alba",
+      "oldLeader": "TomasHerrera",
+      "oldLeaderId": null
+    }
+  ]
+}
