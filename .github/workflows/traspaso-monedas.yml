@@ -7,11 +7,11 @@ name: Traspaso de monedas LEGION -> MOM/GODS
 # Los duelos con apuesta no gastan combates ni dan XP.
 # Chile usa UTC-3 en verano y UTC-4 en invierno: se programan las dos horas UTC.
 
+# PAUSA (21:50 Chile 19-dic): traspaso pausado hasta optimizar la reparticion
+# a MOM/GODS (top con 3 habilidades y colchones para el resto).
+# Se quita el schedule: solo puede lanzarse a mano con workflow_dispatch.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '35 2 * * *'   # 23:35 Chile en horario de verano (UTC-3)
-    - cron: '35 3 * * *'   # 23:35 Chile en horario de invierno (UTC-4)
 
 permissions:
   contents: read

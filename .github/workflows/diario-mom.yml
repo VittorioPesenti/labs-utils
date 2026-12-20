@@ -15,10 +15,10 @@ name: Diario MOM - combates, torneo y recompensa
 #
 # Para lanzarlo a mano sin la hora exacta: Actions -> Run workflow.
 
+# PAUSA (21:50 Chile 19-dic): MOM/GODS NO juegan batallas en este reinicio.
+# Primero juegan y reclaman todos los externos; luego se optimiza el traspaso.
+# Se quita el schedule: solo puede lanzarse a mano con workflow_dispatch.
 on:
-  schedule:
-    - cron: '10 1 * * *'   # 22:10 Chile en horario de verano (UTC-3)
-    - cron: '10 2 * * *'   # 22:10 Chile en horario de invierno (UTC-4)
   workflow_dispatch:
 
 permissions:
