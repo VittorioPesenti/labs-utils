@@ -1,0 +1,153 @@
+{
+  "worker": 9,
+  "holders": [
+    {
+      "name": "GUI_w21_95ji59",
+      "coins": 6444,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w12_dxquwp",
+      "coins": 6163,
+      "sent": 1,
+      "recv": 3
+    },
+    {
+      "name": "KIK_w19_e0l0zr",
+      "coins": 2688,
+      "sent": 1,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w19_awul0m",
+      "coins": 2326,
+      "sent": 1,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w13_p2eohj",
+      "coins": 1840,
+      "sent": 1,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w7_nkeeub",
+      "coins": 920,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w12_xzo9l9",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w2_u0x6hj",
+      "coins": 520,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w5_gs2ehu",
+      "coins": 520,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "mati_22",
+      "coins": 400,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "nacho_22",
+      "coins": 400,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w26_dnxxwk",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w30_93p9qb",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w24_pbet7t",
+      "coins": 56,
+      "sent": 1,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w17_62yyit",
+      "coins": 46,
+      "sent": 3,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w16_c4edy0",
+      "coins": 22,
+      "sent": 2,
+      "recv": 2
+    }
+  ],
+  "moms": [
+    {
+      "name": "SM_w1_s2t6x5",
+      "coins": 1673,
+      "level": 54,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6327,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w13_e78wac",
+      "coins": 1625,
+      "level": 53,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6375,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w15_c4ckzl",
+      "coins": 1488,
+      "level": 51,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6512,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w13_ct3ed8",
+      "coins": 1272,
+      "level": 46,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1934,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "GUI_w3_ia7ze4",
+      "coins": 1088,
+      "level": 41,
+      "isTop": false,
+      "goal": 3206,
+      "want": 2118,
+      "sent": 0,
+      "recv": 0
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "worker": 8,
+  "holders": [
+    {
+      "name": "GUI_w11_lynr8p",
+      "coins": 6592,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w2_ct76lb",
+      "coins": 6088,
+      "sent": 3,
+      "recv": 1
+    },
+    {
+      "name": "SM_w10_veh9w1",
+      "coins": 2653,
+      "sent": 3,
+      "recv": 0
+    },
+    {
+      "name": "GUI_w15_t63e17",
+      "coins": 2300,
+      "sent": 2,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w17_i5pfwy",
+      "coins": 1840,
+      "sent": 3,
+      "recv": 0
+    },
+    {
+      "name": "GUI_w9_82wyhk",
+      "coins": 879,
+      "sent": 2,
+      "recv": 0
+    },
+    {
+      "name": "FUR_w1_9fbgqg",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w16_h9vhlp",
+      "coins": 520,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w23_5dcuoq",
+      "coins": 520,
+      "sent": 2,
+      "recv": 0
+    },
+    {
+      "name": "JoaquinLara",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "GUI_w4_020tor",
+      "coins": 158,
+      "sent": 3,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w16_0h6cf2",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w21_z020ez",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w28_55quyo",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w6_bgujux",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w8_d6wyeq",
+      "coins": 25,
+      "sent": 3,
+      "recv": 1
+    },
+    {
+      "name": "GUI_w22_6ng3fm",
+      "coins": 14,
+      "sent": 2,
+      "recv": 1
+    }
+  ],
+  "moms": [
+    {
+      "name": "SM_w19_xi96gt",
+      "coins": 1608,
+      "level": 55,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6392,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w21_5zqpyh",
+      "coins": 1683,
+      "level": 52,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6317,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w22_vzzwcq",
+      "coins": 1673,
+      "level": 50,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6327,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w15_49wkc8",
+      "coins": 1533,
+      "level": 47,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1673,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "KIK_w5_ru7brv",
+      "coins": 1229,
+      "level": 44,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1977,
+      "sent": 0,
+      "recv": 0
+    }
+  ]
+}

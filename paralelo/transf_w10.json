@@ -1,0 +1,159 @@
+{
+  "worker": 10,
+  "holders": [
+    {
+      "name": "GUI_w5_jhl9pp",
+      "coins": 6326,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w18_51v2ga",
+      "coins": 6240,
+      "sent": 1,
+      "recv": 3
+    },
+    {
+      "name": "GUI_w17_ft178g",
+      "coins": 4088,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w3_qhbyx1",
+      "coins": 2120,
+      "sent": 0,
+      "recv": 3
+    },
+    {
+      "name": "FUR_w14_sfwdt1",
+      "coins": 920,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "KIK_w4_0g9pfa",
+      "coins": 788,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w13_vl5u7r",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w21_j8b0ya",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w6_rsh3u6",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "tomi_27",
+      "coins": 400,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w10_mp84nf",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w14_0garm6",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w19_xu8tnu",
+      "coins": 120,
+      "sent": 2,
+      "recv": 0
+    },
+    {
+      "name": "FUR_w27_lrjsrl",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w4_siknse",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "KIK_w20_fij4yk",
+      "coins": 40,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "GUI_w24_laztqb",
+      "coins": 24,
+      "sent": 3,
+      "recv": 1
+    }
+  ],
+  "moms": [
+    {
+      "name": "SM_w3_c53i6o",
+      "coins": 1650,
+      "level": 54,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6350,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "MOM_w5_zlipvu",
+      "coins": 1615,
+      "level": 53,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6385,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w16_rfkx2v",
+      "coins": 1621,
+      "level": 50,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6379,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "KIK_w13_mno9nj",
+      "coins": 1388,
+      "level": 46,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1818,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w1_eeskse",
+      "coins": 623,
+      "level": 42,
+      "isTop": false,
+      "goal": 3206,
+      "want": 2583,
+      "sent": 0,
+      "recv": 0
+    }
+  ]
+}

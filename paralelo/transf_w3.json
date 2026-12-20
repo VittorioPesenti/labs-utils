@@ -1,0 +1,141 @@
+{
+  "worker": 3,
+  "holders": [
+    {
+      "name": "GUI_w19_jbad7f",
+      "coins": 9174,
+      "sent": 3,
+      "recv": 2
+    },
+    {
+      "name": "SM_w11_4ug9j8",
+      "coins": 5604,
+      "sent": 2,
+      "recv": 2
+    },
+    {
+      "name": "KIK_w19_d8p4uk",
+      "coins": 2400,
+      "sent": 0,
+      "recv": 3
+    },
+    {
+      "name": "GUI_w4_hsqipe",
+      "coins": 2080,
+      "sent": 0,
+      "recv": 3
+    },
+    {
+      "name": "FUR_w25_flddo8",
+      "coins": 920,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "GUI_w3_s17clf",
+      "coins": 706,
+      "sent": 3,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w18_kgx2ai",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w26_l81utn",
+      "coins": 520,
+      "sent": 2,
+      "recv": 0
+    },
+    {
+      "name": "GUI_w17_uesh2c",
+      "coins": 400,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "DarkNico",
+      "coins": 400,
+      "sent": 2,
+      "recv": 0
+    },
+    {
+      "name": "FUR_w22_oogt1i",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "FUR_w28_qoab7u",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2
+    },
+    {
+      "name": "FUR_w7_xorchd",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1
+    },
+    {
+      "name": "GUI_w14_suvhs5",
+      "coins": 20,
+      "sent": 3,
+      "recv": 1
+    }
+  ],
+  "moms": [
+    {
+      "name": "MOM_w3_ckr60c",
+      "coins": 1830,
+      "level": 57,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6170,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "MOM_w5_ozawib",
+      "coins": 1587,
+      "level": 54,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6413,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "SM_w8_ptqhcd",
+      "coins": 1631,
+      "level": 51,
+      "isTop": true,
+      "goal": 8000,
+      "want": 6369,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "MOM",
+      "coins": 1616,
+      "level": 48,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1590,
+      "sent": 0,
+      "recv": 0
+    },
+    {
+      "name": "KIK_w19_dfplg2",
+      "coins": 1250,
+      "level": 44,
+      "isTop": false,
+      "goal": 3206,
+      "want": 1956,
+      "sent": 0,
+      "recv": 0
+    }
+  ]
+}
