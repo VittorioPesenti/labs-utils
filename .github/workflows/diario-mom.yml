@@ -15,10 +15,12 @@ name: Diario MOM - combates, torneo y recompensa
 #
 # Para lanzarlo a mano sin la hora exacta: Actions -> Run workflow.
 
-# PAUSA (21:50 Chile 19-dic): MOM/GODS NO juegan batallas en este reinicio.
-# Primero juegan y reclaman todos los externos; luego se optimiza el traspaso.
-# Se quita el schedule: solo puede lanzarse a mano con workflow_dispatch.
+# REACTIVADO (20-dic): MOM/GODS vuelve al flujo diario: 10 batallas + torneo + reclamo
+# y luego compra de 3 extras (300c) + jugarlos, manteniendo piso de 700c por bruto.
 on:
+  schedule:
+    - cron: '10 1 * * *'   # 22:10 Chile en horario de verano (UTC-3)
+    - cron: '10 2 * * *'   # 22:10 Chile en horario de invierno (UTC-4)
   workflow_dispatch:
 
 permissions:
@@ -80,3 +82,42 @@ jobs:
           GROUPS: "34"
           NAMES_FILE: "mom_55.json"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
+
+  extras:
+    name: "comprar 3 extras MOM/GODS y jugarlos"
+    needs: diario
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: |
+          H=$(TZ=America/Santiago date +%H)
+          echo "hora=$H" >> "$GITHUB_OUTPUT"
+          echo "Hora en Chile: $H"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta el secreto ESTADO_PASS."
+            exit 1
+          fi
+      - name: Comprar 3 extras y jugarlos (piso 700c)
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message || '', '[diario-ahora]')) || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          MOM_MIN_COINS: "700"
+        run: node comprar_jugar_mom_todo.js

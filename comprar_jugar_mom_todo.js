@@ -13,6 +13,7 @@ const TODOS = path.join(DIR, 'reclamar_todos.json');
 const LEGION = path.join(DIR, 'legion_500.json');
 const OUT = path.join(DIR, 'comprar_jugar_mom_todo.json');
 const PASS = process.env.ESTADO_PASS || '';
+const MIN_COINS = Number(process.env.MOM_MIN_COINS || 700); // piso que se conserva despues de comprar extras
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {
@@ -84,16 +85,18 @@ async function fightAll(name, token) {
     if (!token) { out.fail.push({ name, fase: 'buy', why: 'sin token' }); continue; }
     try {
       const st = (await req('POST', 'coins/state', { name }, token)).json;
-      const n = Math.min(3, Number(st.canBuy) || 0, Math.floor((st.coins || 0) / (st.price || 100)));
+      const price = st.price || 100;
+      const affordable = Math.floor(Math.max(0, (st.coins || 0) - MIN_COINS) / price);
+      const n = Math.min(3, Number(st.canBuy) || 0, affordable);
       if (n >= 1) {
         const r = await req('POST', 'coins/buy', { name, n }, token);
         if (r.status !== 200) throw new Error('buy HTTP ' + r.status + ' ' + JSON.stringify(r.json).slice(0, 100));
         const s = r.json;
-        out.comprados.push({ name, n, costo: n * (st.price || 100), coinsAntes: st.coins, coinsDespues: s.coins, fightsLeft: s.fightsLeft, extra: s.extra, canBuy: s.canBuy, nivelAntes: st.level });
-        log('COMPRA ' + name + ' (L' + st.level + '): +' + n + ' combate(s) por ' + (n * (st.price || 100)) + ' -> coins ' + s.coins + ' | fightsLeft ' + s.fightsLeft);
+        out.comprados.push({ name, n, costo: n * price, coinsAntes: st.coins, coinsDespues: s.coins, fightsLeft: s.fightsLeft, extra: s.extra, canBuy: s.canBuy, nivelAntes: st.level });
+        log('COMPRA ' + name + ' (L' + st.level + '): +' + n + ' combate(s) por ' + (n * price) + ' -> coins ' + s.coins + ' | fightsLeft ' + s.fightsLeft);
       } else {
         out.sinMonedas.push({ name, coins: st.coins, level: st.level });
-        log('SIN COMPRA ' + name + ': coins ' + st.coins + ' (<100) | L' + st.level);
+        log('SIN COMPRA ' + name + ': coins ' + st.coins + ' (piso ' + MIN_COINS + ' / canBuy ' + st.canBuy + ') | L' + st.level);
       }
     } catch (e) { out.fail.push({ name, fase: 'buy', why: e.message }); log('FALLO COMPRA ' + name + ': ' + e.message); }
     await sleep(300);
