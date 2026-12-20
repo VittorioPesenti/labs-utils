@@ -1,0 +1,50 @@
+name: Entrenar lideres creativos LEGION (10)
+
+# Entrena a los 10 jefes creativos de los clanes LEGION (externos): 10 combates diarios,
+# torneo y reclamo (recompensa desde nivel 10). Faltaban en diario-legion (que usa legion_500.json).
+# Corre despues del reinicio de Chile.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entrenar-lideres-legion
+  cancel-in-progress: false
+
+jobs:
+  entrenar:
+    name: "lider legion ${{ matrix.group }}/10"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Entrenar, torneo y recompensa
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "10"
+          NAMES_FILE: "lideres_legion_creativos.json"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
