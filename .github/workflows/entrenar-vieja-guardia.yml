@@ -1,8 +1,8 @@
-name: Entrenar La Vieja Guardia (20)
+name: Entrenar La Vieja Guardia (26)
 
-# Entrena a los 20 miembros de La Vieja Guardia (#1161): 10 ex-jefes bots + 10
-# ex-lideres de nombres de persona. Los bots ya corren en diario-legion; esto
-# entrena a los nuevos cada dia despues del reinicio de Chile.
+# Entrena a los 26 miembros de La Vieja Guardia (#1161): 10 ex-jefes bots de LEGION,
+# 10 ex-lideres de nombres de persona, y 6 ex-jefes de FURIA. Los bots de LEGION ya
+# corren en diario-legion; esto entrena a los nuevos cada dia tras el reinicio de Chile.
 
 on:
   workflow_dispatch:

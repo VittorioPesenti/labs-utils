@@ -1,0 +1,45 @@
+{
+  "actualizado": "2026-12-20T00:14:19.084Z",
+  "externos": {
+    "descripcion": "Todos los clanes fuera de MOM/GODS",
+    "categorias": {
+      "LEGION": {
+        "clanes": [
+          1151,
+          1152,
+          1153,
+          1154,
+          1155,
+          1156,
+          1157,
+          1158,
+          1159,
+          1160
+        ],
+        "miembros": 500,
+        "lista_operativa": "legion_500.json"
+      },
+      "VIEJA_GUARDIA": {
+        "clan": 1161,
+        "miembros": 26,
+        "lista": "vieja_guardia.json"
+      },
+      "FURIA": {
+        "clanes": [
+          1164,
+          1163,
+          1162,
+          1167,
+          1166,
+          1165
+        ],
+        "miembros": 300,
+        "lista": "furias_306.json"
+      }
+    }
+  },
+  "mom_gods": {
+    "clan": 765,
+    "miembros": 55
+  }
+}

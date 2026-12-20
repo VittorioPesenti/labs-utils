@@ -1,6 +1,6 @@
-name: Entrenar FURIA 300 y fundar clanes
+name: Entrenar FURIA 306 y fundar clanes
 
-# Entrena a los 300 brutos nuevos (tag FUR): 10 combates diarios + torneo + reclamo
+# Entrena a los 306 brutos FURIA (300 originales + 6 lideres nuevos): 10 combates diarios + torneo + reclamo
 # (recompensa solo desde nivel 10). Corre todos los dias despues del reinicio de Chile.
 # Al terminar, fundar_furias.js revisa si los 5 lideres ya llegaron a nivel 10:
 #   - funda FURIA-01 .. FURIA-05 con cada lider
@@ -49,7 +49,7 @@ jobs:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
           GROUPS: "60"
-          NAMES_FILE: "furias_300.json"
+          NAMES_FILE: "furias_306.json"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
 
   fundar:
