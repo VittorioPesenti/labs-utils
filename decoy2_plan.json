@@ -1,0 +1,195 @@
+{
+  "generado": "2026-12-20T00:25:42.596Z",
+  "pares": [
+    {
+      "worker": 1,
+      "a": {
+        "clanName": "TenedorVolador",
+        "members": [
+          "TioPato",
+          "PatataFrita",
+          "ChorizoX"
+        ]
+      },
+      "b": {
+        "clanName": "SopaDeLluvia",
+        "members": [
+          "GatoTriste",
+          "SopaFria",
+          "PezGlobo"
+        ]
+      }
+    },
+    {
+      "worker": 2,
+      "a": {
+        "clanName": "BotaVieja",
+        "members": [
+          "RanaLoca",
+          "CangrejoFeliz",
+          "BurbujaVerde"
+        ]
+      },
+      "b": {
+        "clanName": "CactusFeliz",
+        "members": [
+          "TrenLento",
+          "ZumoX",
+          "CebollaFrita"
+        ]
+      }
+    },
+    {
+      "worker": 3,
+      "a": {
+        "clanName": "BombillaRota",
+        "members": [
+          "RatonPerez",
+          "MangoBiche",
+          "DonNadieX"
+        ]
+      },
+      "b": {
+        "clanName": "QuesoAzul22",
+        "members": [
+          "SopaDeTubo",
+          "PerroLoco22",
+          "TostadaVoladora"
+        ]
+      }
+    },
+    {
+      "worker": 4,
+      "a": {
+        "clanName": "RatoncitoPerez",
+        "members": [
+          "CalcetinAzul",
+          "BotaMagica",
+          "LunaTurbia"
+        ]
+      },
+      "b": {
+        "clanName": "NubeDeQueso",
+        "members": [
+          "CafeSolo",
+          "PanTostado",
+          "QuesoCrema"
+        ]
+      }
+    },
+    {
+      "worker": 5,
+      "a": {
+        "clanName": "PatoSinSombra",
+        "members": [
+          "PlatanoX",
+          "PulpoGigante",
+          "NubeGris"
+        ]
+      },
+      "b": {
+        "clanName": "CallejonOscuro",
+        "members": [
+          "PiedraViva",
+          "FuegoLento",
+          "RayoAzulX"
+        ]
+      }
+    },
+    {
+      "worker": 6,
+      "a": {
+        "clanName": "CucharaTibia",
+        "members": [
+          "VelaRota",
+          "SillaVoladora",
+          "RelojLoco"
+        ]
+      },
+      "b": {
+        "clanName": "CalcetinPerdido",
+        "members": [
+          "LentesRotos",
+          "MochilaVieja",
+          "ZapatoSucio"
+        ]
+      }
+    },
+    {
+      "worker": 7,
+      "a": {
+        "clanName": "ArrozConLeche",
+        "members": [
+          "PantalonCorto",
+          "CamisaX",
+          "GorroLargo"
+        ]
+      },
+      "b": {
+        "clanName": "PezEspadaX",
+        "members": [
+          "LlavePerdida",
+          "MonedaRara",
+          "CajaVacia"
+        ]
+      }
+    },
+    {
+      "worker": 8,
+      "a": {
+        "clanName": "OvejaNegra7",
+        "members": [
+          "LibroAbierto",
+          "LapizRojo",
+          "TijeraLoca"
+        ]
+      },
+      "b": {
+        "clanName": "RanaSaltarina",
+        "members": [
+          "CucharaFria",
+          "TenedorX",
+          "PlatoRoto"
+        ]
+      }
+    },
+    {
+      "worker": 9,
+      "a": {
+        "clanName": "TomatePodrido",
+        "members": [
+          "VasoMedio",
+          "BotellaAzul",
+          "FlorSilvestre"
+        ]
+      },
+      "b": {
+        "clanName": "BufandaLarga",
+        "members": [
+          "ArbolSeco",
+          "HojaVerde",
+          "RamaCorta"
+        ]
+      }
+    },
+    {
+      "worker": 10,
+      "a": {
+        "clanName": "ZapatoGrande",
+        "members": [
+          "SemillaX",
+          "PastoFresco",
+          "TierraMojada"
+        ]
+      },
+      "b": {
+        "clanName": "LapizCorto",
+        "members": [
+          "VientoFuerte",
+          "NubeBlanca",
+          "SolNaciente"
+        ]
+      }
+    }
+  ]
+}
