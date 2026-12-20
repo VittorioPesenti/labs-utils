@@ -1,45 +1,41 @@
 {
-  "generado": "2026-12-19T23:22:26.902Z",
+  "generado": "2026-12-20T01:16:06.281Z",
   "clanes": [
     {
-      "name": "FURIA-01",
-      "clanId": 1143,
+      "name": "Aurax",
+      "clanId": 1164,
       "estado": "completo",
       "joined": 49
     },
     {
-      "name": "FURIA-02",
-      "clanId": 1144,
+      "name": "Cucharas12",
+      "clanId": 1163,
       "estado": "completo",
       "joined": 49
     },
     {
-      "name": "FURIA-03",
-      "clanId": 1145,
+      "name": "ZorroNaranja",
+      "clanId": 1162,
       "estado": "completo",
       "joined": 49
     },
     {
-      "name": "FURIA-04",
-      "clanId": 1146,
+      "name": "CafeFrio23",
+      "clanId": 1167,
       "estado": "completo",
       "joined": 49
     },
     {
-      "name": "FURIA-05",
-      "clanId": 1147,
+      "name": "PantuflaX",
+      "clanId": 1166,
       "estado": "completo",
       "joined": 49
     },
     {
-      "name": "FURIA-06",
-      "clanId": 1149,
-      "leader": "FUR_w26_l81utn",
-      "level": 8,
-      "unidosAhora": 49,
-      "yaEstaban": 0,
-      "fallos": 0,
-      "estado": "completo"
+      "name": "TiburonAzul",
+      "clanId": 1165,
+      "estado": "completo",
+      "joined": 49
     }
   ]
 }
