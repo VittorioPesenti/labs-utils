@@ -1,14 +1,14 @@
 {
-  "generado": "2026-12-19T22:51:40.723Z",
+  "generado": "2026-12-20T00:13:30.089Z",
   "tag": "FUR",
   "total": 300,
   "ok": true,
   "clanes": [
     {
       "index": 1,
-      "name": "FURIA-01",
+      "name": "Aurax",
       "tag": "FUR",
-      "leader": "FUR_w1_gqwd1u",
+      "leader": "NicoRex",
       "members": [
         "FUR_w1_xrckuz",
         "FUR_w2_z5j1uh",
@@ -61,7 +61,7 @@
         "FUR_w25_j9rfmi"
       ],
       "membersAll": [
-        "FUR_w1_gqwd1u",
+        "NicoRex",
         "FUR_w1_xrckuz",
         "FUR_w2_z5j1uh",
         "FUR_w2_pgqp2h",
@@ -112,17 +112,19 @@
         "FUR_w25_flddo8",
         "FUR_w25_j9rfmi"
       ],
-      "clanId": 1143,
+      "clanId": 1164,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T22:53:26.998Z",
-      "ultimoIntento": "2026-12-19T22:54:28.713Z"
+      "oldClanId": 1143,
+      "oldClanName": "FURIA-01",
+      "oldLeader": "FUR_w1_gqwd1u",
+      "nuevoLiderId": 2014434181
     },
     {
       "index": 2,
-      "name": "FURIA-02",
+      "name": "Cucharas12",
       "tag": "FUR",
-      "leader": "FUR_w2_br9td3",
+      "leader": "Toby12",
       "members": [
         "FUR_w1_z2mswt",
         "FUR_w1_l265gr",
@@ -175,9 +177,9 @@
         "FUR_w25_xm9ide"
       ],
       "membersAll": [
+        "Toby12",
         "FUR_w1_z2mswt",
         "FUR_w1_l265gr",
-        "FUR_w2_br9td3",
         "FUR_w2_eed1c9",
         "FUR_w3_3pi4ck",
         "FUR_w3_dgkb0j",
@@ -226,17 +228,19 @@
         "FUR_w25_z2b4p8",
         "FUR_w25_xm9ide"
       ],
-      "clanId": 1144,
+      "clanId": 1163,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T22:54:29.065Z",
-      "ultimoIntento": "2026-12-19T22:55:01.920Z"
+      "oldClanId": 1144,
+      "oldClanName": "FURIA-02",
+      "oldLeader": "FUR_w2_br9td3",
+      "nuevoLiderId": 2004787912
     },
     {
       "index": 3,
-      "name": "FURIA-03",
+      "name": "ZorroNaranja",
       "tag": "FUR",
-      "leader": "FUR_w3_gicarh",
+      "leader": "LunaX7",
       "members": [
         "FUR_w1_4f4nhj",
         "FUR_w1_m3n542",
@@ -289,11 +293,11 @@
         "FUR_w25_jmk04l"
       ],
       "membersAll": [
+        "LunaX7",
         "FUR_w1_4f4nhj",
         "FUR_w1_m3n542",
         "FUR_w2_vfqwel",
         "FUR_w2_irg0ff",
-        "FUR_w3_gicarh",
         "FUR_w3_ncqgpm",
         "FUR_w4_uksgt4",
         "FUR_w4_59iqw8",
@@ -340,17 +344,19 @@
         "FUR_w25_n5tqjg",
         "FUR_w25_jmk04l"
       ],
-      "clanId": 1145,
+      "clanId": 1162,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T22:55:02.280Z",
-      "ultimoIntento": "2026-12-19T22:55:34.834Z"
+      "oldClanId": 1145,
+      "oldClanName": "FURIA-03",
+      "oldLeader": "FUR_w3_gicarh",
+      "nuevoLiderId": 2041278450
     },
     {
       "index": 4,
-      "name": "FURIA-04",
+      "name": "CafeFrio23",
       "tag": "FUR",
-      "leader": "FUR_w4_svoopv",
+      "leader": "PatoLoco",
       "members": [
         "FUR_w1_b01hpj",
         "FUR_w1_4fid8n",
@@ -403,13 +409,13 @@
         "FUR_w25_lajozo"
       ],
       "membersAll": [
+        "PatoLoco",
         "FUR_w1_b01hpj",
         "FUR_w1_4fid8n",
         "FUR_w2_qqly5n",
         "FUR_w2_7qa95x",
         "FUR_w3_jt8fyo",
         "FUR_w3_6xlstu",
-        "FUR_w4_svoopv",
         "FUR_w4_t3kwtn",
         "FUR_w5_ktw30z",
         "FUR_w5_004iff",
@@ -454,17 +460,19 @@
         "FUR_w25_rx4jol",
         "FUR_w25_lajozo"
       ],
-      "clanId": 1146,
+      "clanId": 1167,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T22:55:35.172Z",
-      "ultimoIntento": "2026-12-19T22:56:06.961Z"
+      "oldClanId": 1146,
+      "oldClanName": "FURIA-04",
+      "oldLeader": "FUR_w4_svoopv",
+      "nuevoLiderId": 2108513885
     },
     {
       "index": 5,
-      "name": "FURIA-05",
+      "name": "PantuflaX",
       "tag": "FUR",
-      "leader": "FUR_w5_gs2ehu",
+      "leader": "BrisaSur",
       "members": [
         "FUR_w1_9fbgqg",
         "FUR_w1_kakke1",
@@ -517,6 +525,7 @@
         "FUR_w25_oalk5p"
       ],
       "membersAll": [
+        "BrisaSur",
         "FUR_w1_9fbgqg",
         "FUR_w1_kakke1",
         "FUR_w2_pv1knq",
@@ -525,7 +534,6 @@
         "FUR_w3_k1876j",
         "FUR_w4_yiqh5d",
         "FUR_w4_ac33iu",
-        "FUR_w5_gs2ehu",
         "FUR_w5_soc4fc",
         "FUR_w6_ht78eo",
         "FUR_w6_mego3x",
@@ -568,17 +576,19 @@
         "FUR_w25_5wdrnu",
         "FUR_w25_oalk5p"
       ],
-      "clanId": 1147,
+      "clanId": 1166,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T22:56:07.304Z",
-      "ultimoIntento": "2026-12-19T22:56:39.887Z"
+      "oldClanId": 1147,
+      "oldClanName": "FURIA-05",
+      "oldLeader": "FUR_w5_gs2ehu",
+      "nuevoLiderId": 2095184118
     },
     {
       "index": 6,
-      "name": "FURIA-06",
+      "name": "TiburonAzul",
       "tag": "FUR",
-      "leader": "FUR_w26_l81utn",
+      "leader": "TroncoX",
       "members": [
         "FUR_w26_n2jp16",
         "FUR_w26_dnxxwk",
@@ -631,7 +641,7 @@
         "FUR_w30_93p9qb"
       ],
       "membersAll": [
-        "FUR_w26_l81utn",
+        "TroncoX",
         "FUR_w26_n2jp16",
         "FUR_w26_dnxxwk",
         "FUR_w26_ygtg82",
@@ -682,13 +692,14 @@
         "FUR_w30_cpx1id",
         "FUR_w30_93p9qb"
       ],
-      "clanId": 1149,
+      "clanId": 1165,
       "estado": "completo",
       "joined": 49,
-      "creadoEn": "2026-12-19T23:22:27.216Z",
-      "ultimoIntento": "2026-12-19T23:22:47.478Z"
+      "oldClanId": 1149,
+      "oldClanName": "FURIA-06",
+      "oldLeader": "FUR_w26_l81utn",
+      "nuevoLiderId": 2075130856
     }
   ],
-  "extras": [],
-  "actualizado": "2026-12-19T23:14:38.928Z"
+  "extras": []
 }
