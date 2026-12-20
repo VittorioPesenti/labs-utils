@@ -4,10 +4,10 @@ name: Entrenar limpieza de guerra (60)
 # SOLO 10 combates diarios. NO los inscribe en el torneo ni reclama recompensas.
 # Corre todos los dias despues del reinicio de Chile (03:05 UTC = 00:05 verano / 23:05 invierno).
 
+# PAUSADO (20-dic): la limpieza NO necesita entrenamiento; solo importa su guerra
+# diaria (guerra-limpieza.yml). Se quita el schedule para no gastar runners.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '5 3 * * *'
 
 permissions:
   contents: read
