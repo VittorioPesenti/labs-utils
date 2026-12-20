@@ -4,15 +4,17 @@ name: Limpieza de guerra (20 retos diarios)
 # a un clan externo de rango Padawan (0 puntos) y de nivel bajo, para llenar
 # "Ultimos retos" y tapar los retos de nuestros clanes externos.
 # Nunca reta a nuestros propios clanes.
-# Horario: 21:30 Chile (antes del reinicio de las 22:00), tras las guerras de la noche.
-#   - Verano UTC-3: 00:30 UTC
-#   - Invierno UTC-4: 01:30 UTC (solo corre si en Chile es la hora 21)
+# ORDEN: primero corren las guerras de soporte al reinicio (22:00); la limpieza
+# va DESPUES de que terminen (~22:10 Chile) para tapar esos retos en "Ultimos retos".
+#   - Verano UTC-3: 22:10 Chile = 01:10 UTC del dia siguiente
+#   - Invierno UTC-4: 22:10 Chile = 02:10 UTC del dia siguiente
+#   - Solo corre si en Chile es la hora 22 (si no, el cron de la otra estacion sobra).
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 0 * * *'
-    - cron: '30 1 * * *'
+    - cron: '10 1 * * *'
+    - cron: '10 2 * * *'
 
 permissions:
   contents: read
@@ -34,17 +36,17 @@ jobs:
           echo "hora=$H" >> "$GITHUB_OUTPUT"
           echo "Hora en Chile: $H"
       - name: Descargar repo
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
         uses: actions/checkout@v4
         with:
           ref: main
       - name: Node
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
         uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Comprobar secreto
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
         run: |
@@ -53,7 +55,7 @@ jobs:
             exit 1
           fi
       - name: Retar clanes Padawan externos de nivel bajo
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '22') }}
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
         run: node scripts/guerra_limpieza.js
