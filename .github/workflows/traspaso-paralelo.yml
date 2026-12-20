@@ -1,0 +1,65 @@
+name: Traspaso paralelo (10 workers)
+
+# Ejecuta 10 workers en runners/IPs distintas, cada uno con su shard disjunto:
+#   - modo fusion, ronda 1 o 2: fusiones 2-a-2 entre cuentas de soporte
+#   - modo transfer: entrega de holders a MOM/GODS
+# Los shards viven en paralelo/ (los prepara el orquestador local y los commitea).
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "fusion o transfer"
+        required: true
+        type: choice
+        options: [fusion, transfer]
+      ronda:
+        description: "ronda de fusion (1 o 2); en transfer usar 0"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: traspaso-paralelo-${{ inputs.modo }}-${{ inputs.ronda }}
+  cancel-in-progress: false
+
+jobs:
+  worker:
+    name: "${{ inputs.modo }} r${{ inputs.ronda }} W${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Worker
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          DELAY: "600"
+        run: node scripts/traspaso_worker.js "${{ inputs.modo }}" "${{ inputs.ronda }}" "${{ matrix.worker }}"
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traspaso-${{ inputs.modo }}-${{ inputs.ronda }}-w${{ matrix.worker }}
+          path: paralelo_resultado/
+          if-no-files-found: warn
