@@ -1,0 +1,949 @@
+{
+  "generado": "2026-12-20T00:44:28.643Z",
+  "ok": true,
+  "total": 20,
+  "completos": 20,
+  "brutos": 60,
+  "clanes": [
+    {
+      "worker": 1,
+      "name": "LOS INTOCABLES",
+      "clanId": 1216,
+      "leader": "benja_07",
+      "members": [
+        "benja_07",
+        "anto",
+        "del_sur"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "benja_07",
+          "id": 2106723199,
+          "level": 1,
+          "protected": true,
+          "clanId": 1216
+        },
+        {
+          "name": "anto",
+          "id": 2002171027,
+          "level": 1,
+          "protected": true,
+          "clanId": 1216
+        },
+        {
+          "name": "del_sur",
+          "id": 2099494059,
+          "level": 1,
+          "protected": true,
+          "clanId": 1216
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:31.534Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1216,
+        "clanName": "LOS INTOCABLES",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 2,
+      "name": "nadie nos para",
+      "clanId": 1228,
+      "leader": "mati_22",
+      "members": [
+        "mati_22",
+        "antonia_7",
+        "chileno_22"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "mati_22",
+          "id": 2028156763,
+          "level": 1,
+          "protected": true,
+          "clanId": 1228
+        },
+        {
+          "name": "antonia_7",
+          "id": 2010009139,
+          "level": 1,
+          "protected": true,
+          "clanId": 1228
+        },
+        {
+          "name": "chileno_22",
+          "id": 2074181110,
+          "level": 1,
+          "protected": true,
+          "clanId": 1228
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:43.505Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1228,
+        "clanName": "nadie nos para",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 3,
+      "name": "Los Pulentos",
+      "clanId": 1217,
+      "leader": "seba_10",
+      "members": [
+        "seba_10",
+        "consti_7",
+        "no_se"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "seba_10",
+          "id": 2143739243,
+          "level": 1,
+          "protected": true,
+          "clanId": 1217
+        },
+        {
+          "name": "consti_7",
+          "id": 2043824916,
+          "level": 1,
+          "protected": true,
+          "clanId": 1217
+        },
+        {
+          "name": "no_se",
+          "id": 2063873422,
+          "level": 1,
+          "protected": true,
+          "clanId": 1217
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:31.415Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1217,
+        "clanName": "Los Pulentos",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 4,
+      "name": "los del fondo",
+      "clanId": 1219,
+      "leader": "vicentee",
+      "members": [
+        "vicentee",
+        "isi_7",
+        "fdsa"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "vicentee",
+          "id": 2145838703,
+          "level": 1,
+          "protected": true,
+          "clanId": 1219
+        },
+        {
+          "name": "isi_7",
+          "id": 2124183448,
+          "level": 1,
+          "protected": true,
+          "clanId": 1219
+        },
+        {
+          "name": "fdsa",
+          "id": 2063881386,
+          "level": 1,
+          "protected": true,
+          "clanId": 1219
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:32.466Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1219,
+        "clanName": "los del fondo",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 5,
+      "name": "la previa",
+      "clanId": 1213,
+      "leader": "tomi_27",
+      "members": [
+        "tomi_27",
+        "trini_7",
+        "zxcv"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "tomi_27",
+          "id": 2121873326,
+          "level": 1,
+          "protected": true,
+          "clanId": 1213
+        },
+        {
+          "name": "trini_7",
+          "id": 2018901011,
+          "level": 1,
+          "protected": true,
+          "clanId": 1213
+        },
+        {
+          "name": "zxcv",
+          "id": 2143335554,
+          "level": 1,
+          "protected": true,
+          "clanId": 1213
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:30.734Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1213,
+        "clanName": "la previa",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 6,
+      "name": "puro webeo",
+      "clanId": 1212,
+      "leader": "pipe_99",
+      "members": [
+        "pipe_99",
+        "fernanda",
+        "elpepe_2"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "pipe_99",
+          "id": 2021949689,
+          "level": 1,
+          "protected": true,
+          "clanId": 1212
+        },
+        {
+          "name": "fernanda",
+          "id": 2135906655,
+          "level": 1,
+          "protected": true,
+          "clanId": 1212
+        },
+        {
+          "name": "elpepe_2",
+          "id": 2025397855,
+          "level": 1,
+          "protected": true,
+          "clanId": 1212
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:30.086Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1212,
+        "clanName": "puro webeo",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 7,
+      "name": "q paja",
+      "clanId": 1215,
+      "leader": "diego_11",
+      "members": [
+        "diego_11",
+        "micaela",
+        "xXGatoXx"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "diego_11",
+          "id": 2063565928,
+          "level": 1,
+          "protected": true,
+          "clanId": 1215
+        },
+        {
+          "name": "micaela",
+          "id": 2113592322,
+          "level": 1,
+          "protected": true,
+          "clanId": 1215
+        },
+        {
+          "name": "xXGatoXx",
+          "id": 2001544601,
+          "level": 1,
+          "protected": true,
+          "clanId": 1215
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:31.144Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1215,
+        "clanName": "q paja",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 8,
+      "name": "sin pega",
+      "clanId": 1226,
+      "leader": "alex_22",
+      "members": [
+        "alex_22",
+        "melina",
+        "DarkNico"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "alex_22",
+          "id": 2059061311,
+          "level": 1,
+          "protected": true,
+          "clanId": 1226
+        },
+        {
+          "name": "melina",
+          "id": 2090039762,
+          "level": 1,
+          "protected": true,
+          "clanId": 1226
+        },
+        {
+          "name": "DarkNico",
+          "id": 2005171589,
+          "level": 1,
+          "protected": true,
+          "clanId": 1226
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:37.828Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1226,
+        "clanName": "sin pega",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 9,
+      "name": "Team Cazuela",
+      "clanId": 1222,
+      "leader": "bryan_7",
+      "members": [
+        "bryan_7",
+        "romi_7",
+        "huaso"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "bryan_7",
+          "id": 2007789678,
+          "level": 1,
+          "protected": true,
+          "clanId": 1222
+        },
+        {
+          "name": "romi_7",
+          "id": 2146618183,
+          "level": 1,
+          "protected": true,
+          "clanId": 1222
+        },
+        {
+          "name": "huaso",
+          "id": 2062252453,
+          "level": 1,
+          "protected": true,
+          "clanId": 1222
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:33.318Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1222,
+        "clanName": "Team Cazuela",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 10,
+      "name": "el rejunte",
+      "clanId": 1218,
+      "leader": "camilo_11",
+      "members": [
+        "camilo_11",
+        "caro",
+        "choro"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "camilo_11",
+          "id": 2076895439,
+          "level": 1,
+          "protected": true,
+          "clanId": 1218
+        },
+        {
+          "name": "caro",
+          "id": 2008550969,
+          "level": 1,
+          "protected": true,
+          "clanId": 1218
+        },
+        {
+          "name": "choro",
+          "id": 2075963215,
+          "level": 1,
+          "protected": true,
+          "clanId": 1218
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:32.676Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1218,
+        "clanName": "el rejunte",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 11,
+      "name": "cahuín",
+      "clanId": 1225,
+      "leader": "franss",
+      "members": [
+        "franss",
+        "camii",
+        "profe"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "franss",
+          "id": 2026275579,
+          "level": 1,
+          "protected": true,
+          "clanId": 1225
+        },
+        {
+          "name": "camii",
+          "id": 2050787710,
+          "level": 1,
+          "protected": true,
+          "clanId": 1225
+        },
+        {
+          "name": "profe",
+          "id": 2054322240,
+          "level": 1,
+          "protected": true,
+          "clanId": 1225
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:33.778Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1225,
+        "clanName": "cahuín",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 12,
+      "name": "La Once",
+      "clanId": 1221,
+      "leader": "nico_04",
+      "members": [
+        "nico_04",
+        "vale_22",
+        "piti"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "nico_04",
+          "id": 2064048750,
+          "level": 1,
+          "protected": true,
+          "clanId": 1221
+        },
+        {
+          "name": "vale_22",
+          "id": 2111678020,
+          "level": 1,
+          "protected": true,
+          "clanId": 1221
+        },
+        {
+          "name": "piti",
+          "id": 2085305083,
+          "level": 1,
+          "protected": true,
+          "clanId": 1221
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:32.883Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1221,
+        "clanName": "La Once",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 13,
+      "name": "compra pan",
+      "clanId": 1220,
+      "leader": "fran_21",
+      "members": [
+        "fran_21",
+        "sofi_22",
+        "manguera"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "fran_21",
+          "id": 2086161407,
+          "level": 1,
+          "protected": true,
+          "clanId": 1220
+        },
+        {
+          "name": "sofi_22",
+          "id": 2138400589,
+          "level": 1,
+          "protected": true,
+          "clanId": 1220
+        },
+        {
+          "name": "manguera",
+          "id": 2130226183,
+          "level": 1,
+          "protected": true,
+          "clanId": 1220
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:32.840Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1220,
+        "clanName": "compra pan",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 14,
+      "name": "se arrienda",
+      "clanId": 1223,
+      "leader": "juan_98",
+      "members": [
+        "juan_98",
+        "maite",
+        "cote"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "juan_98",
+          "id": 2075342101,
+          "level": 1,
+          "protected": true,
+          "clanId": 1223
+        },
+        {
+          "name": "maite",
+          "id": 2123542917,
+          "level": 1,
+          "protected": true,
+          "clanId": 1223
+        },
+        {
+          "name": "cote",
+          "id": 2141234095,
+          "level": 1,
+          "protected": true,
+          "clanId": 1223
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:33.964Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1223,
+        "clanName": "se arrienda",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 15,
+      "name": "xd team",
+      "clanId": 1224,
+      "leader": "bastian_07",
+      "members": [
+        "bastian_07",
+        "josefa",
+        "cualquiera"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "bastian_07",
+          "id": 2118538428,
+          "level": 1,
+          "protected": true,
+          "clanId": 1224
+        },
+        {
+          "name": "josefa",
+          "id": 2044082037,
+          "level": 1,
+          "protected": true,
+          "clanId": 1224
+        },
+        {
+          "name": "cualquiera",
+          "id": 2115872463,
+          "level": 1,
+          "protected": true,
+          "clanId": 1224
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:34.097Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1224,
+        "clanName": "xd team",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 16,
+      "name": "los chantas",
+      "clanId": 1211,
+      "leader": "joaquin_7",
+      "members": [
+        "joaquin_7",
+        "abril_7",
+        "zetaz"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "joaquin_7",
+          "id": 2093033548,
+          "level": 1,
+          "protected": true,
+          "clanId": 1211
+        },
+        {
+          "name": "abril_7",
+          "id": 2018210172,
+          "level": 1,
+          "protected": true,
+          "clanId": 1211
+        },
+        {
+          "name": "zetaz",
+          "id": 2044355119,
+          "level": 1,
+          "protected": true,
+          "clanId": 1211
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:29.334Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1211,
+        "clanName": "los chantas",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 17,
+      "name": "4 gatos",
+      "clanId": 1214,
+      "leader": "nacho_22",
+      "members": [
+        "nacho_22",
+        "kpo",
+        "manco_77"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "nacho_22",
+          "id": 2035719751,
+          "level": 1,
+          "protected": true,
+          "clanId": 1214
+        },
+        {
+          "name": "kpo",
+          "id": 2068981406,
+          "level": 1,
+          "protected": true,
+          "clanId": 1214
+        },
+        {
+          "name": "manco_77",
+          "id": 2133150339,
+          "level": 1,
+          "protected": true,
+          "clanId": 1214
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:30.971Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1214,
+        "clanName": "4 gatos",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 18,
+      "name": "buena onda",
+      "clanId": 1210,
+      "leader": "lucho_22",
+      "members": [
+        "lucho_22",
+        "pato_13",
+        "gato_7"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "lucho_22",
+          "id": 2048059330,
+          "level": 1,
+          "protected": true,
+          "clanId": 1210
+        },
+        {
+          "name": "pato_13",
+          "id": 2042049834,
+          "level": 1,
+          "protected": true,
+          "clanId": 1210
+        },
+        {
+          "name": "gato_7",
+          "id": 2118710621,
+          "level": 1,
+          "protected": true,
+          "clanId": 1210
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:29.340Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1210,
+        "clanName": "buena onda",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 19,
+      "name": "los que no duermen",
+      "clanId": 1227,
+      "leader": "gabriel_7",
+      "members": [
+        "gabriel_7",
+        "chalo",
+        "fome_7"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "gabriel_7",
+          "id": 2107437294,
+          "level": 1,
+          "protected": true,
+          "clanId": 1227
+        },
+        {
+          "name": "chalo",
+          "id": 2091104398,
+          "level": 1,
+          "protected": true,
+          "clanId": 1227
+        },
+        {
+          "name": "fome_7",
+          "id": 2066247628,
+          "level": 1,
+          "protected": true,
+          "clanId": 1227
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:42.068Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1227,
+        "clanName": "los que no duermen",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    },
+    {
+      "worker": 20,
+      "name": "Casa de los Primos",
+      "clanId": 1229,
+      "leader": "pablito_7",
+      "members": [
+        "pablito_7",
+        "piola_7",
+        "sebitas"
+      ],
+      "detalleMiembros": [
+        {
+          "name": "pablito_7",
+          "id": 2000650800,
+          "level": 1,
+          "protected": true,
+          "clanId": 1229
+        },
+        {
+          "name": "piola_7",
+          "id": 2071156649,
+          "level": 1,
+          "protected": true,
+          "clanId": 1229
+        },
+        {
+          "name": "sebitas",
+          "id": 2077223333,
+          "level": 1,
+          "protected": true,
+          "clanId": 1229
+        }
+      ],
+      "estado": "completo",
+      "fallos": [],
+      "creado": "2026-12-20T00:43:47.817Z",
+      "verificado": {
+        "clanExiste": true,
+        "clanId": 1229,
+        "clanName": "Casa de los Primos",
+        "clanNameOk": true,
+        "leaderOk": true,
+        "membersCount": 3,
+        "allIn": true,
+        "allProtected": true
+      }
+    }
+  ]
+}
