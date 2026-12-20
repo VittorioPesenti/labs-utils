@@ -1,0 +1,79 @@
+{
+  "generado": "2026-12-20T00:10:25.680Z",
+  "total": 6,
+  "ok": true,
+  "lideres": [
+    {
+      "worker": 1,
+      "newName": "NicoRex",
+      "id": 2014434181,
+      "level": 1,
+      "protected": true,
+      "clanName": "Aurax",
+      "oldClanId": 1143,
+      "oldClanName": "FURIA-01",
+      "oldLeader": "FUR_w1_gqwd1u",
+      "creado": true
+    },
+    {
+      "worker": 2,
+      "newName": "Toby12",
+      "id": 2004787912,
+      "level": 1,
+      "protected": true,
+      "clanName": "Cucharas12",
+      "oldClanId": 1144,
+      "oldClanName": "FURIA-02",
+      "oldLeader": "FUR_w2_br9td3",
+      "creado": true
+    },
+    {
+      "worker": 3,
+      "newName": "LunaX7",
+      "id": 2041278450,
+      "level": 1,
+      "protected": true,
+      "clanName": "ZorroNaranja",
+      "oldClanId": 1145,
+      "oldClanName": "FURIA-03",
+      "oldLeader": "FUR_w3_gicarh",
+      "creado": true
+    },
+    {
+      "worker": 4,
+      "newName": "PatoLoco",
+      "id": 2108513885,
+      "level": 1,
+      "protected": true,
+      "clanName": "CafeFrio23",
+      "oldClanId": 1146,
+      "oldClanName": "FURIA-04",
+      "oldLeader": "FUR_w4_svoopv",
+      "creado": true
+    },
+    {
+      "worker": 5,
+      "newName": "BrisaSur",
+      "id": 2095184118,
+      "level": 1,
+      "protected": true,
+      "clanName": "PantuflaX",
+      "oldClanId": 1147,
+      "oldClanName": "FURIA-05",
+      "oldLeader": "FUR_w5_gs2ehu",
+      "creado": true
+    },
+    {
+      "worker": 6,
+      "newName": "TroncoX",
+      "id": 2075130856,
+      "level": 1,
+      "protected": true,
+      "clanName": "TiburonAzul",
+      "oldClanId": 1149,
+      "oldClanName": "FURIA-06",
+      "oldLeader": "FUR_w26_l81utn",
+      "creado": true
+    }
+  ]
+}
