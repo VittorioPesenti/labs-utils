@@ -1,0 +1,141 @@
+name: Crear 20 clanes limpieza de guerra
+
+# Crea y CONSERVA los 20 clanes pequeños de limpieza de guerra con nombres de jugador real.
+# Un worker (IP de runner distinto) por clan: crea 3 brutos, les pone BRUTE_PASS,
+# funda el clan con el jefe, une a los otros 2 y fusiona los tokens cifrados.
+# Al final publica limpieza_clanes.json y limpieza_brutos.json (para entrenar).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crear-limpieza-guerra
+  cancel-in-progress: false
+
+jobs:
+  crear:
+    name: "limpieza clan ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secretos
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ] || [ -z "$BRUTE_PASS" ]; then
+            echo "::error::Faltan ESTADO_PASS o BRUTE_PASS."
+            exit 1
+          fi
+      - name: Crear clan limpieza (3 brutos + pass + clan)
+        env:
+          BRUTE_PASS: ${{ secrets.BRUTE_PASS }}
+          WORKER: ${{ matrix.worker }}
+          PLAN_FILE: "limpieza_plan.json"
+        run: node limpieza_worker.js
+      - name: Cifrar tokens del worker
+        if: always()
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER: ${{ matrix.worker }}
+        run: |
+          F=".trabajo/limpieza_worker_${WORKER}_tokens.json"
+          if [ -f "$F" ]; then
+            openssl enc -a -aes-256-cbc -pbkdf2 -iter 200000 -salt \
+              -in "$F" -out "$F.enc" -pass env:ESTADO_PASS
+            rm -f "$F"
+          fi
+      - name: Subir resultado del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: limpieza-${{ matrix.worker }}
+          path: |
+            .trabajo/limpieza_worker_${{ matrix.worker }}.json
+            .trabajo/limpieza_worker_${{ matrix.worker }}_tokens.json.enc
+          if-no-files-found: warn
+
+  fusionar:
+    name: "fusionar limpieza + tokens"
+    needs: crear
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: limpieza-*
+          path: .trabajo/artefactos
+          merge-multiple: true
+      - name: Fusionar clanes limpieza
+        run: node scripts/fusionar_limpieza.js
+      - name: Fusionar tokens cifrados
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          mkdir -p .trabajo/tokens_plano
+          if [ -f tokens_MOM_actions.json.enc ]; then
+            node scripts/tokens_crypto.js decrypt tokens_MOM_actions.json.enc .trabajo/tokens_plano/tokens_previos.json
+          fi
+          find .trabajo/artefactos -name '*_tokens.json.enc' | while read f; do
+            b="$(basename "$f" .enc)"
+            openssl enc -d -a -aes-256-cbc -pbkdf2 -iter 200000 -in "$f" -out ".trabajo/tokens_plano/limpieza_${b}" -pass env:ESTADO_PASS
+          done
+          node scripts/fusionar_tokens.js
+          if [ -f tokens_MOM_actions.json ]; then
+            node scripts/tokens_crypto.js encrypt tokens_MOM_actions.json tokens_MOM_actions.json.enc
+            rm -f tokens_MOM_actions.json
+          fi
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: limpieza-resultado
+          path: |
+            limpieza_clanes.json
+            limpieza_brutos.json
+          if-no-files-found: warn
+      - name: Publicar en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add limpieza_clanes.json limpieza_brutos.json tokens_MOM_actions.json.enc
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "Crear 20 clanes limpieza de guerra + tokens [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar limpieza de guerra."
+          exit 1

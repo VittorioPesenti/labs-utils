@@ -1,0 +1,66 @@
+name: Limpieza de guerra (20 retos diarios)
+
+# LIMPIEZA DE GUERRA: cada uno de los 20 clanes de limpieza reta una vez al dia
+# a un clan externo de rango Padawan (0 puntos) y de nivel bajo, para llenar
+# "Ultimos retos" y tapar los retos de nuestros clanes externos.
+# Nunca reta a nuestros propios clanes.
+# Horario: 21:30 Chile (antes del reinicio de las 22:00), tras las guerras de la noche.
+#   - Verano UTC-3: 00:30 UTC
+#   - Invierno UTC-4: 01:30 UTC (solo corre si en Chile es la hora 21)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0 * * *'
+    - cron: '30 1 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guerra-limpieza
+  cancel-in-progress: false
+
+jobs:
+  guerra:
+    name: "limpieza de guerra (20 clanes)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Hora de Chile
+        id: hora
+        run: |
+          H=$(TZ=America/Santiago date +%H)
+          echo "hora=$H" >> "$GITHUB_OUTPUT"
+          echo "Hora en Chile: $H"
+      - name: Descargar repo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Node
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Retar clanes Padawan externos de nivel bajo
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && steps.hora.outputs.hora == '21') }}
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node scripts/guerra_limpieza.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: limpieza-guerra-resultado
+          path: limpieza_guerra_resultado.json
+          if-no-files-found: warn

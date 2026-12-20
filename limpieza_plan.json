@@ -1,0 +1,26 @@
+{
+  "generado": "2026-12-20T00:40:00Z",
+  "descripcion": "Limpieza de guerra: 20 clanes pequeños (3 brutos cada uno) con nombres de jugador real. Se conservan para entrenar a diario y retar a clanes externos Padawan de nivel bajo, tapando los retos de nuestros clanes externos.",
+  "clanes": [
+    { "worker": 1, "clanName": "LOS INTOCABLES", "leader": "benja_07", "members": ["benja_07", "anto", "del_sur"] },
+    { "worker": 2, "clanName": "nadie nos para", "leader": "mati_22", "members": ["mati_22", "antonia_7", "chileno_22"] },
+    { "worker": 3, "clanName": "Los Pulentos", "leader": "seba_10", "members": ["seba_10", "consti_7", "no_se"] },
+    { "worker": 4, "clanName": "los del fondo", "leader": "vicentee", "members": ["vicentee", "isi_7", "fdsa"] },
+    { "worker": 5, "clanName": "la previa", "leader": "tomi_27", "members": ["tomi_27", "trini_7", "zxcv"] },
+    { "worker": 6, "clanName": "puro webeo", "leader": "pipe_99", "members": ["pipe_99", "fernanda", "elpepe_2"] },
+    { "worker": 7, "clanName": "q paja", "leader": "diego_11", "members": ["diego_11", "micaela", "xXGatoXx"] },
+    { "worker": 8, "clanName": "sin pega", "leader": "alex_22", "members": ["alex_22", "melina", "DarkNico"] },
+    { "worker": 9, "clanName": "Team Cazuela", "leader": "bryan_7", "members": ["bryan_7", "romi_7", "huaso"] },
+    { "worker": 10, "clanName": "el rejunte", "leader": "camilo_11", "members": ["camilo_11", "caro", "choro"] },
+    { "worker": 11, "clanName": "cahuín", "leader": "franss", "members": ["franss", "camii", "profe"] },
+    { "worker": 12, "clanName": "La Once", "leader": "nico_04", "members": ["nico_04", "vale_22", "piti"] },
+    { "worker": 13, "clanName": "compra pan", "leader": "fran_21", "members": ["fran_21", "sofi_22", "manguera"] },
+    { "worker": 14, "clanName": "se arrienda", "leader": "juan_98", "members": ["juan_98", "maite", "cote"] },
+    { "worker": 15, "clanName": "xd team", "leader": "bastian_07", "members": ["bastian_07", "josefa", "cualquiera"] },
+    { "worker": 16, "clanName": "los chantas", "leader": "joaquin_7", "members": ["joaquin_7", "abril_7", "zetaz"] },
+    { "worker": 17, "clanName": "4 gatos", "leader": "nacho_22", "members": ["nacho_22", "kpo", "manco_77"] },
+    { "worker": 18, "clanName": "buena onda", "leader": "lucho_22", "members": ["lucho_22", "pato_13", "gato_7"] },
+    { "worker": 19, "clanName": "los que no duermen", "leader": "gabriel_7", "members": ["gabriel_7", "chalo", "fome_7"] },
+    { "worker": 20, "clanName": "Casa de los Primos", "leader": "pablito_7", "members": ["pablito_7", "piola_7", "sebitas"] }
+  ]
+}
