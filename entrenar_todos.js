@@ -18,6 +18,9 @@ const MAX_FIGHTS = Number(process.env.MAX_FIGHTS || 10);
 const NAMES_FILE = process.env.NAMES_FILE || '';
 const CHECK_ONLY = process.argv.includes('--check');
 const REWARDS_ONLY = process.argv.includes('--rewards-only');
+// Limpieza de guerra: solo entrenar (sin torneo ni reclamo). El resto de flujos no los usa.
+const SKIP_TOURNAMENT = process.env.SKIP_TOURNAMENT === '1' || process.argv.includes('--skip-tournament');
+const SKIP_REWARDS = process.env.SKIP_REWARDS === '1' || process.argv.includes('--skip-rewards');
 function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; }
 const GROUP = Number(argValue('--group') || 0);
 const GROUPS = Number(argValue('--groups') || 0);
@@ -184,19 +187,23 @@ async function claimReward(name, token) {
         detalleErrores.push(name + ' combates: ' + e.message);
         console.log('  ' + name + ': error en combates: ' + e.message);
       }
-      try {
-        const r = await joinTournament(name, token);
-        if (r === 'inscrito') res.inscritos++;
-        else if (r === 'ya') res.ya++;
-        else if (r === 'pausa') res.pausa++;
-        console.log('  ' + name + ': torneo ' + r);
-      } catch (e) {
-        res.errores++;
-        detalleErrores.push(name + ' torneo: ' + e.message);
-        console.log('  ' + name + ': error en torneo: ' + e.message);
+      if (!SKIP_TOURNAMENT) {
+        try {
+          const r = await joinTournament(name, token);
+          if (r === 'inscrito') res.inscritos++;
+          else if (r === 'ya') res.ya++;
+          else if (r === 'pausa') res.pausa++;
+          console.log('  ' + name + ': torneo ' + r);
+        } catch (e) {
+          res.errores++;
+          detalleErrores.push(name + ' torneo: ' + e.message);
+          console.log('  ' + name + ': error en torneo: ' + e.message);
+        }
       }
     }
-    if (res.reclamadas >= 3) {
+    if (SKIP_REWARDS) {
+      // solo entrenamiento: no reclama recompensas
+    } else if (res.reclamadas >= 3) {
       console.log('  ' + name + ': límite de 3 recompensas por IP alcanzado; salto el reclamo.');
     } else {
       try {

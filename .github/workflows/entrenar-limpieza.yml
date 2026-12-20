@@ -1,7 +1,7 @@
 name: Entrenar limpieza de guerra (60)
 
 # Entrena a los 60 brutos de los 20 clanes de limpieza de guerra:
-# 10 combates diarios + torneo + reclamo (recompensa desde nivel 10).
+# SOLO 10 combates diarios. NO los inscribe en el torneo ni reclama recompensas.
 # Corre todos los dias despues del reinicio de Chile (03:05 UTC = 00:05 verano / 23:05 invierno).
 
 on:
@@ -41,10 +41,12 @@ jobs:
             echo "::error::Falta ESTADO_PASS."
             exit 1
           fi
-      - name: Entrenar, torneo y recompensa
+      - name: Solo entrenar (10 combates, sin torneo ni reclamo)
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
           GROUPS: "60"
           NAMES_FILE: "limpieza_brutos.json"
+          SKIP_TOURNAMENT: "1"
+          SKIP_REWARDS: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
