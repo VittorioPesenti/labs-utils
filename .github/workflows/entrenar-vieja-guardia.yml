@@ -47,4 +47,5 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "4"
           NAMES_FILE: "vieja_guardia.json"
+          SKIP_TOURNAMENT: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"

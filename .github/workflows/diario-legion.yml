@@ -63,4 +63,5 @@ jobs:
           GROUPS: "167"
           CLAN_IDS: "1151,1152,1153,1154,1155,1156,1157,1158,1159,1160"
           NAMES_FILE: "legion_500.json"
+          SKIP_TOURNAMENT: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"

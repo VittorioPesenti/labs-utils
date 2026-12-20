@@ -50,6 +50,7 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "60"
           NAMES_FILE: "furias_306.json"
+          SKIP_TOURNAMENT: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
 
   fundar:
