@@ -1,0 +1,114 @@
+name: Migrar clanes FURIA a nombres normales
+
+# Renombra los 6 clanes FURIA creando 6 clanes nuevos con nombres normales/creativos
+# (Aurax, Cucharas12, ZorroNaranja, CafeFrio23, PantuflaX, TiburonAzul), con nuevos
+# lideres de nombres normales, y manda a los 6 lideres viejos a La Vieja Guardia.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: migrar-furias
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    name: "migrar FUR ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        worker: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta ESTADO_PASS."
+            exit 1
+          fi
+      - name: Ver IP del runner
+        run: |
+          echo "IP fur migrar ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+      - name: Migrar clan FURIA
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          WORKER: ${{ matrix.worker }}
+        run: node migrar_furias_worker.js
+      - name: Subir resultado del worker
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fur-migrar-${{ matrix.worker }}
+          path: fur_migracion_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
+
+  fusionar:
+    name: "fusionar migracion FURIA + ex-jefes"
+    needs: migrar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Descargar resultados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: fur-migrar-*
+          path: .trabajo/fur_migracion_artefactos
+          merge-multiple: true
+      - name: Fusionar, actualizar clanes y mover ex-jefes
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: node scripts/fusionar_migracion_furias.js
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migracion-furias-resultado
+          path: |
+            furias_clanes.json
+            migracion_furias_resultado.json
+          if-no-files-found: warn
+      - name: Publicar en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add furias_clanes.json migracion_furias_resultado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git commit -m "Migrar FURIA a clanes con nombres normales + ex-jefes a La Vieja Guardia [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Publicado en intento $i."
+              exit 0
+            fi
+            git fetch origin
+            git rebase origin/main || { git rebase --abort; sleep 5; continue; }
+            sleep 5
+          done
+          echo "::error::No pude publicar migracion FURIA."
+          exit 1
