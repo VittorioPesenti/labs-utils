@@ -178,10 +178,10 @@ async function runTransfer() {
       if (guard > 18) { log('SHORTFALL guard ' + mom.name + ' ' + mom.coins + '/' + mom.goal); break; }
       const rem = mom.goal - mom.coins;
       const momSlots = { sent: Math.max(0, 3 - mom.sent), recv: Math.max(0, 3 - mom.recv) };
-      // Tope de riesgo: si esta sobre el piso, nunca arriesga mas que el excedente sobre el piso.
-      // Si esta bajo el piso (semilla), arriesga como maximo 60% de su saldo (nunca all-in).
-      const maxRisk = mom.coins >= floor + 10 ? (mom.coins - floor) : Math.floor(mom.coins * 0.6);
-      if (maxRisk < 10) { log('SIN RIESGO ' + mom.name + ' coins=' + mom.coins + ' floor=' + floor); break; }
+      // Stake para crecer hasta la meta: hasta 85% del saldo (nunca all-in) y sin pasarse del faltante.
+      // Si está a menos de 10c de la meta, se permite un overshoot mínimo.
+      const maxRisk = Math.max(10, Math.floor(mom.coins * 0.85));
+      if (maxRisk < 10) { log('SIN RIESGO ' + mom.name + ' coins=' + mom.coins); break; }
       let best = null;
       for (const h of holders) {
         if (h.coins < 10 || excluded.has(h.name)) continue;
@@ -189,8 +189,11 @@ async function runTransfer() {
         const hSlots = { sent: Math.max(0, 3 - h.sent), recv: Math.max(0, 3 - h.recv) };
         const maxStake = Math.min(h.coins, mom.coins, 10000, Math.max(rem, 10), maxRisk);
         if (maxStake < 10) continue;
-        if (hSlots.sent >= 1 && momSlots.recv >= 1) { if (!best || maxStake > best.score) best = { h, dir: 'holder->mom', stake: maxStake, score: maxStake }; }
-        if (momSlots.sent >= 1 && hSlots.recv >= 1) { const score = maxStake - 0.5; if (!best || score > best.score) best = { h, dir: 'mom->holder', stake: maxStake, score }; }
+        // Preferir oponentes débiles (nivel<=18, luego <=35) y dentro de eso el mayor stake.
+        const tier = (h.level || 38) <= 18 ? 3 : ((h.level || 38) <= 35 ? 2 : 1);
+        const score = tier * 1000000 + maxStake * 100 + (400 - (h.pow || 250)) * 0.5;
+        if (hSlots.sent >= 1 && momSlots.recv >= 1) { if (!best || score > best.score) best = { h, dir: 'holder->mom', stake: maxStake, score }; }
+        if (momSlots.sent >= 1 && hSlots.recv >= 1) { const score2 = score - 0.5; if (!best || score2 > best.score) best = { h, dir: 'mom->holder', stake: maxStake, score: score2 }; }
       }
       if (!best) { log('SIN CANDIDATO ' + mom.name + ' ' + mom.coins + '/' + mom.goal + ' floor ' + floor + ' mS' + momSlots.sent + ' mR' + momSlots.recv); break; }
       const { h, dir, stake } = best;
