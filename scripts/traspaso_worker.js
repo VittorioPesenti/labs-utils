@@ -171,23 +171,28 @@ async function runTransfer() {
   const out = { modo: 'transfer', worker: WORKER, errores: [], moms: [], holdersRestantes: [] };
   log('TRANSFER W' + WORKER + ': holders ' + holders.length + ' (' + holders.reduce((a, h) => a + h.coins, 0) + 'c) | moms ' + moms.length);
   for (const mom of moms) {
+    const floor = Number(mom.floor != null ? mom.floor : 1000);
     const excluded = new Set(); let guard = 0;
     while (mom.coins < mom.goal) {
       guard++;
-      if (guard > 15) { log('SHORTFALL guard ' + mom.name + ' ' + mom.coins + '/' + mom.goal); break; }
+      if (guard > 18) { log('SHORTFALL guard ' + mom.name + ' ' + mom.coins + '/' + mom.goal); break; }
       const rem = mom.goal - mom.coins;
       const momSlots = { sent: Math.max(0, 3 - mom.sent), recv: Math.max(0, 3 - mom.recv) };
+      // Tope de riesgo: si esta sobre el piso, nunca arriesga mas que el excedente sobre el piso.
+      // Si esta bajo el piso (semilla), arriesga como maximo 60% de su saldo (nunca all-in).
+      const maxRisk = mom.coins >= floor + 10 ? (mom.coins - floor) : Math.floor(mom.coins * 0.6);
+      if (maxRisk < 10) { log('SIN RIESGO ' + mom.name + ' coins=' + mom.coins + ' floor=' + floor); break; }
       let best = null;
       for (const h of holders) {
         if (h.coins < 10 || excluded.has(h.name)) continue;
         if (mom.coins < 10) break;
         const hSlots = { sent: Math.max(0, 3 - h.sent), recv: Math.max(0, 3 - h.recv) };
-        const maxStake = Math.min(h.coins, mom.coins, 10000, Math.max(rem, 10));
+        const maxStake = Math.min(h.coins, mom.coins, 10000, Math.max(rem, 10), maxRisk);
         if (maxStake < 10) continue;
         if (hSlots.sent >= 1 && momSlots.recv >= 1) { if (!best || maxStake > best.score) best = { h, dir: 'holder->mom', stake: maxStake, score: maxStake }; }
         if (momSlots.sent >= 1 && hSlots.recv >= 1) { const score = maxStake - 0.5; if (!best || score > best.score) best = { h, dir: 'mom->holder', stake: maxStake, score }; }
       }
-      if (!best) { log('SIN CANDIDATO ' + mom.name + ' ' + mom.coins + '/' + mom.goal + ' mS' + momSlots.sent + ' mR' + momSlots.recv); break; }
+      if (!best) { log('SIN CANDIDATO ' + mom.name + ' ' + mom.coins + '/' + mom.goal + ' floor ' + floor + ' mS' + momSlots.sent + ' mR' + momSlots.recv); break; }
       const { h, dir, stake } = best;
       const ch = dir === 'holder->mom' ? h : mom;
       const tg = dir === 'holder->mom' ? mom : h;
@@ -202,7 +207,7 @@ async function runTransfer() {
       }
     }
     if (mom.coins < mom.goal) log('SHORTFALL ' + mom.name + ' ' + mom.coins + '/' + mom.goal);
-    out.moms.push({ name: mom.name, isTop: !!mom.isTop, goal: mom.goal, coins: mom.coins, sent: mom.sent, recv: mom.recv });
+    out.moms.push({ name: mom.name, isTop: !!mom.isTop, goal: mom.goal, floor, coins: mom.coins, sent: mom.sent, recv: mom.recv, priority: mom.priority });
   }
   out.holdersRestantes = holders.filter(h => h.coins > 0).map(h => ({ name: h.name, coins: h.coins, sent: h.sent, recv: h.recv }));
   fs.writeFileSync(path.join(OUTDIR, 'transfer_w' + WORKER + '.json'), JSON.stringify(out, null, 2));
