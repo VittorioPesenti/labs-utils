@@ -2,182 +2,246 @@
   "worker": 7,
   "holders": [
     {
-      "name": "GUI_w3_gygh8h",
-      "coins": 6768,
+      "name": "GUI_w18_51v2ga",
+      "coins": 4370,
+      "sent": 0,
+      "recv": 0,
+      "level": 37,
+      "pow": 232,
+      "tier": 1
+    },
+    {
+      "name": "FUR_w12_98xgaa",
+      "coins": 2080,
       "sent": 1,
-      "recv": 3
+      "recv": 3,
+      "level": 16,
+      "pow": 116,
+      "tier": 3
     },
     {
-      "name": "GUI_w4_mpxfcm",
-      "coins": 5928,
-      "sent": 3,
-      "recv": 1
+      "name": "GUI_w11_lynr8p",
+      "coins": 1798,
+      "sent": 0,
+      "recv": 0,
+      "level": 41,
+      "pow": 220,
+      "tier": 1
     },
     {
-      "name": "GUI_w24_vaqoum",
-      "coins": 2580,
+      "name": "GUI_w21_z9mb59",
+      "coins": 1106,
+      "sent": 1,
+      "recv": 1,
+      "level": 38,
+      "pow": 240,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w19_nb5v2n",
+      "coins": 528,
+      "sent": 1,
+      "recv": 1,
+      "level": 36,
+      "pow": 202,
+      "tier": 1
+    },
+    {
+      "name": "SM_w1_zos4a5",
+      "coins": 524,
       "sent": 2,
-      "recv": 1
+      "recv": 0,
+      "level": 34,
+      "pow": 179,
+      "tier": 2
+    },
+    {
+      "name": "GUI_w16_roz1q1",
+      "coins": 520,
+      "sent": 2,
+      "recv": 0,
+      "level": 37,
+      "pow": 209,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w20_chbe4n",
+      "coins": 520,
+      "sent": 2,
+      "recv": 0,
+      "level": 36,
+      "pow": 177,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w8_7onr1q",
+      "coins": 520,
+      "sent": 0,
+      "recv": 2,
+      "level": 41,
+      "pow": 238,
+      "tier": 1
+    },
+    {
+      "name": "KIK_w4_hml14j",
+      "coins": 520,
+      "sent": 1,
+      "recv": 1,
+      "level": 36,
+      "pow": 215,
+      "tier": 1
+    },
+    {
+      "name": "FUR_w28_5e2bxk",
+      "coins": 480,
+      "sent": 1,
+      "recv": 3,
+      "level": 16,
+      "pow": 125,
+      "tier": 3
+    },
+    {
+      "name": "franss",
+      "coins": 400,
+      "sent": 1,
+      "recv": 1,
+      "level": 38,
+      "pow": 230,
+      "tier": 1
+    },
+    {
+      "name": "KIK_w10_xtho6p",
+      "coins": 128,
+      "sent": 2,
+      "recv": 0,
+      "level": 40,
+      "pow": 267,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w1_a9zcib",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1,
+      "level": 39,
+      "pow": 258,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w17_rvza8d",
+      "coins": 120,
+      "sent": 0,
+      "recv": 2,
+      "level": 40,
+      "pow": 241,
+      "tier": 1
+    },
+    {
+      "name": "GUI_w22_4floxv",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1,
+      "level": 40,
+      "pow": 254,
+      "tier": 1
     },
     {
       "name": "KIK_w15_lrifka",
-      "coins": 2364,
-      "sent": 1,
-      "recv": 2
-    },
-    {
-      "name": "SM_w15_lb5nk7",
-      "coins": 1728,
-      "sent": 0,
-      "recv": 3
-    },
-    {
-      "name": "FUR_w4_op4wy6",
-      "coins": 920,
-      "sent": 1,
-      "recv": 1
-    },
-    {
-      "name": "GUI_w17_e7rpwu",
-      "coins": 676,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "FUR_w20_0xdgfc",
-      "coins": 520,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "FUR_w5_soc4fc",
-      "coins": 520,
-      "sent": 1,
-      "recv": 1
-    },
-    {
-      "name": "antonia_7",
-      "coins": 400,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "GUI_w2_ucadr9",
-      "coins": 210,
-      "sent": 3,
-      "recv": 2
-    },
-    {
-      "name": "FUR_w16_mjkord",
       "coins": 120,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "FUR_w23_xzpjhj",
-      "coins": 120,
-      "sent": 0,
-      "recv": 2
-    },
-    {
-      "name": "FUR_w28_ybtkkr",
-      "coins": 120,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "FUR_w8_5zass5",
-      "coins": 120,
-      "sent": 2,
-      "recv": 0
-    },
-    {
-      "name": "GUI_w12_xw9as7",
-      "coins": 16,
       "sent": 1,
-      "recv": 3
+      "recv": 1,
+      "level": 38,
+      "pow": 241,
+      "tier": 1
+    },
+    {
+      "name": "SM_w6_kxyrke",
+      "coins": 120,
+      "sent": 1,
+      "recv": 1,
+      "level": 38,
+      "pow": 218,
+      "tier": 1
     }
   ],
   "moms": [
     {
-      "name": "SM_w7_zv8znt",
-      "coins": 1634,
-      "level": 55,
+      "name": "KIK_w2_vuvk3i",
+      "coins": 3984,
+      "level": 56,
       "isTop": true,
       "goal": 8000,
-      "want": 6366,
+      "floor": 1000,
+      "priority": 1,
       "sent": 0,
-      "recv": 0
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
     },
     {
-      "name": "KIK_w1_kybrlo",
-      "coins": 1600,
-      "level": 53,
-      "isTop": true,
-      "goal": 8000,
-      "want": 6400,
-      "sent": 0,
-      "recv": 0
-    },
-    {
-      "name": "SM_w21_33hddh",
-      "coins": 2216,
-      "level": 49,
+      "name": "MOM_w5_wgla35",
+      "coins": 549,
+      "level": 38,
       "isTop": false,
       "goal": 3206,
-      "want": 990,
+      "floor": 1000,
+      "priority": 3,
       "sent": 0,
-      "recv": 0
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
     },
     {
       "name": "KIK_w2_y6ymx2",
-      "coins": 1735,
+      "coins": 620,
+      "level": 53,
+      "isTop": false,
+      "goal": 3206,
+      "floor": 1000,
+      "priority": 3,
+      "sent": 0,
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
+    },
+    {
+      "name": "KIK_w19_dfplg2",
+      "coins": 762,
+      "level": 48,
+      "isTop": false,
+      "goal": 3206,
+      "floor": 1000,
+      "priority": 3,
+      "sent": 0,
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
+    },
+    {
+      "name": "GUI_w11_65f0wx",
+      "coins": 995,
       "level": 49,
       "isTop": false,
       "goal": 3206,
-      "want": 1471,
+      "floor": 1000,
+      "priority": 3,
       "sent": 0,
-      "recv": 0
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
     },
     {
-      "name": "SM_w8_6b9dyy",
-      "coins": 1735,
-      "level": 49,
+      "name": "KIK_w11_2bi6by",
+      "coins": 3036,
+      "level": 52,
       "isTop": false,
       "goal": 3206,
-      "want": 1471,
+      "floor": 1000,
+      "priority": 3,
       "sent": 0,
-      "recv": 0
-    },
-    {
-      "name": "SM_w8_dbis6w",
-      "coins": 1632,
-      "level": 49,
-      "isTop": false,
-      "goal": 3206,
-      "want": 1574,
-      "sent": 0,
-      "recv": 0
-    },
-    {
-      "name": "SM_w8_nx74ps",
-      "coins": 703,
-      "level": 49,
-      "isTop": false,
-      "goal": 3206,
-      "want": 2503,
-      "sent": 0,
-      "recv": 0
-    },
-    {
-      "name": "KIK_w22_hhkwoe",
-      "coins": 456,
-      "level": 44,
-      "isTop": false,
-      "goal": 3206,
-      "want": 2750,
-      "sent": 0,
-      "recv": 0
+      "recv": 0,
+      "ownedCore": 0,
+      "chosen4": false
     }
   ]
 }
