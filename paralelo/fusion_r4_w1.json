@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "ch": {
+      "name": "FUR_w10_ssyb2i",
+      "coins": 1040,
+      "sent": 2,
+      "recv": 1
+    },
+    "tg": {
+      "name": "FUR_w12_98xgaa",
+      "coins": 1040,
+      "sent": 1,
+      "recv": 2
+    },
+    "stake": 1040
+  },
+  {
+    "id": 18,
+    "ch": {
+      "name": "FUR_w30_ct5v4a",
+      "coins": 240,
+      "sent": 2,
+      "recv": 1
+    },
+    "tg": {
+      "name": "FUR_w7_qh4cl3",
+      "coins": 240,
+      "sent": 1,
+      "recv": 2
+    },
+    "stake": 240
+  }
+]

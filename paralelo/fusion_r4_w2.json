@@ -1,0 +1,18 @@
+[
+  {
+    "id": 0,
+    "ch": {
+      "name": "FUR_w1_b01hpj",
+      "coins": 1040,
+      "sent": 1,
+      "recv": 2
+    },
+    "tg": {
+      "name": "FUR_w10_a8pvdt",
+      "coins": 1040,
+      "sent": 1,
+      "recv": 2
+    },
+    "stake": 1040
+  }
+]
