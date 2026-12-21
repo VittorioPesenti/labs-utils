@@ -15,12 +15,10 @@ name: Diario MOM - combates, torneo y recompensa
 #
 # Para lanzarlo a mano sin la hora exacta: Actions -> Run workflow.
 
-# REACTIVADO (20-dic): MOM/GODS vuelve al flujo diario: 10 batallas + torneo + reclamo
-# y luego compra de 3 extras (300c) + jugarlos, manteniendo piso de 700c por bruto.
+# PAUSADO (22:04 Chile 20-dic): MOM/GODS NO juega hasta que el traspaso y la compra
+# de habilidades esten completos. Cuando termine el flujo de recursos, se lanza a mano
+# (workflow_dispatch) para que jueguen YA con las 3 habilidades compradas y luego compren/jueguen sus 3 extras.
 on:
-  schedule:
-    - cron: '10 1 * * *'   # 22:10 Chile en horario de verano (UTC-3)
-    - cron: '10 2 * * *'   # 22:10 Chile en horario de invierno (UTC-4)
   workflow_dispatch:
 
 permissions:

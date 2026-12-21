@@ -77,10 +77,9 @@ let elapsed = 0;
   const windowStartMs = Date.now() - elapsed * 1000 - 30000;
   log('Ventana desde 22:00 Chile | ahora ' + String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0') + ':' + String(second).padStart(2, '0') + ' (' + Math.floor(elapsed / 60) + ' min)');
 
-  // 1) Batallas: MOM 22:10 y LEGION 22:30 (MOM reactivado; incluye sus 3 extras en el mismo workflow)
+  // 1) Batallas externas: LEGION 22:30. MOM/GODS PAUSADO hasta terminar el traspaso y la compra de habilidades.
   const est = {};
-  est['diario-mom.yml'] = await estadoWf('diario-mom.yml', windowStartMs);
-  await asegurar('diario-mom.yml', 'MOM 22:10', 10 * 60, est['diario-mom.yml']);
+  log('diario-mom.yml (22:10): PAUSADO -> MOM/GODS juega despues del traspaso y de comprar sus habilidades.');
   await sleep(250);
   est['diario-legion.yml'] = await estadoWf('diario-legion.yml', windowStartMs);
   await asegurar('diario-legion.yml', 'LEGION 22:30', 30 * 60, est['diario-legion.yml']);
