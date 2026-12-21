@@ -172,25 +172,27 @@ async function runTransfer() {
   log('TRANSFER W' + WORKER + ': holders ' + holders.length + ' (' + holders.reduce((a, h) => a + h.coins, 0) + 'c) | moms ' + moms.length);
   for (const mom of moms) {
     const floor = Number(mom.floor != null ? mom.floor : 1000);
-    const excluded = new Set(); let guard = 0;
+    let guard = 0, upset = false;
     while (mom.coins < mom.goal) {
       guard++;
       if (guard > 18) { log('SHORTFALL guard ' + mom.name + ' ' + mom.coins + '/' + mom.goal); break; }
       const rem = mom.goal - mom.coins;
       const momSlots = { sent: Math.max(0, 3 - mom.sent), recv: Math.max(0, 3 - mom.recv) };
-      // Stake para crecer hasta la meta: hasta 85% del saldo (nunca all-in) y sin pasarse del faltante.
-      // Si está a menos de 10c de la meta, se permite un overshoot mínimo.
-      const maxRisk = Math.max(10, Math.floor(mom.coins * 0.85));
-      if (maxRisk < 10) { log('SIN RIESGO ' + mom.name + ' coins=' + mom.coins); break; }
+      if (momSlots.sent < 1 && momSlots.recv < 1) break;
       let best = null;
       for (const h of holders) {
-        if (h.coins < 10 || excluded.has(h.name)) continue;
+        if (h.coins < 10) continue;
         if (mom.coins < 10) break;
         const hSlots = { sent: Math.max(0, 3 - h.sent), recv: Math.max(0, 3 - h.recv) };
+        const hLevel = Number(h.level || 38);
+        const weak = hLevel <= 22;
+        // Solo se arriesga fuerte contra holders debiles; contra el resto, apuesta minima.
+        const riskCap = weak ? Math.floor(mom.coins * 0.60) : Math.min(100, Math.floor(mom.coins * 0.10));
+        const maxRisk = Math.max(0, Math.min(riskCap, Math.floor(mom.coins * 0.60)));
         const maxStake = Math.min(h.coins, mom.coins, 10000, Math.max(rem, 10), maxRisk);
         if (maxStake < 10) continue;
-        // Preferir oponentes débiles (nivel<=18, luego <=35) y dentro de eso el mayor stake.
-        const tier = (h.level || 38) <= 18 ? 3 : ((h.level || 38) <= 35 ? 2 : 1);
+        if (!weak && maxStake > 100) continue;
+        const tier = weak ? 3 : (hLevel <= 35 ? 2 : 1);
         const score = tier * 1000000 + maxStake * 100 + (400 - (h.pow || 250)) * 0.5;
         if (hSlots.sent >= 1 && momSlots.recv >= 1) { if (!best || score > best.score) best = { h, dir: 'holder->mom', stake: maxStake, score }; }
         if (momSlots.sent >= 1 && hSlots.recv >= 1) { const score2 = score - 0.5; if (!best || score2 > best.score) best = { h, dir: 'mom->holder', stake: maxStake, score: score2 }; }
@@ -201,14 +203,18 @@ async function runTransfer() {
       const tg = dir === 'holder->mom' ? mom : h;
       try {
         const r = await jugarDuelo(ch, tg, stake);
-        if (r.winner === h.name) { excluded.add(h.name); log('UPSET ' + mom.name + ' vs ' + h.name + ' x' + stake + ' mom=' + mom.coins + ' holder=' + h.coins); }
-        else log(mom.name + (mom.isTop ? ' TOP' : '') + ' ' + mom.coins + '/' + mom.goal + ' +' + stake + ' de ' + h.name + ' (' + dir + ')');
+        if (r.winner === h.name) {
+          upset = true;
+          log('UPSET ' + mom.name + ' vs ' + h.name + ' x' + stake + ' -> paro el bruto (no persigo la perdida) mom=' + mom.coins);
+          break;
+        } else log(mom.name + (mom.isTop ? ' TOP' : '') + ' ' + mom.coins + '/' + mom.goal + ' +' + stake + ' de ' + h.name + ' (' + dir + ')');
       } catch (e) {
         out.errores.push({ mom: mom.name, holder: h.name, stake, error: e.message });
         log('ERROR ' + mom.name + ' vs ' + h.name + ': ' + e.message);
         await sleep(1200);
       }
     }
+    if (upset) log('STOP POR UPSET ' + mom.name + ' ' + mom.coins + '/' + mom.goal);
     if (mom.coins < mom.goal) log('SHORTFALL ' + mom.name + ' ' + mom.coins + '/' + mom.goal);
     out.moms.push({ name: mom.name, isTop: !!mom.isTop, goal: mom.goal, floor, coins: mom.coins, sent: mom.sent, recv: mom.recv, priority: mom.priority });
   }
