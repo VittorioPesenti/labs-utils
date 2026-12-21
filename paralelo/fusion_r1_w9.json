@@ -2,317 +2,669 @@
   {
     "id": 8,
     "ch": {
-      "name": "GUI_w21_z9mb59",
-      "coins": 1766,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w3_7gbzzm",
+      "coins": 249,
+      "sent": 0,
+      "recv": 0
     },
     "tg": {
-      "name": "GUI_w20_chbe4n",
-      "coins": 1756,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w13_tfvj2z",
+      "coins": 245,
+      "sent": 0,
+      "recv": 0
     },
-    "stake": 1756
+    "stake": 245
   },
   {
     "id": 11,
     "ch": {
-      "name": "GUI_w15_js3uzu",
-      "coins": 1697,
-      "sent": 1,
-      "recv": 1
+      "name": "SM_w15_g7hffn",
+      "coins": 216,
+      "sent": 0,
+      "recv": 0
     },
     "tg": {
-      "name": "GUI_w3_gygh8h",
-      "coins": 1692,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w22_yn39g6",
+      "coins": 204,
+      "sent": 0,
+      "recv": 0
     },
-    "stake": 1692
+    "stake": 204
   },
   {
     "id": 24,
     "ch": {
-      "name": "MOM_w1_13rap4",
-      "coins": 1504,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w21_w3csud",
+      "coins": 133,
+      "sent": 0,
+      "recv": 0
     },
     "tg": {
-      "name": "GUI_w6_s9mlsf",
-      "coins": 1490,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w3_8xl73y",
+      "coins": 133,
+      "sent": 0,
+      "recv": 0
     },
-    "stake": 1490
+    "stake": 133
   },
   {
-    "id": 31,
+    "id": 34,
     "ch": {
-      "name": "GUI_w2_16bfqp",
-      "coins": 1424,
-      "sent": 1,
-      "recv": 1
+      "name": "GUI_w13_v7l7nj",
+      "coins": 131,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w15_4e27kv",
+      "coins": 131,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 131
+  },
+  {
+    "id": 44,
+    "ch": {
+      "name": "SM_w23_zbha8s",
+      "coins": 131,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "SM_w3_yie520",
+      "coins": 131,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 131
+  },
+  {
+    "id": 54,
+    "ch": {
+      "name": "FUR_w10_a8pvdt",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w10_lhuheq",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 64,
+    "ch": {
+      "name": "FUR_w12_vny8tz",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w12_xzo9l9",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 74,
+    "ch": {
+      "name": "FUR_w15_b115qa",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w15_cxdisp",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 84,
+    "ch": {
+      "name": "FUR_w17_i5pfwy",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w17_tkrqjh",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 94,
+    "ch": {
+      "name": "FUR_w2_eed1c9",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w2_irg0ff",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 104,
+    "ch": {
+      "name": "FUR_w21_st7idh",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w21_z020ez",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 114,
+    "ch": {
+      "name": "FUR_w24_b821aj",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w24_bwja4s",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 124,
+    "ch": {
+      "name": "FUR_w3_ncqgpm",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w3_za64bh",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 134,
+    "ch": {
+      "name": "FUR_w6_0kx8im",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w6_3q0ayn",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 144,
+    "ch": {
+      "name": "FUR_w8_jgw8d7",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w8_mfk3n9",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 154,
+    "ch": {
+      "name": "GUI_w10_yndr9b",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w11_k4c5oc",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 164,
+    "ch": {
+      "name": "GUI_w14_suvhs5",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w15_1j310v",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 174,
+    "ch": {
+      "name": "GUI_w18_66du84",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w18_68xvgq",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 184,
+    "ch": {
+      "name": "GUI_w20_m7qurf",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w20_uocqpt",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 194,
+    "ch": {
+      "name": "GUI_w24_il96bw",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w25_19xo3v",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 204,
+    "ch": {
+      "name": "GUI_w5_qvvct0",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w6_oceuib",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 214,
+    "ch": {
+      "name": "GUI_w9_2ic14r",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w9_3mjfkm",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 224,
+    "ch": {
+      "name": "KIK_w4_hml14j",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "KIK_w5_794aa8",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 234,
+    "ch": {
+      "name": "SM_w19_ayezta",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "SM_w20_8t30px",
+      "coins": 130,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 130
+  },
+  {
+    "id": 244,
+    "ch": {
+      "name": "FUR_w24_88frvf",
+      "coins": 110,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w3_3pi4ck",
+      "coins": 100,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 100
+  },
+  {
+    "id": 250,
+    "ch": {
+      "name": "alex_22",
+      "coins": 100,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "melina",
+      "coins": 100,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 100
+  },
+  {
+    "id": 260,
+    "ch": {
+      "name": "zetaz",
+      "coins": 100,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "nacho_22",
+      "coins": 100,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 100
+  },
+  {
+    "id": 272,
+    "ch": {
+      "name": "GUI_w25_khn0qs",
+      "coins": 34,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "KIK_w25_5x2a1v",
+      "coins": 34,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 34
+  },
+  {
+    "id": 282,
+    "ch": {
+      "name": "GUI_w17_36b0ly",
+      "coins": 31,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w18_ebqvyq",
+      "coins": 31,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 31
+  },
+  {
+    "id": 292,
+    "ch": {
+      "name": "BrisaSur",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "CalaveraX",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 301,
+    "ch": {
+      "name": "FUR_w17_wlu1uk",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w17_wvyqhr",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 311,
+    "ch": {
+      "name": "FUR_w26_dnxxwk",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w26_fn0r9n",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 321,
+    "ch": {
+      "name": "FUR_w28_55quyo",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w28_5e2bxk",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 331,
+    "ch": {
+      "name": "FUR_w30_cpx1id",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "FUR_w30_ct5v4a",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 341,
+    "ch": {
+      "name": "GUI_w1_qty6j3",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w1_x91s8q",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 351,
+    "ch": {
+      "name": "GUI_w12_vh5he1",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w12_xw9as7",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 361,
+    "ch": {
+      "name": "GUI_w15_qffzc0",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w15_xk71kf",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 371,
+    "ch": {
+      "name": "GUI_w19_vbgzqe",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
     },
     "tg": {
       "name": "GUI_w2_8aeufe",
-      "coins": 1416,
+      "coins": 30,
       "sent": 0,
-      "recv": 2
+      "recv": 0
     },
-    "stake": 1416
+    "stake": 30
   },
   {
-    "id": 42,
+    "id": 381,
     "ch": {
-      "name": "GUI_w8_8xd7xg",
-      "coins": 632,
+      "name": "GUI_w22_b49rfa",
+      "coins": 30,
       "sent": 0,
-      "recv": 1
+      "recv": 0
     },
     "tg": {
+      "name": "GUI_w22_kgs5ti",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 391,
+    "ch": {
+      "name": "GUI_w4_020tor",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w4_6x3wnr",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 401,
+    "ch": {
+      "name": "GUI_w8_mllrgm",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "tg": {
+      "name": "GUI_w8_pattvk",
+      "coins": 30,
+      "sent": 0,
+      "recv": 0
+    },
+    "stake": 30
+  },
+  {
+    "id": 411,
+    "ch": {
       "name": "MOM_w1_pxjj3q",
-      "coins": 629,
-      "sent": 1,
-      "recv": 0
-    },
-    "stake": 629
-  },
-  {
-    "id": 53,
-    "ch": {
-      "name": "KIK_w25_5x2a1v",
-      "coins": 595,
-      "sent": 1,
-      "recv": 0
-    },
-    "tg": {
-      "name": "KIK_w15_lrifka",
-      "coins": 591,
-      "sent": 1,
-      "recv": 0
-    },
-    "stake": 591
-  },
-  {
-    "id": 65,
-    "ch": {
-      "name": "GUI_w5_itlxvg",
-      "coins": 533,
-      "sent": 1,
-      "recv": 0
-    },
-    "tg": {
-      "name": "GUI_w3_qhbyx1",
-      "coins": 530,
-      "sent": 0,
-      "recv": 1
-    },
-    "stake": 530
-  },
-  {
-    "id": 71,
-    "ch": {
-      "name": "GUI_w2_wu2824",
-      "coins": 508,
-      "sent": 1,
-      "recv": 0
-    },
-    "tg": {
-      "name": "SM_w17_d19a02",
-      "coins": 496,
-      "sent": 0,
-      "recv": 1
-    },
-    "stake": 496
-  },
-  {
-    "id": 85,
-    "ch": {
-      "name": "FUR_w2_pgqp2h",
-      "coins": 230,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w2_z5j1uh",
-      "coins": 230,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 230
-  },
-  {
-    "id": 95,
-    "ch": {
-      "name": "GUI_w5_pfl0eh",
-      "coins": 213,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "GUI_w8_cwe2br",
-      "coins": 212,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 212
-  },
-  {
-    "id": 103,
-    "ch": {
-      "name": "KIK_w21_9jyh6x",
-      "coins": 183,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "SM_w18_omuxn5",
-      "coins": 182,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 182
-  },
-  {
-    "id": 113,
-    "ch": {
-      "name": "FUR_w11_t2kbyp",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w12_kold4d",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 130
-  },
-  {
-    "id": 123,
-    "ch": {
-      "name": "FUR_w16_qwrf11",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w17_eg8z4t",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 130
-  },
-  {
-    "id": 133,
-    "ch": {
-      "name": "FUR_w20_m4s5pk",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w20_toalkd",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 130
-  },
-  {
-    "id": 143,
-    "ch": {
-      "name": "FUR_w25_oalk5p",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w25_rx4jol",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 130
-  },
-  {
-    "id": 153,
-    "ch": {
-      "name": "FUR_w7_428eds",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w7_7wbfxs",
-      "coins": 130,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 130
-  },
-  {
-    "id": 163,
-    "ch": {
-      "name": "BrisaSur",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "CuervoNocturno7",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 100
-  },
-  {
-    "id": 171,
-    "ch": {
-      "name": "vicentee",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "isi_7",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 100
-  },
-  {
-    "id": 181,
-    "ch": {
-      "name": "piti",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "bastian_07",
-      "coins": 100,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 100
-  },
-  {
-    "id": 191,
-    "ch": {
-      "name": "FUR_w10_ssyb2i",
       "coins": 30,
       "sent": 0,
       "recv": 0
     },
     "tg": {
-      "name": "FUR_w11_6a94to",
+      "name": "MOM_w4_9zn63p",
       "coins": 30,
       "sent": 0,
       "recv": 0
@@ -320,115 +672,19 @@
     "stake": 30
   },
   {
-    "id": 201,
+    "id": 421,
     "ch": {
-      "name": "FUR_w15_cxdisp",
+      "name": "SombraX7",
       "coins": 30,
       "sent": 0,
       "recv": 0
     },
     "tg": {
-      "name": "FUR_w16_0h6cf2",
+      "name": "TormentaZz",
       "coins": 30,
       "sent": 0,
       "recv": 0
     },
     "stake": 30
-  },
-  {
-    "id": 211,
-    "ch": {
-      "name": "FUR_w20_1g3m9t",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w20_dop7sq",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 30
-  },
-  {
-    "id": 221,
-    "ch": {
-      "name": "FUR_w25_jmk04l",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w25_n5tqjg",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 30
-  },
-  {
-    "id": 231,
-    "ch": {
-      "name": "FUR_w27_oxcrg1",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w27_rj89ia",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 30
-  },
-  {
-    "id": 241,
-    "ch": {
-      "name": "FUR_w29_jtsbo9",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w29_ofl1kc",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 30
-  },
-  {
-    "id": 251,
-    "ch": {
-      "name": "FUR_w5_0xl9m1",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "tg": {
-      "name": "FUR_w5_26tsze",
-      "coins": 30,
-      "sent": 0,
-      "recv": 0
-    },
-    "stake": 30
-  },
-  {
-    "id": 261,
-    "ch": {
-      "name": "KIK_w21_81kwcf",
-      "coins": 26,
-      "sent": 2,
-      "recv": 1
-    },
-    "tg": {
-      "name": "GUI_w1_qty6j3",
-      "coins": 20,
-      "sent": 2,
-      "recv": 1
-    },
-    "stake": 20
   }
 ]
