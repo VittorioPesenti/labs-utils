@@ -15,6 +15,17 @@ const OUT = path.join(DIR, 'comprar_jugar_mom_todo.json');
 const PASS = process.env.ESTADO_PASS || '';
 const MIN_COINS = Number(process.env.MOM_MIN_COINS || 700); // piso que se conserva despues de comprar extras
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function cargarListaNegra() {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(DIR, 'evitar_batallas.json'), 'utf8'));
+    return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
+  } catch (e) { return new Set(); }
+}
+const LISTA_NEGRA = cargarListaNegra();
+function pickArenaRow(rows) {
+  const list = (rows || []).filter(Boolean);
+  return list.find(r => !LISTA_NEGRA.has(String(r.name || '').toLowerCase())) || list[0] || null;
+}
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {
   const raw = fs.readFileSync(TOKENS, 'utf8').replace(/\s+/g, '');
@@ -55,8 +66,8 @@ async function fightAll(name, token) {
   let done = 0;
   while (done < startFights) {
     let row = null;
-    try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.json.rows || [])[0]; } catch (e) {}
-    if (!row) { await sleep(1200); try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.json.rows || [])[0]; } catch (e) {} }
+    try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.json.rows); } catch (e) {}
+    if (!row) { await sleep(1200); try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.json.rows); } catch (e) {} }
     if (!row) row = await getFallbackOpp();
     if (!row) break;
     let start;

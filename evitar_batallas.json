@@ -1,0 +1,254 @@
+{
+  "generado": "2026-12-23T02:22:25.552Z",
+  "nota": "Rivales que vencieron a algun MOM/GODS el 22-dic-2026 (game day 01:00Z 23-dic). No retar ni usar como donantes.",
+  "nombres": [
+    "RedLine",
+    "Space2",
+    "Bosa16",
+    "Ro8",
+    "franci243",
+    "LILL",
+    "Magmar",
+    "JMH11",
+    "KyloRen",
+    "Gallus",
+    "jjg_andiokp",
+    "ExoPlayer",
+    "monshinesai",
+    "aitoicci",
+    "Ban",
+    "killo5",
+    "belorodra",
+    "Korvok75",
+    "Rrr5",
+    "richardnator",
+    "Sirenkirius5",
+    "arizentomi",
+    "jasonduball",
+    "xfdgedt53",
+    "Sesshomaru",
+    "Vic",
+    "j94",
+    "KHAL184",
+    "MeloNNN",
+    "F0B0S",
+    "ttt45",
+    "fenrexkaari",
+    "EKILIBRIUM",
+    "GUI_w15_xk71kf",
+    "PLEVEYO",
+    "sas3",
+    "Gabo009",
+    "GUI_w15_7uq9ea",
+    "GUI_w12_qra5fj",
+    "GUI_w14_izozs2",
+    "GUI_w16_3wp2wy"
+  ],
+  "detalle": [
+    {
+      "name": "RedLine",
+      "tipo": "pve",
+      "level": 77
+    },
+    {
+      "name": "Space2",
+      "tipo": "pve",
+      "level": 76
+    },
+    {
+      "name": "Bosa16",
+      "tipo": "pve",
+      "level": 75
+    },
+    {
+      "name": "Ro8",
+      "tipo": "pve",
+      "level": 74
+    },
+    {
+      "name": "franci243",
+      "tipo": "pve",
+      "level": 73
+    },
+    {
+      "name": "LILL",
+      "tipo": "pve",
+      "level": 73
+    },
+    {
+      "name": "Magmar",
+      "tipo": "pve",
+      "level": 73
+    },
+    {
+      "name": "JMH11",
+      "tipo": "pve",
+      "level": 71
+    },
+    {
+      "name": "KyloRen",
+      "tipo": "pve",
+      "level": 68
+    },
+    {
+      "name": "Gallus",
+      "tipo": "pve",
+      "level": 67
+    },
+    {
+      "name": "jjg_andiokp",
+      "tipo": "pve",
+      "level": 67
+    },
+    {
+      "name": "ExoPlayer",
+      "tipo": "pve",
+      "level": 66
+    },
+    {
+      "name": "monshinesai",
+      "tipo": "pve",
+      "level": 66
+    },
+    {
+      "name": "aitoicci",
+      "tipo": "pve",
+      "level": 65
+    },
+    {
+      "name": "Ban",
+      "tipo": "pve",
+      "level": 65
+    },
+    {
+      "name": "killo5",
+      "tipo": "pve",
+      "level": 65
+    },
+    {
+      "name": "belorodra",
+      "tipo": "pve",
+      "level": 64
+    },
+    {
+      "name": "Korvok75",
+      "tipo": "pve",
+      "level": 64
+    },
+    {
+      "name": "Rrr5",
+      "tipo": "pve",
+      "level": 64
+    },
+    {
+      "name": "richardnator",
+      "tipo": "pve",
+      "level": 63
+    },
+    {
+      "name": "Sirenkirius5",
+      "tipo": "pve",
+      "level": 63
+    },
+    {
+      "name": "arizentomi",
+      "tipo": "pve",
+      "level": 62
+    },
+    {
+      "name": "jasonduball",
+      "tipo": "pve",
+      "level": 61
+    },
+    {
+      "name": "xfdgedt53",
+      "tipo": "pve",
+      "level": 61
+    },
+    {
+      "name": "Sesshomaru",
+      "tipo": "pve",
+      "level": 60
+    },
+    {
+      "name": "Vic",
+      "tipo": "pve",
+      "level": 60
+    },
+    {
+      "name": "j94",
+      "tipo": "pve",
+      "level": 58
+    },
+    {
+      "name": "KHAL184",
+      "tipo": "pve",
+      "level": 58
+    },
+    {
+      "name": "MeloNNN",
+      "tipo": "pve",
+      "level": 58
+    },
+    {
+      "name": "F0B0S",
+      "tipo": "pve",
+      "level": 57
+    },
+    {
+      "name": "ttt45",
+      "tipo": "pve",
+      "level": 53
+    },
+    {
+      "name": "fenrexkaari",
+      "tipo": "pve",
+      "level": 52
+    },
+    {
+      "name": "EKILIBRIUM",
+      "tipo": "pve",
+      "level": 46
+    },
+    {
+      "name": "GUI_w15_xk71kf",
+      "tipo": "pve",
+      "level": 46
+    },
+    {
+      "name": "PLEVEYO",
+      "tipo": "pve",
+      "level": 46
+    },
+    {
+      "name": "sas3",
+      "tipo": "pve",
+      "level": 46
+    },
+    {
+      "name": "Gabo009",
+      "tipo": "pve",
+      "level": 45
+    },
+    {
+      "name": "GUI_w15_7uq9ea",
+      "tipo": "pve",
+      "level": 45
+    },
+    {
+      "name": "GUI_w12_qra5fj",
+      "tipo": "pvp",
+      "level": null
+    },
+    {
+      "name": "GUI_w14_izozs2",
+      "tipo": "pvp",
+      "level": null
+    },
+    {
+      "name": "GUI_w16_3wp2wy",
+      "tipo": "pvp",
+      "level": null
+    }
+  ]
+}

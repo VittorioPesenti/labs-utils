@@ -25,6 +25,18 @@ function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? 
 const GROUP = Number(argValue('--group') || 0);
 const GROUPS = Number(argValue('--groups') || 0);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+// Lista negra de rivales que ya nos ganaron: no volver a retarlos en arena.
+function cargarListaNegra() {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'evitar_batallas.json'), 'utf8'));
+    return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
+  } catch (e) { return new Set(); }
+}
+const LISTA_NEGRA = cargarListaNegra();
+function pickArenaRow(rows) {
+  const list = (rows || []).filter(Boolean);
+  return list.find(r => !LISTA_NEGRA.has(String(r.name || '').toLowerCase())) || list[0] || null;
+}
 
 function decryptTokens() {
   const raw = fs.readFileSync(FILE, 'utf8').replace(/\s+/g, '');
@@ -103,11 +115,11 @@ async function fightAll(name, token) {
   while (done < startFights) {
     let arena;
     let row = null;
-    try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.rows || [])[0]; }
+    try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); }
     catch (e) { console.log('  ' + name + ': arena error: ' + e.message); break; }
     if (!row) {
       await sleep(2500);
-      try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = (arena.rows || [])[0]; } catch (e) {}
+      try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); } catch (e) {}
     }
     if (!row) {
       row = await getFallbackOpp();
