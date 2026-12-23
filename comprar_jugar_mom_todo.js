@@ -24,7 +24,7 @@ function cargarListaNegra() {
 const LISTA_NEGRA = cargarListaNegra();
 function pickArenaRow(rows) {
   const list = (rows || []).filter(Boolean);
-  return list.find(r => !LISTA_NEGRA.has(String(r.name || '').toLowerCase())) || list[0] || null;
+  return list.find(r => !LISTA_NEGRA.has(String(r.name || '').toLowerCase())) || null;
 }
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {
