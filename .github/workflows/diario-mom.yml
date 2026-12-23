@@ -1,13 +1,13 @@
-﻿name: Diario MOM - combates, torneo y recompensa
+name: Diario MOM - combates, torneo y recompensa
 
-# Todos los dÃ­as a las 22:10 de Chile, justo despuÃ©s del reinicio de combates
+# Todos los días a las 22:10 de Chile, justo después del reinicio de combates
 # (22:00):
 #   1) juega los 10 combates de cada miembro del clan MOM
-#   2) inscribe a cada miembro en el torneo del dÃ­a
+#   2) inscribe a cada miembro en el torneo del día
 #   3) reclama la recompensa diaria (desde nivel 10)
 #
-# El servidor limita a 3 recompensas por IP y dÃ­a. Por eso el clan se reparte
-# en 17 grupos de como mÃ¡ximo 3 miembros, y cada grupo corre en un runner
+# El servidor limita a 3 recompensas por IP y día. Por eso el clan se reparte
+# en 17 grupos de como máximo 3 miembros, y cada grupo corre en un runner
 # distinto (IP distinta). 17 grupos cubren hasta 51 miembros con token.
 #
 # Chile usa UTC-3 en verano y UTC-4 en invierno. Programamos las dos horas
