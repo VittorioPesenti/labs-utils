@@ -39,13 +39,32 @@ function cargarPropios() {
     return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
   } catch (e) { return new Set(); }
 }
+const MAX_REROLLS = Number(process.env.MAX_ARENA_REROLLS || 8);
 const PROPIOS = cargarPropios();
+function esRivalValido(r) {
+  const n = String(r && r.name || '').toLowerCase();
+  return !!n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
+}
 function pickArenaRow(rows) {
-  const list = (rows || []).filter(Boolean);
-  return list.find(r => {
-    const n = String(r.name || '').toLowerCase();
-    return n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
-  }) || null;
+  return (rows || []).find(esRivalValido) || null;
+}
+// La arena ofrece 6 rivales reales; "Buscar" permite volver a sortearlos con ?n=N
+// (el cliente lo usa igual). Buscamos un rival externo y fuera de la lista negra;
+// si en todos los sorteos solo hay brutos nuestros, no se pelea.
+async function buscarRival(name, token) {
+  for (let n = 0; n <= MAX_REROLLS; n++) {
+    let arena;
+    try {
+      arena = await req('GET', 'arena/' + encodeURIComponent(name) + (n ? '?n=' + n : ''), null, token);
+    } catch (e) {
+      if (n === 0) console.log('  ' + name + ': arena error: ' + e.message);
+      continue;
+    }
+    const row = pickArenaRow(arena.rows);
+    if (row) return row;
+    if (n < MAX_REROLLS) await sleep(180 + n * 80);
+  }
+  return null;
 }
 
 function decryptTokens() {
@@ -85,16 +104,6 @@ async function req(method, p, body, token) {
 }
 
 const brute = async (name, token) => (await req('GET', 'brute/' + encodeURIComponent(name), null, token)).brute;
-let fallbackOpp = null;
-async function getFallbackOpp() {
-  if (fallbackOpp) return fallbackOpp;
-  try {
-    const m = await brute('MOM');
-    if (m) fallbackOpp = { name: m.name, level: m.level, look: m.look, real: true };
-  } catch (e) {}
-  return fallbackOpp;
-}
-
 async function clanMembers() {
   const names = [];
   const vistos = new Set();
@@ -123,16 +132,7 @@ async function fightAll(name, token) {
   if (startFights <= 0) return 0;
   let done = 0;
   while (done < startFights) {
-    let arena;
-    let row = null;
-    try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); }
-    catch (e) { console.log('  ' + name + ': arena error: ' + e.message); break; }
-    if (!row) {
-      for (let r = 0; r < 3 && !row; r++) {
-        await sleep(1800 + r * 800);
-        try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); } catch (e) {}
-      }
-    }
+    const row = await buscarRival(name, token);
     if (!row) { console.log('  ' + name + ': sin rival externo en arena; salto combate.'); break; }
     let start;
     try {
@@ -176,6 +176,7 @@ async function claimReward(name, token) {
 (async () => {
   if (!PASS) throw new Error('Falta ESTADO_PASS');
   const tokens = decryptTokens();
+  for (const t of tokens) PROPIOS.add(String(t.name).toLowerCase());
   const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
   let members = NAMES_FILE ? JSON.parse(fs.readFileSync(NAMES_FILE, 'utf8')) : await clanMembers();
   members.sort((a, b) => a.localeCompare(b)); // orden estable para repartir igual entre runners

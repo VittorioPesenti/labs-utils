@@ -79,6 +79,8 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "34"
           NAMES_FILE: "mom_55.json"
+          # Torneo pausado: empareja brutos propios entre si (perdida de XP).
+          SKIP_TOURNAMENT: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
 
   extras:

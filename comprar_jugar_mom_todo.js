@@ -28,13 +28,27 @@ function cargarPropios() {
     return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
   } catch (e) { return new Set(); }
 }
+const MAX_REROLLS = Number(process.env.MAX_ARENA_REROLLS || 8);
 const PROPIOS = cargarPropios();
+function esRivalValido(r) {
+  const n = String(r && r.name || '').toLowerCase();
+  return !!n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
+}
 function pickArenaRow(rows) {
-  const list = (rows || []).filter(Boolean);
-  return list.find(r => {
-    const n = String(r.name || '').toLowerCase();
-    return n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
-  }) || null;
+  return (rows || []).find(esRivalValido) || null;
+}
+// La arena ofrece 6 rivales reales; "Buscar" permite volver a sortearlos con ?n=N.
+// Si en todos los sorteos solo hay brutos nuestros o vetados, no se pelea.
+async function buscarRival(name, token) {
+  for (let n = 0; n <= MAX_REROLLS; n++) {
+    let pair;
+    try { pair = await req('GET', 'arena/' + encodeURIComponent(name) + (n ? '?n=' + n : ''), null, token); }
+    catch (e) { continue; }
+    const row = pickArenaRow(pair.json.rows);
+    if (row) return row;
+    if (n < MAX_REROLLS) await sleep(180 + n * 80);
+  }
+  return null;
 }
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {
@@ -63,25 +77,14 @@ async function req(method, p, body, token) {
   throw new Error('sin respuesta');
 }
 const brute = async (name, token) => (await req('GET', 'brute/' + encodeURIComponent(name), null, token)).json.brute;
-let fallbackOpp = null;
-async function getFallbackOpp() {
-  if (fallbackOpp) return fallbackOpp;
-  try { const m = await brute('MOM'); if (m) fallbackOpp = { name: m.name, level: m.level, look: m.look, real: true }; } catch (e) {}
-  return fallbackOpp;
-}
 async function fightAll(name, token) {
   let b = await brute(name, token);
   if (!b) return { name, done: 0, error: 'sin brute' };
   const startFights = Number(b.fightsLeft) || 0;
   let done = 0;
   while (done < startFights) {
-    let row = null;
-    try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.json.rows); } catch (e) {}
-    if (!row) {
-      for (let r = 0; r < 3 && !row; r++) { await sleep(1500 + r * 800); try { const arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.json.rows); } catch (e) {} }
-    }
+    const row = await buscarRival(name, token);
     if (!row) { log(name + ': sin rival externo en arena; salto combate'); break; }
-    if (!row) break;
     let start;
     try { start = await req('POST', 'fight/start', { name, opp: { name: row.name, level: row.level, look: row.look, real: true } }, token); } catch (e) { log(name + ': fight/start error ' + e.message); break; }
     if (!start.json.fightId) { log(name + ': sin fightId ' + JSON.stringify(start.json).slice(0, 100)); break; }
@@ -99,7 +102,9 @@ async function fightAll(name, token) {
   const todos = JSON.parse(fs.readFileSync(TODOS, 'utf8'));
   const legSet = new Set(JSON.parse(fs.readFileSync(LEGION, 'utf8')).map(x => x.toLowerCase()));
   const names = todos.filter(x => !legSet.has(x.toLowerCase()));
-  const map = new Map(decryptTokens().map(t => [String(t.name).toLowerCase(), t.token]));
+  const tokens = decryptTokens();
+  for (const t of tokens) PROPIOS.add(String(t.name).toLowerCase());
+  const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
   const out = { generado: new Date().toISOString(), total: names.length, comprados: [], sinMonedas: [], jugadas: [], fail: [] };
   const save = () => fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
   log('=== COMPRAR COMBATES EXTRA MOM/GODS (' + names.length + ') ===');
