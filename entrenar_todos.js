@@ -33,9 +33,19 @@ function cargarListaNegra() {
   } catch (e) { return new Set(); }
 }
 const LISTA_NEGRA = cargarListaNegra();
+function cargarPropios() {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'nuestros_brutos.json'), 'utf8'));
+    return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
+  } catch (e) { return new Set(); }
+}
+const PROPIOS = cargarPropios();
 function pickArenaRow(rows) {
   const list = (rows || []).filter(Boolean);
-  return list.find(r => !LISTA_NEGRA.has(String(r.name || '').toLowerCase())) || null;
+  return list.find(r => {
+    const n = String(r.name || '').toLowerCase();
+    return n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
+  }) || null;
 }
 
 function decryptTokens() {
@@ -118,14 +128,12 @@ async function fightAll(name, token) {
     try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); }
     catch (e) { console.log('  ' + name + ': arena error: ' + e.message); break; }
     if (!row) {
-      await sleep(2500);
-      try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); } catch (e) {}
+      for (let r = 0; r < 3 && !row; r++) {
+        await sleep(1800 + r * 800);
+        try { arena = await req('GET', 'arena/' + encodeURIComponent(name), null, token); row = pickArenaRow(arena.rows); } catch (e) {}
+      }
     }
-    if (!row) {
-      row = await getFallbackOpp();
-      if (row) console.log('  ' + name + ': arena vacia; peleo contra ' + row.name + '.');
-    }
-    if (!row) { console.log('  ' + name + ': sin rivales.'); break; }
+    if (!row) { console.log('  ' + name + ': sin rival externo en arena; salto combate.'); break; }
     let start;
     try {
       start = await req('POST', 'fight/start', { name, opp: { name: row.name, level: row.level, look: row.look, real: true } }, token);
