@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-23T02:22:25.552Z",
-  "nota": "Rivales que vencieron a algun MOM/GODS el 22-dic-2026 (game day 01:00Z 23-dic). No retar ni usar como donantes.",
+  "generado": "2026-12-25T01:50:55.154Z",
+  "nota": "Rivales externos que vencieron a algun MOM/GODS. Acumulado 22-dic-2026 + 25-dic-2026 (detectados en logs). No retar ni usar como donantes.",
   "nombres": [
     "RedLine",
     "Space2",
@@ -42,7 +42,45 @@
     "GUI_w15_7uq9ea",
     "GUI_w12_qra5fj",
     "GUI_w14_izozs2",
-    "GUI_w16_3wp2wy"
+    "GUI_w16_3wp2wy",
+    "jjoneri",
+    "Cziajpiqeq",
+    "3str3llacarm4s64",
+    "0bito",
+    "ThorMax",
+    "xDarkkeny_314",
+    "Zyrok",
+    "kenwood",
+    "XMEN",
+    "Kyuubi",
+    "JaiiroX",
+    "amuraibid",
+    "Malkav",
+    "hunterbat",
+    "monkakai",
+    "mazterr",
+    "ELTONTO",
+    "RasYuyo",
+    "safirot183",
+    "malcriada",
+    "noses",
+    "drateknoxari",
+    "Leoarg33",
+    "Zooyi",
+    "VAKEANO",
+    "VIULLER00001",
+    "Miwi",
+    "sixseven63",
+    "MatiasSkunk3",
+    "rociosjuan",
+    "shikaoro",
+    "ilusionista",
+    "bromidrator",
+    "Leonidasxd",
+    "Izquierdo62",
+    "brorexrami",
+    "brorexzu",
+    "IZQUIERDOO"
   ],
   "detalle": [
     {
@@ -249,6 +287,310 @@
       "name": "GUI_w16_3wp2wy",
       "tipo": "pvp",
       "level": null
+    },
+    {
+      "name": "jjoneri",
+      "tipo": "pve",
+      "level": 86,
+      "derrotas": 7,
+      "moms": 6,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Cziajpiqeq",
+      "tipo": "pve",
+      "level": 88,
+      "derrotas": 3,
+      "moms": 2,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "3str3llacarm4s64",
+      "tipo": "pve",
+      "level": 91,
+      "derrotas": 2,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "0bito",
+      "tipo": "pve",
+      "level": 86,
+      "derrotas": 2,
+      "moms": 2,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "ThorMax",
+      "tipo": "pve",
+      "level": 86,
+      "derrotas": 2,
+      "moms": 2,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "xDarkkeny_314",
+      "tipo": "pve",
+      "level": 73,
+      "derrotas": 2,
+      "moms": 2,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Zyrok",
+      "tipo": "pve",
+      "level": 70,
+      "derrotas": 2,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "kenwood",
+      "tipo": "pve",
+      "level": 92,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "XMEN",
+      "tipo": "pve",
+      "level": 91,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Kyuubi",
+      "tipo": "pve",
+      "level": 87,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "JaiiroX",
+      "tipo": "pve",
+      "level": 87,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "amuraibid",
+      "tipo": "pve",
+      "level": 86,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Malkav",
+      "tipo": "pve",
+      "level": 85,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "hunterbat",
+      "tipo": "pve",
+      "level": 84,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "monkakai",
+      "tipo": "pve",
+      "level": 84,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "mazterr",
+      "tipo": "pve",
+      "level": 83,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "ELTONTO",
+      "tipo": "pve",
+      "level": 83,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "RasYuyo",
+      "tipo": "pve",
+      "level": 78,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "safirot183",
+      "tipo": "pve",
+      "level": 77,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "malcriada",
+      "tipo": "pve",
+      "level": 77,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "noses",
+      "tipo": "pve",
+      "level": 74,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "drateknoxari",
+      "tipo": "pve",
+      "level": 73,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Leoarg33",
+      "tipo": "pve",
+      "level": 73,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Zooyi",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "VAKEANO",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "VIULLER00001",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Miwi",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "sixseven63",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "MatiasSkunk3",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "rociosjuan",
+      "tipo": "pve",
+      "level": 71,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "shikaoro",
+      "tipo": "pve",
+      "level": 71,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "ilusionista",
+      "tipo": "pve",
+      "level": 69,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "bromidrator",
+      "tipo": "pvp",
+      "level": 68,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Leonidasxd",
+      "tipo": "pve",
+      "level": 68,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "Izquierdo62",
+      "tipo": "pve",
+      "level": 67,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "brorexrami",
+      "tipo": "pvp",
+      "level": 56,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "brorexzu",
+      "tipo": "pvp",
+      "level": 56,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
+    },
+    {
+      "name": "IZQUIERDOO",
+      "tipo": "pve",
+      "level": 55,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-25"
     }
   ]
 }
