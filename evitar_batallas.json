@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-25T01:50:55.154Z",
-  "nota": "Rivales externos que vencieron a algun MOM/GODS. Acumulado 22-dic-2026 + 25-dic-2026 (detectados en logs). No retar ni usar como donantes.",
+  "generado": "2026-12-26T02:22:51.506Z",
+  "nota": "Rivales externos que vencieron a algun MOM/GODS. Acumulado 22, 25 y 26-dic-2026 (detectados en logs). No retar ni usar como donantes.",
   "nombres": [
     "RedLine",
     "Space2",
@@ -80,7 +80,31 @@
     "Izquierdo62",
     "brorexrami",
     "brorexzu",
-    "IZQUIERDOO"
+    "IZQUIERDOO",
+    "ElGuap0",
+    "T0bi",
+    "Pain",
+    "Chinomaister",
+    "FelipeTnK888",
+    "Puerkingg",
+    "ulti865",
+    "Huari95",
+    "Bosa7",
+    "ESCORPION",
+    "ElFracasado",
+    "momo3",
+    "Diegondra",
+    "shifenorone",
+    "ShacoBuffon",
+    "arc17",
+    "JAKARANDA",
+    "matx2",
+    "garrafones",
+    "Okarimen",
+    "MaestroG",
+    "Xo61",
+    "noxrara",
+    "belrexoro"
   ],
   "detalle": [
     {
@@ -591,6 +615,198 @@
       "derrotas": 1,
       "moms": 1,
       "fecha": "2026-12-25"
+    },
+    {
+      "name": "ElGuap0",
+      "tipo": "pve",
+      "level": 81,
+      "derrotas": 5,
+      "moms": 3,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "T0bi",
+      "tipo": "pve",
+      "level": 85,
+      "derrotas": 2,
+      "moms": 2,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Pain",
+      "tipo": "pve",
+      "level": 84,
+      "derrotas": 2,
+      "moms": 2,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Chinomaister",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 2,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "FelipeTnK888",
+      "tipo": "pve",
+      "level": 93,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Puerkingg",
+      "tipo": "pve",
+      "level": 92,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "ulti865",
+      "tipo": "pve",
+      "level": 91,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Huari95",
+      "tipo": "pve",
+      "level": 91,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Bosa7",
+      "tipo": "pve",
+      "level": 90,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "ESCORPION",
+      "tipo": "pve",
+      "level": 90,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "ElFracasado",
+      "tipo": "pve",
+      "level": 84,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "momo3",
+      "tipo": "pvp",
+      "level": 84,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Diegondra",
+      "tipo": "pve",
+      "level": 83,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "shifenorone",
+      "tipo": "pve",
+      "level": 79,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "ShacoBuffon",
+      "tipo": "pve",
+      "level": 77,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "arc17",
+      "tipo": "pve",
+      "level": 72,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "JAKARANDA",
+      "tipo": "pve",
+      "level": 69,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "matx2",
+      "tipo": "pve",
+      "level": 58,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "garrafones",
+      "tipo": "pve",
+      "level": 58,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Okarimen",
+      "tipo": "pve",
+      "level": 58,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "MaestroG",
+      "tipo": "pve",
+      "level": 57,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "Xo61",
+      "tipo": "pve",
+      "level": 57,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "noxrara",
+      "tipo": "pve",
+      "level": 57,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
+    },
+    {
+      "name": "belrexoro",
+      "tipo": "pve",
+      "level": 57,
+      "derrotas": 1,
+      "moms": 1,
+      "fecha": "2026-12-26"
     }
   ]
 }
