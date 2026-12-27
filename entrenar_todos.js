@@ -34,10 +34,16 @@ function cargarListaNegra() {
 }
 const LISTA_NEGRA = cargarListaNegra();
 function cargarPropios() {
+  const set = new Set();
   try {
     const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'nuestros_brutos.json'), 'utf8'));
-    return new Set((j.nombres || []).map(x => String(x).toLowerCase()));
-  } catch (e) { return new Set(); }
+    for (const x of (j.nombres || [])) set.add(String(x).toLowerCase());
+  } catch (e) {}
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, 'evitar_batallas.json'), 'utf8'));
+    for (const x of (j.propios || [])) set.add(String(x).toLowerCase());
+  } catch (e) {}
+  return set;
 }
 const MAX_REROLLS = Number(process.env.MAX_ARENA_REROLLS || 8);
 const PROPIOS = cargarPropios();
