@@ -40,21 +40,46 @@ function esRivalValido(r) {
   const n = String(r && r.name || '').toLowerCase();
   return !!n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
 }
+let Kit = null;
+try { Kit = require(path.join(DIR, 'kit.js')); } catch (e) { Kit = null; }
+const POWER_CACHE = new Map();
+function poderRival(r) {
+  try {
+    if (!Kit || r.id == null) return 0;
+    const key = r.id + '@' + r.level;
+    if (POWER_CACHE.has(key)) return POWER_CACHE.get(key);
+    const s = Kit.stats(r.id, r.level);
+    const score = s.agi * 3 + s.str * 2 + s.spd + s.hp * 0.1 + s.end * 0.1 +
+      s.skillIds.length * 8 + s.pets.length * 6 + s.perks.length * 2 + s.weaponIds.length * 1.5;
+    POWER_CACHE.set(key, score);
+    return score;
+  } catch (e) { return 0; }
+}
 function pickArenaRow(rows) {
   return (rows || []).find(esRivalValido) || null;
 }
-// La arena ofrece 6 rivales reales; "Buscar" permite volver a sortearlos con ?n=N.
-// Si en todos los sorteos solo hay brutos nuestros o vetados, no se pelea.
+// Recorremos los sorteos de arena y elegimos al rival externo MÁS DÉBIL
+// (menor nivel y, a igual nivel, menor poder estimado con el Kit).
 async function buscarRival(name, token) {
+  let best = null, bestPower = Infinity;
   for (let n = 0; n <= MAX_REROLLS; n++) {
     let pair;
     try { pair = await req('GET', 'arena/' + encodeURIComponent(name) + (n ? '?n=' + n : ''), null, token); }
     catch (e) { continue; }
-    const row = pickArenaRow(pair.json.rows);
-    if (row) return row;
-    if (n < MAX_REROLLS) await sleep(180 + n * 80);
+    for (const row of ((pair.json && pair.json.rows) || [])) {
+      if (!esRivalValido(row)) continue;
+      const lv = Number(row.level) || 0;
+      const bestLv = best ? (Number(best.level) || 0) : Infinity;
+      if (lv < bestLv) {
+        best = row; bestPower = poderRival(row);
+      } else if (lv === bestLv) {
+        const pw = poderRival(row);
+        if (pw < bestPower) { best = row; bestPower = pw; }
+      }
+    }
+    if (n < MAX_REROLLS) await sleep(80 + n * 25);
   }
-  return null;
+  return best;
 }
 function log(s) { console.log(new Date().toISOString().slice(11, 19) + ' ' + s); }
 function decryptTokens() {

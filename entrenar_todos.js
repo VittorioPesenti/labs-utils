@@ -51,13 +51,31 @@ function esRivalValido(r) {
   const n = String(r && r.name || '').toLowerCase();
   return !!n && !LISTA_NEGRA.has(n) && !PROPIOS.has(n);
 }
+let Kit = null;
+try { Kit = require(path.join(__dirname, 'kit.js')); } catch (e) { Kit = null; }
+const POWER_CACHE = new Map();
+// Puntaje heurístico de poder del rival (el kit es determinista por id+nivel).
+// Se usa solo como desempate entre rivales del mismo nivel para elegir al más débil.
+function poderRival(r) {
+  try {
+    if (!Kit || r.id == null) return 0;
+    const key = r.id + '@' + r.level;
+    if (POWER_CACHE.has(key)) return POWER_CACHE.get(key);
+    const s = Kit.stats(r.id, r.level);
+    const score = s.agi * 3 + s.str * 2 + s.spd + s.hp * 0.1 + s.end * 0.1 +
+      s.skillIds.length * 8 + s.pets.length * 6 + s.perks.length * 2 + s.weaponIds.length * 1.5;
+    POWER_CACHE.set(key, score);
+    return score;
+  } catch (e) { return 0; }
+}
 function pickArenaRow(rows) {
   return (rows || []).find(esRivalValido) || null;
 }
-// La arena ofrece 6 rivales reales; "Buscar" permite volver a sortearlos con ?n=N
-// (el cliente lo usa igual). Buscamos un rival externo y fuera de la lista negra;
-// si en todos los sorteos solo hay brutos nuestros, no se pelea.
+// La arena ofrece 6 rivales reales; "Buscar" permite volver a sortearlos con ?n=N.
+// Recorremos todos los sorteos y elegimos al rival externo MÁS DÉBIL: primero el de
+// menor nivel y, entre los del mismo nivel, el de menor poder estimado.
 async function buscarRival(name, token) {
+  let best = null, bestPower = Infinity;
   for (let n = 0; n <= MAX_REROLLS; n++) {
     let arena;
     try {
@@ -66,11 +84,20 @@ async function buscarRival(name, token) {
       if (n === 0) console.log('  ' + name + ': arena error: ' + e.message);
       continue;
     }
-    const row = pickArenaRow(arena.rows);
-    if (row) return row;
-    if (n < MAX_REROLLS) await sleep(180 + n * 80);
+    for (const row of (arena.rows || [])) {
+      if (!esRivalValido(row)) continue;
+      const lv = Number(row.level) || 0;
+      const bestLv = best ? (Number(best.level) || 0) : Infinity;
+      if (lv < bestLv) {
+        best = row; bestPower = poderRival(row);
+      } else if (lv === bestLv) {
+        const pw = poderRival(row);
+        if (pw < bestPower) { best = row; bestPower = pw; }
+      }
+    }
+    if (n < MAX_REROLLS) await sleep(80 + n * 25);
   }
-  return null;
+  return best;
 }
 
 function decryptTokens() {
