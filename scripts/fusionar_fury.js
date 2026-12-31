@@ -110,7 +110,7 @@ function compact(b) {
   };
 }
 function scoreCombo(b) {
-  return (b.agi100 || 0) * 2 + (b.agi200 || 0) + ((b.bothAt !== null && b.bothAt !== undefined) ? 120 : 0)
+  return (b.agi100 || 0) * 6 + (b.agi200 || 0) * 0.4 + ((b.bothAt !== null && b.bothAt !== undefined) ? 150 : 0)
     + (b.intocable ? 30 : 0) + (b.implacable ? 25 : 0) + (b.excellent ? 25 : 0) + (b.good ? 10 : 0)
     + ((b.mascotas || 0) * 8) + (b.oso ? 10 : 0) + (b.pantera ? 6 : 0) + (b.hercules ? 5 : 0);
 }
@@ -124,12 +124,16 @@ fs.writeFileSync(CAND, JSON.stringify(doc, null, 2));
 const byCombo = doc.brutos.slice().sort((a, b) => b.comboScore - a.comboScore);
 const byAgi100 = doc.brutos.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.agi200 - a.agi200) || (b.mascotas - a.mascotas));
 const byAgi200 = doc.brutos.slice().sort((a, b) => (b.agi200 - a.agi200) || (b.agi100 - a.agi100));
+const bothAll = doc.brutos.filter(b => b.bothAt !== null && b.bothAt !== undefined);
+const bothByAgi = bothAll.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.agi200 - a.agi200) || (b.mascotas - a.mascotas));
 const top = {
   actualizado: doc.actualizado, total: doc.total, conteos: doc.conteos,
   top_combo: byCombo.slice(0, 25).map(compact),
   top_agi100: byAgi100.slice(0, 25).map(compact),
   top_agi200: byAgi200.slice(0, 25).map(compact),
-  top_ambos1000: doc.brutos.filter(b => b.bothAt !== null && b.bothAt !== undefined).slice(0, 25).map(compact),
+  top_ambos1000: bothAll.slice(0, 25).map(compact),
+  top_agi100_ambos: bothByAgi.slice(0, 25).map(compact),
+  top_agi100_ambos80: bothByAgi.filter(b => b.agi100 >= 80).slice(0, 25).map(compact),
   top_excelentes: doc.brutos.filter(b => b.excellent).slice(0, 25).map(compact),
   top_good: doc.brutos.filter(b => b.good).slice(0, 25).map(compact),
 };
