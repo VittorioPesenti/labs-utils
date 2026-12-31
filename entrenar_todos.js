@@ -12,7 +12,7 @@ const FILE = process.env.TOKENS_FILE || path.join(__dirname, 'tokens_MOM_actions
 const PASS = process.env.ESTADO_PASS || '';
 const CLAN_IDS = String(process.env.CLAN_IDS || process.env.CLAN_ID || '765,817')
   .split(',').map(x => Number(x.trim())).filter(Boolean);
-const MAX_FIGHTS = Number(process.env.MAX_FIGHTS || 10);
+const MAX_FIGHTS = Number(process.env.MAX_FIGHTS || 1000);
 // Lista fija de miembros (JSON) para repartir los grupos siempre igual entre runners.
 // Si no se define, se leen los clanes desde la API.
 const NAMES_FILE = process.env.NAMES_FILE || '';
@@ -277,6 +277,20 @@ async function claimReward(name, token) {
         res.errores++;
         detalleErrores.push(name + ' recompensa: ' + e.message);
         console.log('  ' + name + ': error en recompensa: ' + e.message);
+      }
+    }
+    // Si la recompensa diaria otorgo combates extra (o quedo alguno pendiente), jugarlos tambien.
+    if (!REWARDS_ONLY && !SKIP_REWARDS) {
+      try {
+        const extra = await fightAll(name, token);
+        if (extra > 0) {
+          res.combates += extra;
+          console.log('  ' + name + ': combates extra de recompensa jugados: ' + extra);
+        }
+      } catch (e) {
+        res.errores++;
+        detalleErrores.push(name + ' combates extra: ' + e.message);
+        console.log('  ' + name + ': error en combates extra: ' + e.message);
       }
     }
     await sleep(900 + Math.random() * 900);
