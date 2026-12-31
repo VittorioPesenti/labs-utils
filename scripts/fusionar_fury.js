@@ -80,6 +80,7 @@ function conteos(brutos) {
     total: brutos.length,
     intocable100: 0, implacable100: 0, ambos100: 0, ambos1000: 0,
     good: 0, excellent: 0, mascotas2: 0, conOso: 0, conPantera: 0, hercules: 0,
+    perfilAgi: 0, perfilAgiAmbos: 0, perfilCerca: 0, perfilCercaAmbos: 0,
   };
   let maxAgi100 = 0, maxAgi200 = 0;
   for (const b of brutos) {
@@ -87,6 +88,9 @@ function conteos(brutos) {
     if (b.implacable) c.implacable100++;
     if (b.ambos) c.ambos100++;
     if (b.bothAt !== null && b.bothAt !== undefined) c.ambos1000++;
+    const tieneAmbos = b.bothAt !== null && b.bothAt !== undefined;
+    if (b.agi100 >= 80 && b.agi200 >= 150) { c.perfilAgi++; if (tieneAmbos) c.perfilAgiAmbos++; }
+    if (b.agi100 >= 78 && b.agi200 >= 148) { c.perfilCerca++; if (tieneAmbos) c.perfilCercaAmbos++; }
     if (b.good) c.good++;
     if (b.excellent) c.excellent++;
     if ((b.mascotas || 0) >= 2) c.mascotas2++;
@@ -126,6 +130,8 @@ const byAgi100 = doc.brutos.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.a
 const byAgi200 = doc.brutos.slice().sort((a, b) => (b.agi200 - a.agi200) || (b.agi100 - a.agi100));
 const bothAll = doc.brutos.filter(b => b.bothAt !== null && b.bothAt !== undefined);
 const bothByAgi = bothAll.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.agi200 - a.agi200) || (b.mascotas - a.mascotas));
+const perfilAgi = doc.brutos.filter(b => b.agi100 >= 80 && b.agi200 >= 150).sort((a, b) => ((b.bothAt != null) - (a.bothAt != null)) || (b.agi100 - a.agi100) || (b.agi200 - a.agi200));
+const perfilCerca = doc.brutos.filter(b => b.agi100 >= 78 && b.agi200 >= 148).sort((a, b) => ((b.bothAt != null) - (a.bothAt != null)) || (b.agi100 - a.agi100) || (b.agi200 - a.agi200));
 const top = {
   actualizado: doc.actualizado, total: doc.total, conteos: doc.conteos,
   top_combo: byCombo.slice(0, 25).map(compact),
@@ -134,6 +140,10 @@ const top = {
   top_ambos1000: bothAll.slice(0, 25).map(compact),
   top_agi100_ambos: bothByAgi.slice(0, 25).map(compact),
   top_agi100_ambos80: bothByAgi.filter(b => b.agi100 >= 80).slice(0, 25).map(compact),
+  top_perfil_agi: perfilAgi.slice(0, 25).map(compact),
+  top_perfil_agi_ambos: perfilAgi.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
+  top_cerca_agi: perfilCerca.slice(0, 25).map(compact),
+  top_cerca_agi_ambos: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
   top_excelentes: doc.brutos.filter(b => b.excellent).slice(0, 25).map(compact),
   top_good: doc.brutos.filter(b => b.good).slice(0, 25).map(compact),
 };
