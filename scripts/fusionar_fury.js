@@ -35,6 +35,23 @@ if (fs.existsSync(CAND)) {
 }
 if (!Array.isArray(doc.brutos)) doc.brutos = [];
 if (!Array.isArray(doc.tandas)) doc.tandas = [];
+let excluidos = new Set();
+try {
+  const exPath = path.join(ROOT, TAG_FILE + '_excluidos.json');
+  if (fs.existsSync(exPath)) { const arr = JSON.parse(fs.readFileSync(exPath, 'utf8')); if (Array.isArray(arr)) excluidos = new Set(arr.map(x => String(x).toLowerCase())); }
+} catch (e) { console.error('aviso leyendo excluidos: ' + e.message); }
+
+// Backfill: enriquecer registros antiguos que no tenian los campos nuevos (Vitalidad/Rayo/Herc/Agi/supers100)
+let backfilled = 0;
+for (const b of doc.brutos) {
+  if (b.vitalidad === undefined || b.golpeRayo === undefined || b.supers100 === undefined || b.perks100Count === undefined || b.herculesNivel === undefined || b.agilidadNivel === undefined || b.inmortalNivel === undefined) {
+    if (b.id == null) continue;
+    const oldTanda = b.tanda;
+    try { const e = enrich(b, b.worker); e.tanda = oldTanda; Object.assign(b, e); backfilled++; } catch (e) { console.error('backfill fallo ' + b.name + ': ' + e.message); }
+  }
+}
+if (backfilled) console.log('backfill aplicado a ' + backfilled + ' registros previos');
+
 const byName = new Map(doc.brutos.map(b => [String(b.name).toLowerCase(), b]));
 const byId = new Map(doc.brutos.map(b => [String(b.id), b]));
 
@@ -158,7 +175,18 @@ function scoreCombo(b) {
     + (b.intocable ? 30 : 0) + (b.implacable ? 25 : 0) + (b.excellent ? 25 : 0) + (b.good ? 10 : 0)
     + ((b.mascotas || 0) * 8) + (b.oso ? 10 : 0) + (b.pantera ? 6 : 0) + (b.hercules ? 5 : 0);
 }
-doc.brutos.forEach(b => { b.comboScore = scoreCombo(b); });
+function scoreDeseo(b) {
+  if (b.inmortal) return -1e9;
+  let s = (b.agi100 || 0) * 4 + (b.agi200 || 0) * 1.0 + (b.agi1000 || 0) * 0.1;
+  if (b.bothAt != null) { s += 160; if (b.bothAt <= 200) s += 60; else if (b.bothAt <= 400) s += 30; else if (b.bothAt > 700) s -= 30; }
+  if (b.herculesNivel != null) s += 25;
+  if (b.agilidadNivel != null) s += 15;
+  if (b.vitalidad) s += 20;
+  if (b.golpeRayo) s -= 50;
+  s += (b.mascotas || 0) * 10 + (b.supers100 || 0) * 8 + (b.perks100Count || 0) * 3;
+  return s;
+}
+doc.brutos.forEach(b => { b.comboScore = scoreCombo(b); b.deseoScore = scoreDeseo(b); });
 doc.brutos.sort((a, b) => b.comboScore - a.comboScore || b.agi100 - a.agi100 || String(a.name).localeCompare(String(b.name)));
 doc.actualizado = new Date().toISOString();
 doc.total = doc.brutos.length;
@@ -192,6 +220,10 @@ const top = {
   top_cerca_agi_ambos_sin_inmortal: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined && !b.inmortal).slice(0, 25).map(compact),
   top_excelentes: doc.brutos.filter(b => b.excellent).slice(0, 25).map(compact),
   top_good: doc.brutos.filter(b => b.good).slice(0, 25).map(compact),
+  excluidos: [...excluidos],
+  top_fresh: doc.brutos.filter(b => !excluidos.has(String(b.name).toLowerCase()) && !b.inmortal)
+    .sort((a, b) => (scoreDeseo(b) - scoreDeseo(a)) || ((b.agi200 || 0) - (a.agi200 || 0)) || ((b.agi100 || 0) - (a.agi100 || 0)))
+    .slice(0, 25).map(b => ({ ...compact(b), deseoScore: Math.round(scoreDeseo(b) * 10) / 10 })),
 };
 fs.writeFileSync(TOP, JSON.stringify(top, null, 2));
 
