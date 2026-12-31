@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+'use strict';
+// Fusiona los resultados planos (sin tokens) de los workers de una tanda FURY_ en
+// fury_candidatos.json (acumulativo, publico y sin secretos) y genera fury_top.json
+// + append a fury_top_historial.json. Los tokens se manejan aparte y van cifrados.
+const fs = require('fs');
+const path = require('path');
+const Kit = require(path.join(__dirname, 'kit.js'));
+const ROOT = path.join(__dirname, '..');
+const ART = path.join(ROOT, '.trabajo', 'artefactos');
+const CAND = path.join(ROOT, 'fury_candidatos.json');
+const TOP = path.join(ROOT, 'fury_top.json');
+const HIST = path.join(ROOT, 'fury_top_historial.json');
+const RUN_ID = process.env.GITHUB_RUN_ID || ('local-' + Date.now());
+
+function walk(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p));
+    else out.push(p);
+  }
+  return out;
+}
+const files = walk(ART).filter(f => /^mom_worker_\d+\.json$/.test(path.basename(f)));
+if (!files.length) { console.error('No hay resultados de workers en ' + ART); process.exit(1); }
+
+let doc = { tag: 'FURY_', actualizado: null, total: 0, tandas: [], brutos: [] };
+if (fs.existsSync(CAND)) {
+  try { doc = JSON.parse(fs.readFileSync(CAND, 'utf8')); } catch (e) { console.error('No pude leer fury_candidatos.json: ' + e.message); process.exit(1); }
+}
+if (!Array.isArray(doc.brutos)) doc.brutos = [];
+if (!Array.isArray(doc.tandas)) doc.tandas = [];
+const byName = new Map(doc.brutos.map(b => [String(b.name).toLowerCase(), b]));
+const byId = new Map(doc.brutos.map(b => [String(b.id), b]));
+
+function enrich(b, worker) {
+  const ser = Kit.series(Number(b.id), 1000);
+  const s200 = ser[200], s1000 = ser[1000];
+  let intL = null, impL = null;
+  for (let L = 1; L <= 1000; L++) {
+    const p = ser[L].perks;
+    if (intL === null && p.includes(13)) intL = L;
+    if (impL === null && p.includes(17)) impL = L;
+    if (intL !== null && impL !== null) break;
+  }
+  const bothAt = (intL !== null && impL !== null) ? Math.max(intL, impL) : null;
+  return {
+    ...b,
+    worker: worker != null ? worker : b.worker,
+    tanda: RUN_ID,
+    // Enriquecimiento determinista con Kit (sin tokens)
+    intocableNivel: intL,
+    implacableNivel: impL,
+    bothAt,
+    ambos1000: bothAt !== null,
+    agi200: s200.agi, hp200: s200.hp, str200: s200.str, spd200: s200.spd, end200: s200.end,
+    agi1000: s1000.agi,
+  };
+}
+
+let added = 0, dups = 0;
+for (const f of files) {
+  let j;
+  try { j = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { console.error('JSON invalido ' + f + ': ' + e.message); continue; }
+  for (const b of (j.brutos || [])) {
+    if (!b || !b.name || !b.id) continue;
+    const key = String(b.name).toLowerCase();
+    if (byName.has(key) || byId.has(String(b.id))) { dups++; continue; }
+    const nb = enrich(b, j.worker);
+    byName.set(key, nb); byId.set(String(nb.id), nb); doc.brutos.push(nb); added++;
+  }
+}
+const yaTanda = doc.tandas.some(t => String(t.runId) === String(RUN_ID));
+if (!yaTanda) doc.tandas.push({ runId: RUN_ID, at: new Date().toISOString(), workers: files.length, creados: added, cupos: files.filter(f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')).cupo; } catch (e) { return false; } }).length });
+
+function conteos(brutos) {
+  const c = {
+    total: brutos.length,
+    intocable100: 0, implacable100: 0, ambos100: 0, ambos1000: 0,
+    good: 0, excellent: 0, mascotas2: 0, conOso: 0, conPantera: 0, hercules: 0,
+  };
+  let maxAgi100 = 0, maxAgi200 = 0;
+  for (const b of brutos) {
+    if (b.intocable) c.intocable100++;
+    if (b.implacable) c.implacable100++;
+    if (b.ambos) c.ambos100++;
+    if (b.bothAt !== null && b.bothAt !== undefined) c.ambos1000++;
+    if (b.good) c.good++;
+    if (b.excellent) c.excellent++;
+    if ((b.mascotas || 0) >= 2) c.mascotas2++;
+    if (b.oso) c.conOso++;
+    if (b.pantera) c.conPantera++;
+    if (b.hercules) c.hercules++;
+    if ((b.agi100 || 0) > maxAgi100) maxAgi100 = b.agi100;
+    if ((b.agi200 || 0) > maxAgi200) maxAgi200 = b.agi200;
+  }
+  c.maxAgi100 = maxAgi100; c.maxAgi200 = maxAgi200;
+  return c;
+}
+function compact(b) {
+  return {
+    name: b.name, id: b.id, agi100: b.agi100, agi200: b.agi200, agi1000: b.agi1000,
+    str100: b.str100, spd100: b.spd100, hp100: b.hp100, mascotas: b.mascotas,
+    intocable: !!b.intocable, implacable: !!b.implacable, ambos: !!b.ambos, bothAt: b.bothAt ?? null,
+    intocableNivel: b.intocableNivel ?? null, implacableNivel: b.implacableNivel ?? null,
+    hercules: !!b.hercules, oso: !!b.oso, pantera: !!b.pantera, perro: !!b.perro,
+    good: !!b.good, excellent: !!b.excellent,
+  };
+}
+function scoreCombo(b) {
+  return (b.agi100 || 0) * 2 + (b.agi200 || 0) + ((b.bothAt !== null && b.bothAt !== undefined) ? 120 : 0)
+    + (b.intocable ? 30 : 0) + (b.implacable ? 25 : 0) + (b.excellent ? 25 : 0) + (b.good ? 10 : 0)
+    + ((b.mascotas || 0) * 8) + (b.oso ? 10 : 0) + (b.pantera ? 6 : 0) + (b.hercules ? 5 : 0);
+}
+doc.brutos.forEach(b => { b.comboScore = scoreCombo(b); });
+doc.brutos.sort((a, b) => b.comboScore - a.comboScore || b.agi100 - a.agi100 || String(a.name).localeCompare(String(b.name)));
+doc.actualizado = new Date().toISOString();
+doc.total = doc.brutos.length;
+doc.conteos = conteos(doc.brutos);
+fs.writeFileSync(CAND, JSON.stringify(doc, null, 2));
+
+const byCombo = doc.brutos.slice().sort((a, b) => b.comboScore - a.comboScore);
+const byAgi100 = doc.brutos.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.agi200 - a.agi200) || (b.mascotas - a.mascotas));
+const byAgi200 = doc.brutos.slice().sort((a, b) => (b.agi200 - a.agi200) || (b.agi100 - a.agi100));
+const top = {
+  actualizado: doc.actualizado, total: doc.total, conteos: doc.conteos,
+  top_combo: byCombo.slice(0, 25).map(compact),
+  top_agi100: byAgi100.slice(0, 25).map(compact),
+  top_agi200: byAgi200.slice(0, 25).map(compact),
+  top_ambos1000: doc.brutos.filter(b => b.bothAt !== null && b.bothAt !== undefined).slice(0, 25).map(compact),
+  top_excelentes: doc.brutos.filter(b => b.excellent).slice(0, 25).map(compact),
+  top_good: doc.brutos.filter(b => b.good).slice(0, 25).map(compact),
+};
+fs.writeFileSync(TOP, JSON.stringify(top, null, 2));
+
+let hist = [];
+if (fs.existsSync(HIST)) { try { hist = JSON.parse(fs.readFileSync(HIST, 'utf8')); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; } }
+hist.push({ at: doc.actualizado, runId: RUN_ID, total: doc.total, conteos: doc.conteos, top_combo: byCombo.slice(0, 10).map(compact) });
+fs.writeFileSync(HIST, JSON.stringify(hist, null, 2));
+
+console.log('FURY fusion: workers=' + files.length + ' nuevos=' + added + ' duplicados=' + dups + ' total=' + doc.total);
+console.log('conteos=' + JSON.stringify(doc.conteos));
+console.log('TOP3 combo=' + byCombo.slice(0, 3).map(b => b.name + '(AGI100 ' + b.agi100 + ', AGI200 ' + b.agi200 + ', pets ' + b.mascotas + ', ambos@' + (b.bothAt ?? '-') + ')').join(' | '));
