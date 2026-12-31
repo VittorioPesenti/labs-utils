@@ -26,7 +26,8 @@ jobs:
           node-version: "20"
 
       - name: Ver IP
-        run: echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+        run: |
+          echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
 
       - name: Crear 1 bruto
         env:
