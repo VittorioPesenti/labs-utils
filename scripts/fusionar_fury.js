@@ -41,7 +41,7 @@ const byId = new Map(doc.brutos.map(b => [String(b.id), b]));
 function enrich(b, worker) {
   const ser = Kit.series(Number(b.id), 1000);
   const s200 = ser[200], s1000 = ser[1000];
-  let intL = null, impL = null, inmortalL = null, golpeRayoL = null, vitalidadL = null;
+  let intL = null, impL = null, inmortalL = null, golpeRayoL = null, vitalidadL = null, hercL = null, agiL = null;
   for (let L = 1; L <= 1000; L++) {
     const p = ser[L].perks;
     if (intL === null && p.includes(13)) intL = L;
@@ -49,8 +49,11 @@ function enrich(b, worker) {
     if (inmortalL === null && p.includes(4)) inmortalL = L;
     if (golpeRayoL === null && p.includes(2)) golpeRayoL = L;
     if (vitalidadL === null && p.includes(3)) vitalidadL = L;
+    if (hercL === null && p.includes(0)) hercL = L;
+    if (agiL === null && p.includes(1)) agiL = L;
   }
   const bothAt = (intL !== null && impL !== null) ? Math.max(intL, impL) : null;
+  const s100 = ser[100];
   return {
     ...b,
     worker: worker != null ? worker : b.worker,
@@ -68,6 +71,12 @@ function enrich(b, worker) {
     sinGolpeRayo: golpeRayoL === null,
     vitalidadNivel: vitalidadL,
     vitalidad: vitalidadL !== null,
+    herculesNivel: hercL,
+    hercules: hercL !== null,
+    agilidadNivel: agiL,
+    agilidad: agiL !== null,
+    supers100: s100.skillIds.length,
+    perks100Count: s100.perks.length,
     agi200: s200.agi, hp200: s200.hp, str200: s200.str, spd200: s200.spd, end200: s200.end,
     agi1000: s1000.agi,
   };
@@ -94,7 +103,8 @@ function conteos(brutos) {
     intocable100: 0, implacable100: 0, ambos100: 0, ambos1000: 0,
     good: 0, excellent: 0, mascotas2: 0, conOso: 0, conPantera: 0, hercules: 0,
     conInmortal: 0, sinInmortal: 0, conVitalidad: 0, sinGolpeRayo: 0,
-    objetivoVitalidadSinRayo: 0,
+    conHercules: 0, conAgilidad: 0,
+    objetivoVitalidadSinRayo: 0, objetivoCompleto: 0,
     perfilAgi: 0, perfilAgiAmbos: 0, perfilAgiAmbosSinInmortal: 0,
     perfilCerca: 0, perfilCercaAmbos: 0, perfilCercaAmbosSinInmortal: 0,
   };
@@ -104,7 +114,10 @@ function conteos(brutos) {
     if (b.inmortal) c.conInmortal++; else c.sinInmortal++;
     if (b.vitalidad) c.conVitalidad++;
     if (!b.golpeRayo) c.sinGolpeRayo++;
+    if (b.herculesNivel != null) c.conHercules++;
+    if (b.agilidadNivel != null) c.conAgilidad++;
     if (b.agi100 >= 80 && b.agi200 >= 150 && b.bothAt != null && !b.inmortal && b.vitalidad && !b.golpeRayo) c.objetivoVitalidadSinRayo++;
+    if (b.agi100 >= 80 && b.agi200 >= 150 && b.bothAt != null && !b.inmortal && b.vitalidad && !b.golpeRayo && b.herculesNivel != null && b.agilidadNivel != null && (b.mascotas || 0) >= 2 && (b.supers100 || 0) >= 4) c.objetivoCompleto++;
     if (b.intocable) c.intocable100++;
     if (b.implacable) c.implacable100++;
     if (b.ambos) c.ambos100++;
@@ -133,7 +146,10 @@ function compact(b) {
     inmortal: !!b.inmortal, inmortalNivel: b.inmortalNivel ?? null,
     vitalidad: !!b.vitalidad, vitalidadNivel: b.vitalidadNivel ?? null,
     golpeRayo: !!b.golpeRayo, golpeRayoNivel: b.golpeRayoNivel ?? null,
-    hercules: !!b.hercules, oso: !!b.oso, pantera: !!b.pantera, perro: !!b.perro,
+    hercules: !!b.hercules, herculesNivel: b.herculesNivel ?? null,
+    agilidad: !!b.agilidad, agilidadNivel: b.agilidadNivel ?? null,
+    supers100: b.supers100 ?? null, perks100Count: b.perks100Count ?? null,
+    oso: !!b.oso, pantera: !!b.pantera, perro: !!b.perro,
     good: !!b.good, excellent: !!b.excellent,
   };
 }
@@ -156,6 +172,7 @@ const bothAll = doc.brutos.filter(b => b.bothAt !== null && b.bothAt !== undefin
 const bothByAgi = bothAll.slice().sort((a, b) => (b.agi100 - a.agi100) || (b.agi200 - a.agi200) || (b.mascotas - a.mascotas));
 const perfilAgi = doc.brutos.filter(b => b.agi100 >= 80 && b.agi200 >= 150).sort((a, b) => ((b.bothAt != null) - (a.bothAt != null)) || (b.agi100 - a.agi100) || (b.agi200 - a.agi200));
 const objetivoVit = doc.brutos.filter(b => b.agi100 >= 80 && b.agi200 >= 150 && b.bothAt != null && !b.inmortal && b.vitalidad && !b.golpeRayo).sort((a, b) => b.agi100 - a.agi100 || b.agi200 - a.agi200);
+const objetivoFull = doc.brutos.filter(b => b.agi100 >= 80 && b.agi200 >= 150 && b.bothAt != null && !b.inmortal && b.vitalidad && !b.golpeRayo && b.herculesNivel != null && b.agilidadNivel != null && (b.mascotas || 0) >= 2 && (b.supers100 || 0) >= 4).sort((a, b) => b.agi100 - a.agi100 || b.agi200 - a.agi200);
 const perfilCerca = doc.brutos.filter(b => b.agi100 >= 78 && b.agi200 >= 148).sort((a, b) => ((b.bothAt != null) - (a.bothAt != null)) || (b.agi100 - a.agi100) || (b.agi200 - a.agi200));
 const top = {
   actualizado: doc.actualizado, total: doc.total, conteos: doc.conteos,
@@ -169,6 +186,7 @@ const top = {
   top_perfil_agi_ambos: perfilAgi.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
   top_perfil_agi_ambos_sin_inmortal: perfilAgi.filter(b => b.bothAt != null && b.bothAt !== undefined && !b.inmortal).slice(0, 25).map(compact),
   top_objetivo_vitalidad_sin_rayo: objetivoVit.slice(0, 25).map(compact),
+  top_objetivo_completo: objetivoFull.slice(0, 25).map(compact),
   top_cerca_agi: perfilCerca.slice(0, 25).map(compact),
   top_cerca_agi_ambos: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
   top_cerca_agi_ambos_sin_inmortal: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined && !b.inmortal).slice(0, 25).map(compact),
