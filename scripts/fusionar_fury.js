@@ -8,9 +8,11 @@ const path = require('path');
 const Kit = require(path.join(__dirname, 'kit.js'));
 const ROOT = path.join(__dirname, '..');
 const ART = path.join(ROOT, '.trabajo', 'artefactos');
-const CAND = path.join(ROOT, 'fury_candidatos.json');
-const TOP = path.join(ROOT, 'fury_top.json');
-const HIST = path.join(ROOT, 'fury_top_historial.json');
+const TAG_FILE = process.env.TAG_FILE || 'fury';
+const TAG_NAME = process.env.TAG_NAME || 'FURY_';
+const CAND = path.join(ROOT, TAG_FILE + '_candidatos.json');
+const TOP = path.join(ROOT, TAG_FILE + '_top.json');
+const HIST = path.join(ROOT, TAG_FILE + '_top_historial.json');
 const RUN_ID = process.env.GITHUB_RUN_ID || ('local-' + Date.now());
 
 function walk(dir) {
@@ -26,7 +28,8 @@ function walk(dir) {
 const files = walk(ART).filter(f => /^mom_worker_\d+\.json$/.test(path.basename(f)));
 if (!files.length) { console.error('No hay resultados de workers en ' + ART); process.exit(1); }
 
-let doc = { tag: 'FURY_', actualizado: null, total: 0, tandas: [], brutos: [] };
+let doc = { tag: TAG_NAME, actualizado: null, total: 0, tandas: [], brutos: [] };
+doc.tag = TAG_NAME;
 if (fs.existsSync(CAND)) {
   try { doc = JSON.parse(fs.readFileSync(CAND, 'utf8')); } catch (e) { console.error('No pude leer fury_candidatos.json: ' + e.message); process.exit(1); }
 }
@@ -38,12 +41,13 @@ const byId = new Map(doc.brutos.map(b => [String(b.id), b]));
 function enrich(b, worker) {
   const ser = Kit.series(Number(b.id), 1000);
   const s200 = ser[200], s1000 = ser[1000];
-  let intL = null, impL = null;
+  let intL = null, impL = null, inmortalL = null;
   for (let L = 1; L <= 1000; L++) {
     const p = ser[L].perks;
     if (intL === null && p.includes(13)) intL = L;
     if (impL === null && p.includes(17)) impL = L;
-    if (intL !== null && impL !== null) break;
+    if (inmortalL === null && p.includes(4)) inmortalL = L;
+    if (intL !== null && impL !== null && inmortalL !== null) break;
   }
   const bothAt = (intL !== null && impL !== null) ? Math.max(intL, impL) : null;
   return {
@@ -55,6 +59,9 @@ function enrich(b, worker) {
     implacableNivel: impL,
     bothAt,
     ambos1000: bothAt !== null,
+    inmortalNivel: inmortalL,
+    inmortal: inmortalL !== null,
+    sinInmortal: inmortalL === null,
     agi200: s200.agi, hp200: s200.hp, str200: s200.str, spd200: s200.spd, end200: s200.end,
     agi1000: s1000.agi,
   };
@@ -80,17 +87,21 @@ function conteos(brutos) {
     total: brutos.length,
     intocable100: 0, implacable100: 0, ambos100: 0, ambos1000: 0,
     good: 0, excellent: 0, mascotas2: 0, conOso: 0, conPantera: 0, hercules: 0,
-    perfilAgi: 0, perfilAgiAmbos: 0, perfilCerca: 0, perfilCercaAmbos: 0,
+    conInmortal: 0, sinInmortal: 0,
+    perfilAgi: 0, perfilAgiAmbos: 0, perfilAgiAmbosSinInmortal: 0,
+    perfilCerca: 0, perfilCercaAmbos: 0, perfilCercaAmbosSinInmortal: 0,
   };
   let maxAgi100 = 0, maxAgi200 = 0;
   for (const b of brutos) {
+    const sinInmortal = !b.inmortal;
+    if (b.inmortal) c.conInmortal++; else c.sinInmortal++;
     if (b.intocable) c.intocable100++;
     if (b.implacable) c.implacable100++;
     if (b.ambos) c.ambos100++;
     if (b.bothAt !== null && b.bothAt !== undefined) c.ambos1000++;
     const tieneAmbos = b.bothAt !== null && b.bothAt !== undefined;
-    if (b.agi100 >= 80 && b.agi200 >= 150) { c.perfilAgi++; if (tieneAmbos) c.perfilAgiAmbos++; }
-    if (b.agi100 >= 78 && b.agi200 >= 148) { c.perfilCerca++; if (tieneAmbos) c.perfilCercaAmbos++; }
+    if (b.agi100 >= 80 && b.agi200 >= 150) { c.perfilAgi++; if (tieneAmbos) c.perfilAgiAmbos++; if (tieneAmbos && sinInmortal) c.perfilAgiAmbosSinInmortal++; }
+    if (b.agi100 >= 78 && b.agi200 >= 148) { c.perfilCerca++; if (tieneAmbos) c.perfilCercaAmbos++; if (tieneAmbos && sinInmortal) c.perfilCercaAmbosSinInmortal++; }
     if (b.good) c.good++;
     if (b.excellent) c.excellent++;
     if ((b.mascotas || 0) >= 2) c.mascotas2++;
@@ -109,6 +120,7 @@ function compact(b) {
     str100: b.str100, spd100: b.spd100, hp100: b.hp100, mascotas: b.mascotas,
     intocable: !!b.intocable, implacable: !!b.implacable, ambos: !!b.ambos, bothAt: b.bothAt ?? null,
     intocableNivel: b.intocableNivel ?? null, implacableNivel: b.implacableNivel ?? null,
+    inmortal: !!b.inmortal, inmortalNivel: b.inmortalNivel ?? null,
     hercules: !!b.hercules, oso: !!b.oso, pantera: !!b.pantera, perro: !!b.perro,
     good: !!b.good, excellent: !!b.excellent,
   };
@@ -142,8 +154,10 @@ const top = {
   top_agi100_ambos80: bothByAgi.filter(b => b.agi100 >= 80).slice(0, 25).map(compact),
   top_perfil_agi: perfilAgi.slice(0, 25).map(compact),
   top_perfil_agi_ambos: perfilAgi.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
+  top_perfil_agi_ambos_sin_inmortal: perfilAgi.filter(b => b.bothAt != null && b.bothAt !== undefined && !b.inmortal).slice(0, 25).map(compact),
   top_cerca_agi: perfilCerca.slice(0, 25).map(compact),
   top_cerca_agi_ambos: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined).slice(0, 25).map(compact),
+  top_cerca_agi_ambos_sin_inmortal: perfilCerca.filter(b => b.bothAt != null && b.bothAt !== undefined && !b.inmortal).slice(0, 25).map(compact),
   top_excelentes: doc.brutos.filter(b => b.excellent).slice(0, 25).map(compact),
   top_good: doc.brutos.filter(b => b.good).slice(0, 25).map(compact),
 };
@@ -154,6 +168,6 @@ if (fs.existsSync(HIST)) { try { hist = JSON.parse(fs.readFileSync(HIST, 'utf8')
 hist.push({ at: doc.actualizado, runId: RUN_ID, total: doc.total, conteos: doc.conteos, top_combo: byCombo.slice(0, 10).map(compact) });
 fs.writeFileSync(HIST, JSON.stringify(hist, null, 2));
 
-console.log('FURY fusion: workers=' + files.length + ' nuevos=' + added + ' duplicados=' + dups + ' total=' + doc.total);
+console.log(TAG_NAME + ' fusion: workers=' + files.length + ' nuevos=' + added + ' duplicados=' + dups + ' total=' + doc.total);
 console.log('conteos=' + JSON.stringify(doc.conteos));
 console.log('TOP3 combo=' + byCombo.slice(0, 3).map(b => b.name + '(AGI100 ' + b.agi100 + ', AGI200 ' + b.agi200 + ', pets ' + b.mascotas + ', ambos@' + (b.bothAt ?? '-') + ')').join(' | '));
