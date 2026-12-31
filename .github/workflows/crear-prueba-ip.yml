@@ -1,0 +1,45 @@
+name: Crear prueba multi-IP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crear:
+    name: "prueba worker ${{ matrix.worker }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        worker: [1, 2, 3]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ver IP
+        run: echo "IP worker ${{ matrix.worker }}: $(curl -s --max-time 10 https://api.ipify.org || echo '?')"
+
+      - name: Crear 1 bruto
+        env:
+          WORKER_ID: ${{ matrix.worker }}
+          COUNT: "1"
+          PREFIX: "PRB_w${{ matrix.worker }}_"
+          COOLDOWN_MS: "0"
+        run: node crear_mom_actions.js
+
+      - name: Subir resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prueba-ip-${{ matrix.worker }}
+          path: .trabajo/mom_worker_${{ matrix.worker }}.json
+          if-no-files-found: warn
