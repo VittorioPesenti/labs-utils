@@ -46,6 +46,10 @@ function cargarPropios() {
   return set;
 }
 const MAX_REROLLS = Number(process.env.MAX_ARENA_REROLLS || 8);
+const FIGHT_MIN_MS = Number(process.env.FIGHT_MIN_MS || 2400);
+const FIGHT_MAX_MS = Number(process.env.FIGHT_MAX_MS || 4000);
+const ACCOUNT_MIN_MS = Number(process.env.ACCOUNT_MIN_MS || 900);
+const ACCOUNT_MAX_MS = Number(process.env.ACCOUNT_MAX_MS || 1800);
 const PROPIOS = cargarPropios();
 function esRivalValido(r) {
   const n = String(r && r.name || '').toLowerCase();
@@ -180,7 +184,7 @@ async function fightAll(name, token) {
     done++;
     try { b = await brute(name, token); } catch (e) {}
     console.log('  ' + name + ': combate ' + done + '/' + startFights + (b ? ' | nivel ' + b.level + ', quedan ' + b.fightsLeft : ''));
-    await sleep(2400 + Math.random() * 1600);
+    await sleep(FIGHT_MIN_MS + Math.random() * Math.max(0, FIGHT_MAX_MS - FIGHT_MIN_MS));
   }
   return done;
 }
@@ -293,7 +297,7 @@ async function claimReward(name, token) {
         console.log('  ' + name + ': error en combates extra: ' + e.message);
       }
     }
-    await sleep(900 + Math.random() * 900);
+    await sleep(ACCOUNT_MIN_MS + Math.random() * Math.max(0, ACCOUNT_MAX_MS - ACCOUNT_MIN_MS));
   }
   console.log('=== RESUMEN ===');
   console.log('Miembros: ' + members.length + ' | combates jugados: ' + res.combates + ' | torneo nuevos: ' + res.inscritos + ' | ya inscritos: ' + res.ya + ' | en pausa: ' + res.pausa + ' | recompensas: ' + res.reclamadas + ' nuevas (+' + res.monedas + ' monedas), ' + res.yaReclamadas + ' ya, ' + res.noListas + ' no disponibles | errores: ' + res.errores);
