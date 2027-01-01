@@ -1,0 +1,49 @@
+name: Entrenar GODS y GODS2 (miembros)
+
+# Entrena a todos los miembros actuales de GODS (817) y GODS2 (1561):
+# 10 combates diarios + inscripción al torneo + reclamo de recompensa.
+# Sirve para los miembros que NO están en mom_55.json (los 50 MOM + 5 GODS
+# originales ya los entrena diario-mom). 18 grupos de hasta 3 miembros para
+# no pasar el límite de 3 recompensas por IP y día.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  entrenar:
+    name: "grupo ${{ matrix.group }}/18"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        group: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    concurrency:
+      group: entrenar-gods-${{ matrix.group }}
+      cancel-in-progress: false
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta el secreto ESTADO_PASS."
+            exit 1
+          fi
+      - name: Entrenar GODS/GODS2 (torneo y recompensa)
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "18"
+          CLAN_IDS: "817,1561"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
