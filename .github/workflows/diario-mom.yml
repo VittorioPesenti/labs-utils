@@ -79,8 +79,8 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "34"
           NAMES_FILE: "mom_55.json"
-          # GODS/GODS2 NO entran al torneo: solo se inscriben los MOM.
-          NO_TOURNAMENT_CLAN_IDS: "817,1561"
+          # Solo el equipo de MOM (clan 765) entra al torneo; GODS/GODS2 no.
+          TOURNAMENT_ONLY_CLAN_IDS: "765"
           # Entrenamiento mas pausado / humano para MOM (antes 2.4-4s por combate)
           FIGHT_MIN_MS: "9000"
           FIGHT_MAX_MS: "22000"

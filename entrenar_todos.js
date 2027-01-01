@@ -21,9 +21,10 @@ const REWARDS_ONLY = process.argv.includes('--rewards-only');
 // Limpieza de guerra: solo entrenar (sin torneo ni reclamo). El resto de flujos no los usa.
 const SKIP_TOURNAMENT = process.env.SKIP_TOURNAMENT === '1' || process.argv.includes('--skip-tournament');
 const SKIP_REWARDS = process.env.SKIP_REWARDS === '1' || process.argv.includes('--skip-rewards');
-// Miembros de estos clanes NUNCA entran al torneo (GODS/GODS2), aunque el flujo
-// si inscriba al resto (diario-mom entrena MOM + 5 de GODS en la misma lista).
-const NO_TOURNAMENT_CLAN_IDS = String(process.env.NO_TOURNAMENT_CLAN_IDS || '')
+// SOLO los miembros de estos clanes entran al torneo (MOM = 765).
+// Regla: solo el equipo de MOM entra al torneo; GODS (817), GODS2 (1561) y el
+// resto de clanes de soporte NUNCA. Si la lista no se puede leer, no se inscribe nadie.
+const TOURNAMENT_ONLY_CLAN_IDS = String(process.env.TOURNAMENT_ONLY_CLAN_IDS || '')
   .split(',').map(x => Number(x.trim())).filter(Boolean);
 function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; }
 const GROUP = Number(argValue('--group') || 0);
@@ -219,19 +220,23 @@ async function claimReward(name, token) {
   const tokens = decryptTokens();
   for (const t of tokens) PROPIOS.add(String(t.name).toLowerCase());
   const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
-  const SIN_TORNEO = new Set();
-  if (NO_TOURNAMENT_CLAN_IDS.length && !SKIP_TOURNAMENT && !REWARDS_ONLY) {
-    for (const clanId of NO_TOURNAMENT_CLAN_IDS) {
+  const SOLO_TORNEO = new Set();
+  let torneoBloqueado = false;
+  if (TOURNAMENT_ONLY_CLAN_IDS.length && !SKIP_TOURNAMENT && !REWARDS_ONLY) {
+    for (const clanId of TOURNAMENT_ONLY_CLAN_IDS) {
       try {
         const first = await req('GET', 'clan/' + clanId + '?page=1');
         const pages = first.pages || 1;
         for (let page = 1; page <= pages; page++) {
           const data = page === 1 ? first : await req('GET', 'clan/' + clanId + '?page=' + page);
-          for (const row of data.rows || []) if (row && row.name) SIN_TORNEO.add(String(row.name).toLowerCase());
+          for (const row of data.rows || []) if (row && row.name) SOLO_TORNEO.add(String(row.name).toLowerCase());
         }
-      } catch (e) { console.log('No se pudo leer el clan ' + clanId + ' para excluir del torneo: ' + e.message); }
+      } catch (e) {
+        torneoBloqueado = true;
+        console.log('No se pudo leer el clan ' + clanId + ' (solo torneo): hoy no se inscribe nadie: ' + e.message);
+      }
     }
-    console.log('Excluidos del torneo (clanes ' + NO_TOURNAMENT_CLAN_IDS.join(', ') + '): ' + SIN_TORNEO.size + ' miembros.');
+    console.log('Torneo: solo miembros de clanes ' + TOURNAMENT_ONLY_CLAN_IDS.join(', ') + ' (' + SOLO_TORNEO.size + ' nombres).');
   }
   let members = NAMES_FILE ? JSON.parse(fs.readFileSync(NAMES_FILE, 'utf8')) : await clanMembers();
   members.sort((a, b) => a.localeCompare(b)); // orden estable para repartir igual entre runners
@@ -263,20 +268,23 @@ async function claimReward(name, token) {
         detalleErrores.push(name + ' combates: ' + e.message);
         console.log('  ' + name + ': error en combates: ' + e.message);
       }
-      if (!SKIP_TOURNAMENT && SIN_TORNEO.has(name.toLowerCase())) {
-        res.sinTorneo++;
-        console.log('  ' + name + ': torneo saltado (clan sin torneo)');
-      } else if (!SKIP_TOURNAMENT) {
-        try {
-          const r = await joinTournament(name, token);
-          if (r === 'inscrito') res.inscritos++;
-          else if (r === 'ya') res.ya++;
-          else if (r === 'pausa') res.pausa++;
-          console.log('  ' + name + ': torneo ' + r);
-        } catch (e) {
-          res.errores++;
-          detalleErrores.push(name + ' torneo: ' + e.message);
-          console.log('  ' + name + ': error en torneo: ' + e.message);
+      if (!SKIP_TOURNAMENT) {
+        const puedeTorneo = !TOURNAMENT_ONLY_CLAN_IDS.length || (!torneoBloqueado && SOLO_TORNEO.has(name.toLowerCase()));
+        if (!puedeTorneo) {
+          res.sinTorneo++;
+          console.log('  ' + name + ': torneo saltado (solo entra MOM / clanes ' + TOURNAMENT_ONLY_CLAN_IDS.join(', ') + ')');
+        } else {
+          try {
+            const r = await joinTournament(name, token);
+            if (r === 'inscrito') res.inscritos++;
+            else if (r === 'ya') res.ya++;
+            else if (r === 'pausa') res.pausa++;
+            console.log('  ' + name + ': torneo ' + r);
+          } catch (e) {
+            res.errores++;
+            detalleErrores.push(name + ' torneo: ' + e.message);
+            console.log('  ' + name + ': error en torneo: ' + e.message);
+          }
         }
       }
     }

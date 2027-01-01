@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-// Todos los MOM/GODS compran el maximo de combates extra que pueden hoy (hasta 3 = 300 monedas)
+// Todos los MOM/GODS/GODS2 compran el maximo de combates extra que pueden hoy (hasta 3 = 300 monedas)
 // y juegan TODOS los combates que les queden (extras comprados + sobrantes de recompensas)
 // para subir de nivel. Si no llegan a 100 monedas, no compran.
+// El resto de clanes de soporte NO compra extras: solo se entrena y reclama recompensas.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -12,6 +13,9 @@ const TOKENS = path.join(DIR, 'tokens_MOM_actions.json.enc');
 const TODOS = path.join(DIR, 'reclamar_todos.json');
 const LEGION = path.join(DIR, 'legion_500.json');
 const OUT = path.join(DIR, 'comprar_jugar_mom_todo.json');
+// Miembros actuales de GODS (817) y GODS2 (1561): mismo ciclo completo que MOM
+// (10 diarios + 3 extras comprados + recompensa), sin torneo. Se leen del clan.
+const CLANES_GODS = [817, 1561];
 const PASS = process.env.ESTADO_PASS || '';
 const MIN_COINS = Number(process.env.MOM_MIN_COINS || 700); // piso que se conserva despues de comprar extras
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -132,7 +136,24 @@ async function fightAll(name, token) {
   if (!PASS) throw new Error('Falta ESTADO_PASS');
   const todos = JSON.parse(fs.readFileSync(TODOS, 'utf8'));
   const legSet = new Set(JSON.parse(fs.readFileSync(LEGION, 'utf8')).map(x => x.toLowerCase()));
-  const names = todos.filter(x => !legSet.has(x.toLowerCase()));
+  const names = todos.filter(x => !legSet.has(x.toLowerCase())); // MOM (50) + 5 GODS originales
+  // Agregar a todos los miembros actuales de GODS y GODS2 (los promovidos que siguen en legion_500 no estaban)
+  const seen = new Set(names.map(x => x.toLowerCase()));
+  for (const clanId of CLANES_GODS) {
+    try {
+      const first = (await req('GET', 'clan/' + clanId + '?page=1')).json;
+      const pages = first.pages || 1;
+      for (let page = 1; page <= pages; page++) {
+        const data = page === 1 ? first : (await req('GET', 'clan/' + clanId + '?page=' + page)).json;
+        for (const row of data.rows || []) {
+          if (!row || !row.name) continue;
+          const k = String(row.name).toLowerCase();
+          if (seen.has(k)) continue;
+          seen.add(k); names.push(row.name);
+        }
+      }
+    } catch (e) { log('No se pudo leer el clan ' + clanId + ' (GODS/GODS2): ' + e.message); }
+  }
   const tokens = decryptTokens();
   for (const t of tokens) PROPIOS.add(String(t.name).toLowerCase());
   const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
