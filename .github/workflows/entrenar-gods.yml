@@ -1,10 +1,10 @@
 name: Entrenar GODS y GODS2 (miembros)
 
 # Entrena a todos los miembros actuales de GODS (817) y GODS2 (1561):
-# 10 combates diarios + inscripción al torneo + reclamo de recompensa.
-# Sirve para los miembros que NO están en mom_55.json (los 50 MOM + 5 GODS
-# originales ya los entrena diario-mom). 18 grupos de hasta 3 miembros para
-# no pasar el límite de 3 recompensas por IP y día.
+# 10 combates diarios + reclamo de recompensa. GODS/GODS2 NO ENTRAN AL TORNEO
+# (SKIP_TOURNAMENT=1). Sirve para los miembros que NO están en mom_55.json
+# (los 50 MOM + 5 GODS originales ya los entrena diario-mom). 18 grupos de
+# hasta 3 miembros para no pasar el límite de 3 recompensas por IP y día.
 
 on:
   workflow_dispatch:
@@ -42,10 +42,11 @@ jobs:
             echo "::error::Falta el secreto ESTADO_PASS."
             exit 1
           fi
-      - name: Entrenar GODS/GODS2 (torneo y recompensa)
+      - name: Entrenar GODS/GODS2 (sin torneo, con recompensa)
         env:
           ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
           GROUP: ${{ matrix.group }}
           GROUPS: "18"
           CLAN_IDS: "817,1561"
+          SKIP_TOURNAMENT: "1"
         run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"

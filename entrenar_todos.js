@@ -21,6 +21,10 @@ const REWARDS_ONLY = process.argv.includes('--rewards-only');
 // Limpieza de guerra: solo entrenar (sin torneo ni reclamo). El resto de flujos no los usa.
 const SKIP_TOURNAMENT = process.env.SKIP_TOURNAMENT === '1' || process.argv.includes('--skip-tournament');
 const SKIP_REWARDS = process.env.SKIP_REWARDS === '1' || process.argv.includes('--skip-rewards');
+// Miembros de estos clanes NUNCA entran al torneo (GODS/GODS2), aunque el flujo
+// si inscriba al resto (diario-mom entrena MOM + 5 de GODS en la misma lista).
+const NO_TOURNAMENT_CLAN_IDS = String(process.env.NO_TOURNAMENT_CLAN_IDS || '')
+  .split(',').map(x => Number(x.trim())).filter(Boolean);
 function argValue(flag) { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; }
 const GROUP = Number(argValue('--group') || 0);
 const GROUPS = Number(argValue('--groups') || 0);
@@ -215,6 +219,20 @@ async function claimReward(name, token) {
   const tokens = decryptTokens();
   for (const t of tokens) PROPIOS.add(String(t.name).toLowerCase());
   const map = new Map(tokens.map(t => [String(t.name).toLowerCase(), t.token]));
+  const SIN_TORNEO = new Set();
+  if (NO_TOURNAMENT_CLAN_IDS.length && !SKIP_TOURNAMENT && !REWARDS_ONLY) {
+    for (const clanId of NO_TOURNAMENT_CLAN_IDS) {
+      try {
+        const first = await req('GET', 'clan/' + clanId + '?page=1');
+        const pages = first.pages || 1;
+        for (let page = 1; page <= pages; page++) {
+          const data = page === 1 ? first : await req('GET', 'clan/' + clanId + '?page=' + page);
+          for (const row of data.rows || []) if (row && row.name) SIN_TORNEO.add(String(row.name).toLowerCase());
+        }
+      } catch (e) { console.log('No se pudo leer el clan ' + clanId + ' para excluir del torneo: ' + e.message); }
+    }
+    console.log('Excluidos del torneo (clanes ' + NO_TOURNAMENT_CLAN_IDS.join(', ') + '): ' + SIN_TORNEO.size + ' miembros.');
+  }
   let members = NAMES_FILE ? JSON.parse(fs.readFileSync(NAMES_FILE, 'utf8')) : await clanMembers();
   members.sort((a, b) => a.localeCompare(b)); // orden estable para repartir igual entre runners
   if (NAMES_FILE) console.log('Lista fija ' + NAMES_FILE + ': ' + members.length + ' miembros.');
@@ -231,7 +249,7 @@ async function claimReward(name, token) {
     for (const n of members) console.log((map.has(n.toLowerCase()) ? 'OK  ' : 'FALTA ') + n);
     return;
   }
-  const res = { combates: 0, inscritos: 0, ya: 0, pausa: 0, reclamadas: 0, monedas: 0, yaReclamadas: 0, noListas: 0, errores: 0 };
+  const res = { combates: 0, inscritos: 0, ya: 0, pausa: 0, sinTorneo: 0, reclamadas: 0, monedas: 0, yaReclamadas: 0, noListas: 0, errores: 0 };
   const detalleErrores = [];
   for (const name of members) {
     const token = map.get(name.toLowerCase());
@@ -245,7 +263,10 @@ async function claimReward(name, token) {
         detalleErrores.push(name + ' combates: ' + e.message);
         console.log('  ' + name + ': error en combates: ' + e.message);
       }
-      if (!SKIP_TOURNAMENT) {
+      if (!SKIP_TOURNAMENT && SIN_TORNEO.has(name.toLowerCase())) {
+        res.sinTorneo++;
+        console.log('  ' + name + ': torneo saltado (clan sin torneo)');
+      } else if (!SKIP_TOURNAMENT) {
         try {
           const r = await joinTournament(name, token);
           if (r === 'inscrito') res.inscritos++;
@@ -300,6 +321,6 @@ async function claimReward(name, token) {
     await sleep(ACCOUNT_MIN_MS + Math.random() * Math.max(0, ACCOUNT_MAX_MS - ACCOUNT_MIN_MS));
   }
   console.log('=== RESUMEN ===');
-  console.log('Miembros: ' + members.length + ' | combates jugados: ' + res.combates + ' | torneo nuevos: ' + res.inscritos + ' | ya inscritos: ' + res.ya + ' | en pausa: ' + res.pausa + ' | recompensas: ' + res.reclamadas + ' nuevas (+' + res.monedas + ' monedas), ' + res.yaReclamadas + ' ya, ' + res.noListas + ' no disponibles | errores: ' + res.errores);
+  console.log('Miembros: ' + members.length + ' | combates jugados: ' + res.combates + ' | torneo nuevos: ' + res.inscritos + ' | ya inscritos: ' + res.ya + ' | en pausa: ' + res.pausa + ' | sin torneo: ' + res.sinTorneo + ' | recompensas: ' + res.reclamadas + ' nuevas (+' + res.monedas + ' monedas), ' + res.yaReclamadas + ' ya, ' + res.noListas + ' no disponibles | errores: ' + res.errores);
   for (const e of detalleErrores) console.log('ERROR ' + e);
 })().catch(e => { console.error('ERROR FATAL:', e.message); process.exit(1); });

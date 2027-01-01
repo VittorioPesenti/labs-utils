@@ -3,7 +3,7 @@ name: Diario MOM - combates, torneo y recompensa
 # Todos los días a las 22:10 de Chile, justo después del reinicio de combates
 # (22:00):
 #   1) juega los 10 combates de cada miembro del clan MOM
-#   2) inscribe a cada miembro en el torneo del día
+#   2) inscribe en el torneo del día SOLO a los MOM (GODS/GODS2 NO entran al torneo)
 #   3) reclama la recompensa diaria (desde nivel 10)
 #
 # El servidor limita a 3 recompensas por IP y día. Por eso el clan se reparte
@@ -79,6 +79,8 @@ jobs:
           GROUP: ${{ matrix.group }}
           GROUPS: "34"
           NAMES_FILE: "mom_55.json"
+          # GODS/GODS2 NO entran al torneo: solo se inscriben los MOM.
+          NO_TOURNAMENT_CLAN_IDS: "817,1561"
           # Entrenamiento mas pausado / humano para MOM (antes 2.4-4s por combate)
           FIGHT_MIN_MS: "9000"
           FIGHT_MAX_MS: "22000"
