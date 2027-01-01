@@ -8,6 +8,8 @@ name: Entrenar GODS y GODS2 (miembros)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '40 1 * * *'   # 22:40 Chile verano, tras el reinicio de las 22:00
 
 permissions:
   contents: read

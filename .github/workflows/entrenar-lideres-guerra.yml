@@ -1,0 +1,48 @@
+name: Entrenar lideres de guerra nuevos (6)
+
+# Lideres de los clanes de soporte nuevos (Legado de Brasas 1549, Lobos de Acero 1551,
+# Furia Escarlata 1552, Cuervos del Alba 1553, Tempestad Salvaje 1554) y de La Vieja
+# Guardia (1161). No estaban en ningun roster diario. 6 grupos de 1 miembro para que
+# cada uno reclame su recompensa con IP distinta. Soporte: sin torneo.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * *'   # tras el reinicio de las 22:00 Chile
+
+permissions:
+  contents: read
+
+jobs:
+  entrenar:
+    name: "lider guerra ${{ matrix.group }}/6"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Descargar repo
+        uses: actions/checkout@v4
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Comprobar secreto
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+        run: |
+          if [ -z "$ESTADO_PASS" ]; then
+            echo "::error::Falta el secreto ESTADO_PASS."
+            exit 1
+          fi
+      - name: Entrenar, torneo y recompensa
+        env:
+          ESTADO_PASS: ${{ secrets.ESTADO_PASS }}
+          GROUP: ${{ matrix.group }}
+          GROUPS: "6"
+          NAMES_FILE: "lideres_guerra.json"
+          SKIP_TOURNAMENT: "1"
+        run: node entrenar_todos.js --group "$GROUP" --groups "$GROUPS"
